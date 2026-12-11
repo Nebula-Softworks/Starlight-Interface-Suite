@@ -1,3 +1,4 @@
--- im gonna put this reminder to copy syde color picker features because i am not original
--- and to remind myself that stuff like rainbow shld be in the color picker itself and automatically sync with the rest of the rainbow in the lib
--- yes I have dementia if ur reading this
+-- library synced rainbow mode
+-- copy and edit values as hex or argb
+-- recent colors everytime u lift
+-- link button to drag onto other color picker

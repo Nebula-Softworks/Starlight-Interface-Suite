@@ -220,7 +220,7 @@ end
 
 local function Tween(object: Instance, goal: { [string]: any }, callback, tweenin)
 	local tween = services.TweenService:Create(object, tweenin or Tween.Info(), goal)
-	tween.Completed:Connect(callback or function() end)
+	tween.Completed:Once(callback or function() end)
 	tween:Play()
 end
 local TransparencyValues = setmetatable({
@@ -298,6 +298,8 @@ function module:Hide(Interface, JustHide: boolean?)
 		if JustHide == false then
 			TransparencyValues[Interface][Interface] = {}
 
+			TransparencyValues[Interface][Interface].Size = Interface.Size
+
 			if Interface.ClassName == "Frame" then
 				TransparencyValues[Interface][Interface].BackgroundTransparency = Interface.BackgroundTransparency
 			end
@@ -321,6 +323,20 @@ function module:Hide(Interface, JustHide: boolean?)
 			end
 		end
 
+		Tween(Interface, {
+			Size = UDim2.new(
+				Interface.Size.X.Scale,
+				Interface.Size.X.Offset - 50,
+				Interface.Size.Y.Scale,
+				Interface.Size.Y.Offset - 50
+			),
+			Position = UDim2.new(
+				Interface.Position.X.Scale,
+				Interface.Position.X.Offset + 25,
+				Interface.Position.Y.Scale,
+				Interface.Position.Y.Offset + 25
+			),
+		})
 		if Interface.ClassName == "Frame" then
 			Tween(Interface, { BackgroundTransparency = 1 })
 		end
@@ -423,6 +439,18 @@ function module:Unhide(Interface)
 
 	pcall(function()
 		if Interface.ClassName ~= "ScreenGui" then
+			if TransparencyValues[Interface][Interface].Size then
+				Tween(Interface, {
+					Size = TransparencyValues[Interface][Interface].Size,
+					Position = UDim2.new(
+						Interface.Position.X.Scale,
+						Interface.Position.X.Offset - 25,
+						Interface.Position.Y.Scale,
+						Interface.Position.Y.Offset - 25
+					),
+				})
+			end
+
 			if
 				(Interface.ClassName == "Frame")
 				and TransparencyValues[Interface][Interface].BackgroundTransparency ~= nil

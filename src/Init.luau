@@ -110,9 +110,37 @@ Library = binder.Wrap(Library, {
 				end
 				Window.Instance.Visible = false
 			end
+			for _, Tooltip in pairs(Library.Instance.Tooltips:GetChildren()) do
+				if Tooltip:IsA("Folder") then
+					continue
+				end
+				Tooltip.Visible = false
+			end
+			pcall(function()
+				services.VirtualInputManager:SendMouseButtonEvent(0, 0, 0, true, game, 0)
+
+				services.VirtualInputManager:SendMouseButtonEvent(0, 0, 0, false, game, 0)
+			end)
 		end
 	end,
 })
+Library.Backgrounds = {
+	Snowfall = binder.Wrap({ Enabled = false }, {
+		Enabled = function()
+			Library.BackgroundObjects.Snowfall.Visible = Library.Backgrounds.Snowfall
+		end,
+	}),
+	Darken = binder.Wrap({ Enabled = false }, {
+		Enabled = function()
+			Library.BackgroundObjects.Darkener.Visible = Library.Backgrounds.Darken
+		end,
+	}),
+	Blur = binder.Wrap({ Enabled = false }, {
+		Enabled = function()
+			Library.BackgroundObjects.Blur.Enabled = Library.Backgrounds.Blur
+		end,
+	}),
+}
 
 imageparser.Library = Library
 
@@ -131,6 +159,8 @@ function Library:Initialise()
 		Name = "DPIScale",
 		Scale = Library.DPIScale,
 	}, nil, Library)
+
+	Components.Tooltip.Init(Library)
 
 	Components.Notification.Init(Library)
 	Components.Watermark(Library)

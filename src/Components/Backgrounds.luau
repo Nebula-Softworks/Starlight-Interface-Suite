@@ -43,8 +43,21 @@ return function(GUI: ScreenGui, Library)
 		)
 		:Play()
 
-	local Blur = Acrylic.CreateBlur()
-	Blur.Object.Parent = (not Library.SecureMode) and services.Lighting or nil
+	local BlurBG = Creator:New("Frame", {
+		Name = "BlurBackground",
+		Visible = true,
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = -10000 - 1,
+		Parent = Holder,
+	}, nil, Library)
+	local Blur = Creator:New("UIBlur", {
+		Name = "Blur",
+		Enabled = true,
+		Parent = BlurBG,
+		Strength = Enum.UIBlurStrength.Medium,
+		Color = Color3.fromRGB(255, 255, 255),
+	}, nil, Library)
 
 	return {
 		Darkener = Darkener,

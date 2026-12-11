@@ -1,0 +1,2 @@
+-- gradient mapping, or simple range values
+-- tick at each gradient stop
