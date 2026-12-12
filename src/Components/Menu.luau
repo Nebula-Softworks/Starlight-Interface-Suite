@@ -1,3 +1,4 @@
+local Config = require("../Config")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local imageparser = require("../Utilities/ImageParser")
@@ -90,18 +91,18 @@ function MenuModule.Init(Library)
 end
 
 function MenuModule.Update(Window)
-	if not imageparser.GetAsset(Window.Icon) then
+	if not imageparser.GetAsset(Window.Config.Icon) then
 		imageparser.AddAsset(
-			Window.Icon,
-			typeof(Window.Icon) == "number" and Window.Icon or nil,
-			typeof(Window.Icon) ~= "number" and Window.Icon or nil
+			Window.Config.Icon,
+			typeof(Window.Config.Icon) == "number" and Window.Config.Icon or nil,
+			typeof(Window.Config.Icon) ~= "number" and Window.Config.Icon or nil
 		)
 	end
 
 	MenuModule.TabCount += 1
 
 	local Tab = New("Frame", {
-		Name = "Window_" .. Window.Title,
+		Name = "Window_" .. Window.Config.Title,
 		Parent = MenuModule.Tabbar.Instance,
 		BackgroundTransparency = 0.8,
 		LayoutOrder = (Window.Tabs ~= nil and -1 or (Window.IsKeybindList == true and 0 or MenuModule.TabCount)),
@@ -126,7 +127,7 @@ function MenuModule.Update(Window)
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(22, 22),
 			ZIndex = 1000000001,
-			Image = imageparser.GetAsset(Window.Icon),
+			Image = imageparser.GetAsset(Window.Config.Icon),
 			ScaleType = Enum.ScaleType.Crop,
 			ThemeData = {
 				ImageColor3 = "Accent",

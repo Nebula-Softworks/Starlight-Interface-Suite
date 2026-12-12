@@ -2,6 +2,7 @@ local binder = require("@packages/binder")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local ImageParser = require("../Utilities/ImageParser")
 local Enums = require("../Utilities/Enums")
 
 return function(
@@ -61,11 +62,11 @@ return function(
 	end
 	if Config.Icon == nil then
 		if Config.Template == Enums.SubWindowTypes.Credits then
-			Config.Icon = 129677565037215
+			Config.Icon = ImageParser.GetAsset("CreditsIcon")
 		elseif Config.Template == Enums.SubWindowTypes.ESPPreview then
-			Config.Icon = 136005970583820
+			Config.Icon = ImageParser.GetAsset("ESPPreviewIcon")
 		else
-			Config.Icon = 74674360702663
+			Config.Icon = ImageParser.GetAsset("DefaultWindowIcon")
 		end
 	end
 

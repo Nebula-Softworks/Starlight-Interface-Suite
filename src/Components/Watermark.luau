@@ -4,13 +4,12 @@ local utilities = require("../Utilities")
 local imageparser = require("../Utilities/ImageParser")
 
 return function(Library)
-	if not imageparser.GetAsset(Library.Icon) then
-		imageparser.AddAsset(
-			Library.Icon,
-			typeof(Library.Icon) == "number" and Library.Icon or nil,
-			typeof(Library.Icon) ~= "number" and Library.Icon or nil
-		)
-	end
+	imageparser.AddAsset(
+		"LibraryIcon",
+		typeof(Library.Icon) == "number" and Library.Icon or nil,
+		typeof(Library.Icon) ~= "number" and Library.Icon or nil,
+		typeof(Library.Icon) ~= "number"
+	)
 
 	local WatermarkObject = Creator:New("Frame", {
 		Name = "Watermark",
@@ -73,7 +72,7 @@ return function(Library)
 			Position = UDim2.new(0, 7, 0.5, 0),
 			Size = UDim2.fromOffset(22, 22),
 			ZIndex = 2147483640,
-			Image = imageparser.GetAsset(Library.Icon),
+			Image = imageparser.GetAsset("LibraryIcon"),
 			ScaleType = Enum.ScaleType.Crop,
 			ImageColor3 = Color3.new(1, 1, 1),
 		}, nil, Library),

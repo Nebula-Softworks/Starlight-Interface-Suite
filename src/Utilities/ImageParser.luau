@@ -68,10 +68,32 @@ local CustomImageManagerAssets = {
 
 		Id = nil,
 	},
+
+	CreditsIcon = {
+		RobloxId = 129677565037215,
+		Path = nil,
+		URL = nil,
+
+		Id = nil,
+	},
+
+	DefaultWindowIcon = {
+		RobloxId = 74674360702663,
+		Path = nil,
+		URL = nil,
+
+		Id = nil,
+	},
 }
 
-function CustomImageManager.AddAsset(AssetName: string, RobloxAssetId: number, URL: string, ForceRedownload: boolean?)
-	if CustomImageManagerAssets[AssetName] ~= nil then
+function CustomImageManager.AddAsset(
+	AssetName: string,
+	RobloxAssetId: number,
+	URL: string,
+	ForceRedownload: boolean?,
+	IsUpdate
+)
+	if CustomImageManagerAssets[AssetName] ~= nil and not IsUpdate then
 		error(string.format("Asset %q already exists", AssetName))
 	end
 
@@ -92,6 +114,10 @@ function CustomImageManager.AddAsset(AssetName: string, RobloxAssetId: number, U
 end
 
 function CustomImageManager.GetAsset(AssetName: string)
+	if typeof(AssetName) == "number" then
+		return string.format("rbxassetid://%s", AssetName or "")
+	end
+
 	if not CustomImageManagerAssets[AssetName] then
 		return nil
 	end
@@ -121,6 +147,10 @@ function CustomImageManager.DownloadAsset(AssetName: string, ForceRedownload: bo
 	end
 
 	local AssetData = CustomImageManagerAssets[AssetName]
+
+	if not AssetData.URL then
+		return true, nil
+	end
 
 	functionLibrary:RecursiveCreatePath(AssetData.Path, true)
 

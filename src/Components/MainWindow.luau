@@ -2,6 +2,7 @@ local binder = require("@packages/binder")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local ImageParser = require("../Utilities/ImageParser")
 local Components = require("./")
 
 return function(
@@ -34,7 +35,7 @@ return function(
 	Library
 )
 	if Config.Icon == nil then
-		Config.Icon = 112910337033330
+		Config.Icon = ImageParser.GetAsset("MainWindowIcon")
 	end
 	local Size = UDim2.fromOffset(560, 750)
 	local Window = {

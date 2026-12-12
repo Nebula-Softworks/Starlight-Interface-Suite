@@ -11,7 +11,7 @@ local New = function(Class, Properties, Children)
 	Creator:New(Class, Properties, Children, module.Library)
 end
 
-function module:Init(Library)
+function module.Init(Library)
 	module.Library = Library
 
 	module.Instance = New("Frame", {

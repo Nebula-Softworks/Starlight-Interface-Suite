@@ -8,6 +8,7 @@ local _Elements = require("@self/Elements")
 local Enums = require("@self/Utilities/Enums")
 
 local binder = require("@packages/binder")
+local ImageParser = require("./Utilities/ImageParser")
 
 local GUI = Creator:New("ScreenGui", {
 	Name = "Starlight Interface Suite",
@@ -146,11 +147,12 @@ imageparser.Library = Library
 
 -- order to create your script
 -- :AddKeySystem
+-- Library.Icon
 -- Initialise
 -- windows
 -- blablabla
 
-function Library:Initialise()
+function Library:Initialise(Icon: string | number)
 	local Backgrounds = Components.Backgrounds(GUI, Library)
 	Library.BackgroundObjects = Backgrounds
 
@@ -163,6 +165,11 @@ function Library:Initialise()
 	Components.Tooltip.Init(Library)
 
 	Components.Notification.Init(Library)
+
+	if Icon then
+		Library.Icon = Icon
+	end
+
 	Components.Watermark(Library)
 	Library:ToggleWatermark(Library.WatermarkActive)
 
@@ -172,9 +179,11 @@ function Library:Initialise()
 end
 function Library:UpdateWatermarkIcon()
 	GUI.Watermark.Icon.Image = imageparser.AddAsset(
-		Library.Icon,
+		"LibraryIcon",
 		typeof(Library.Icon) == "number" and Library.Icon or nil,
-		typeof(Library.Icon) ~= "number" and Library.Icon or nil
+		typeof(Library.Icon) ~= "number" and Library.Icon or nil,
+		typeof(Library.Icon) ~= "number",
+		true
 	)
 end
 

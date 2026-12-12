@@ -2,7 +2,7 @@ local binder = require("@packages/binder")
 local Creator = require("../Acrylic/Creator")
 local utilities = require("../Utilities")
 local services = require("../Utilities/Services")
-local Elements = require("./Init")
+local Components = require("../Components")
 
 return function(
 	Config: {
@@ -114,6 +114,7 @@ return function(
 	Toggle.OnChecked = binder.Wrap(Toggle.OnChecked, {}, nil, { "Connect", "Once", "Fire" })
 	Toggle = binder.Wrap(Toggle, {}, nil, { "Type" })
 	local currentCallbackConnection = nil
+	local Tooltip
 	Toggle.Config = binder.Wrap(Toggle.Config, {
 		CurrentValue = function(value)
 			Toggle.OnChecked:Fire(value)
@@ -141,6 +142,9 @@ return function(
 		end,
 		Name = function(value)
 			Toggle.Instance.Text = value
+		end,
+		Tooltip = function(value)
+			Tooltip.UpdateText(value)
 		end,
 		Callback = function(value)
 			if currentCallbackConnection then
@@ -250,6 +254,7 @@ return function(
 	end)
 
 	-- tooltip
+	Tooltip = Components.Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
 	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
