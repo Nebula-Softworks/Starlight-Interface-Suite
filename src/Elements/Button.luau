@@ -332,16 +332,19 @@ return function(
 			:Play()
 	end)
 
-	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
-		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-		Button.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Button.Instance.Primary.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Button.Instance.Primary.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-		Button.Instance.Primary.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-		Button.Instance.Primary.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-		Button.Instance.Primary.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-		Button.Instance.Primary.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
-	end)
+	local zindexupd = Creator:AddSignal(
+		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		function()
+			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+			Button.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Button.Instance.Primary.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Button.Instance.Primary.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Button.Instance.Primary.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Button.Instance.Primary.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Button.Instance.Primary.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Button.Instance.Primary.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
+		end
+	)
 
 	local currentCallbackConnection = nil
 	Button.Config = binder.Wrap(Button.Config, {
@@ -355,6 +358,12 @@ return function(
 			Button.Clicked:Connect(value)
 		end,
 	})
+
+	function Button:Destroy()
+		Button.Instance:Destroy()
+		zindexupd:Disconnect()
+		Button = nil
+	end
 
 	-- Sub-button functionality
 	function Button:CreateButton(
@@ -663,15 +672,18 @@ return function(
 				:Play()
 		end)
 
-		Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Subbutton.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Subbutton.Instance.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Subbutton.Instance.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Subbutton.Instance.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Subbutton.Instance.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Subbutton.Instance.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
-		end)
+		local zindexupd = Creator:AddSignal(
+			Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+			function()
+				-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+				Subbutton.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+				Subbutton.Instance.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+				Subbutton.Instance.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+				Subbutton.Instance.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+				Subbutton.Instance.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+				Subbutton.Instance.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
+			end
+		)
 
 		local currentCallbackConnection = nil
 		Subbutton.Config = binder.Wrap(Subbutton.Config, {
@@ -685,6 +697,12 @@ return function(
 				Button.Clicked:Connect(value)
 			end,
 		})
+
+		function Subbutton:Destroy()
+			Subbutton.Instance:Destroy()
+			zindexupd:Disconnect()
+			Subbutton = nil
+		end
 
 		return Subbutton
 	end

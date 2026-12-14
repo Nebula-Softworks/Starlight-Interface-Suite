@@ -1,0 +1,1 @@
+-- have the config be a simple parameter, handle asset handling here

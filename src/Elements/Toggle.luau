@@ -256,13 +256,24 @@ return function(
 	-- tooltip
 	Tooltip = Components.Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
-	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
-		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-		Toggle.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Toggle.Instance.Checkbox.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-		Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Toggle.Instance.Checkbox.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-	end)
+	local zindexupd = Creator:AddSignal(
+		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		function()
+			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+			Toggle.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Toggle.Instance.Checkbox.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Toggle.Instance.Checkbox.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+		end
+	)
+
+	function Toggle:Destroy()
+		Toggle.Instance:Destroy()
+		Tooltip.Instance:Destroy()
+		Tooltip = nil
+		zindexupd:Disconnect()
+		Toggle = nil
+	end
 
 	-- sub elements
 	function Toggle:CreateInputBind(...)
