@@ -1,0 +1,1 @@
+-- max char, allownumbers, allowalpahbet, allowsymbols, clearonreturn, placeholder, callbackonreturn

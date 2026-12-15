@@ -298,6 +298,22 @@ return function(
 				TweenTime = 0.2,
 			}),
 		}),
+
+		-- Modals
+		New("TextButton", {
+			Name = "ModalHolder",
+			BackgroundTransparency = 0.25,
+			Size = UDim2.fromScale(1, 1),
+			ZIndex = 10,
+			Visible = false,
+			ThemeData = {
+				BackgroundColor3 = "GroupboxBackground",
+			},
+		}, {
+			New("UICorner", {
+				CornerRadius = UDim.new(0, 10),
+			}),
+		}),
 	})
 	Window.Instance = WindowInstance
 
@@ -366,12 +382,49 @@ return function(
 	Window.TabModule = Components.Tab.Init(Window, Library)
 	function Window:CreateTab(Title: string | { [any]: string })
 		if typeof(Title) ~= "string" then
-			Title = Title[1]
+			Title = Title[1] or ""
 		end
 
 		local tab = Components.Tab:New(Title)
 		table.insert(Window.Tabs, tab)
 		return tab
+	end
+
+	function Window:CreateModal(ModalConfig: {
+		Title: string,
+		Content: string | nil,
+		AllowBackgroundExit: boolean | nil,
+		Actions: {
+			Primary: {
+				Name: string,
+				Callback: () -> nil | nil,
+			},
+			Danger: {
+				Name: string,
+				Callback: () -> nil | nil,
+			},
+			[any]: {
+				Name: string,
+				Callback: () -> nil | nil,
+			},
+		},
+	})
+		if not ModalConfig.Title or typeof(ModalConfig.Title) ~= "string" then
+			return task.spawn(error, "Starlight Interface Suite | Specify a title for the modal!")
+		end
+		if ModalConfig.Content == nil then
+			ModalConfig.Content = ""
+		end
+		if #ModalConfig.Actions < 1 then
+			ModalConfig.Actions = {
+				{
+					Name = "Cancel",
+					Callback = function() end,
+				},
+			}
+		end
+
+		return Components.Modal(ModalConfig, WindowInstance.ModalHolder, Library)
 	end
 
 	Creator:AddSignal(WindowInstance:GetPropertyChangedSignal("ZIndex"), function()
@@ -396,6 +449,7 @@ return function(
 		WindowInstance.TabBar.ZIndex = WindowInstance.ZIndex + 1
 		WindowInstance.TabBar.ActiveIndicator.ZIndex = WindowInstance.ZIndex + 1
 		WindowInstance.Content.ZIndex = WindowInstance.ZIndex + 1
+		WindowInstance.ModalHolder.ZIndex = WindowInstance.ZIndex + 10
 	end)
 
 	local strokeRotation = services.TweenService:Create(

@@ -26,11 +26,12 @@ return function(
 		Library = Library,
 	}, Components.ElementContainer)
 
-	if not imageparser.GetAsset(GroupboxConfig.Icon) then
+	if not imageparser.GetAsset(Groupbox) then
 		imageparser.AddAsset(
-			GroupboxConfig.Icon,
-			typeof(GroupboxConfig.Icon) == "number" and GroupboxConfig.Icon or nil,
-			typeof(GroupboxConfig.Icon) ~= "number" and GroupboxConfig.Icon or nil
+			Groupbox,
+			typeof(Groupbox.Config.Icon) == "number" and Groupbox.Config.Icon or nil,
+			typeof(Groupbox.Config.Icon) ~= "number" and Groupbox.Config.Icon or nil,
+			typeof(Groupbox.Config.Icon) ~= "number"
 		)
 	end
 
@@ -140,15 +141,16 @@ return function(
 		if NewGroupboxConfig.Column ~= GroupboxConfig.Column then
 			task.spawn(error, "Starlight Interface Suite | Cannot change a Column after creation")
 		end
-		if not imageparser.GetAsset(NewGroupboxConfig.Icon) then
+		if not imageparser.GetAsset(Groupbox) then
 			imageparser.AddAsset(
-				NewGroupboxConfig.Icon,
+				Groupbox,
 				typeof(NewGroupboxConfig.Icon) == "number" and NewGroupboxConfig.Icon or nil,
-				typeof(NewGroupboxConfig.Icon) ~= "number" and NewGroupboxConfig.Icon or nil
+				typeof(NewGroupboxConfig.Icon) ~= "number" and NewGroupboxConfig.Icon or nil,
+				typeof(NewGroupboxConfig.Icon) ~= "number"
 			)
 		end
 		Groupbox.Instance.Header.Text = NewGroupboxConfig.Title
-		Groupbox.Instance.Header.Icon.Image = imageparser.GetAsset(NewGroupboxConfig.Icon)
+		Groupbox.Instance.Header.Icon.Image = imageparser.GetAsset(Groupbox)
 		Groupbox.Instance.Header.UIPadding.PaddingLeft = UDim.new(0, (NewGroupboxConfig.Icon == nil) and 6 or 29)
 		Groupbox.Config = NewGroupboxConfig
 	end

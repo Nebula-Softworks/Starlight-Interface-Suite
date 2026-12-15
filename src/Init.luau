@@ -8,7 +8,6 @@ local _Elements = require("@self/Elements")
 local Enums = require("@self/Utilities/Enums")
 
 local binder = require("@packages/binder")
-local ImageParser = require("./Utilities/ImageParser")
 
 local GUI = Creator:New("ScreenGui", {
 	Name = "Starlight Interface Suite",

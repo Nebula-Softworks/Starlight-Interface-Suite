@@ -30,11 +30,12 @@ function module:Notify(data: {
 	if data.Icon == nil then
 		data.Icon = 110935784457491
 	end
-	if not imageparser.GetAsset(data.Icon) then
+	if not imageparser.GetAsset(data) then
 		imageparser.AddAsset(
-			data.Icon,
+			data,
 			typeof(data.Icon) == "number" and data.Icon or nil,
-			typeof(data.Icon) ~= "number" and data.Icon or nil
+			typeof(data.Icon) ~= "number" and data.Icon or nil,
+			typeof(data.Icon) ~= "number"
 		)
 	end
 
