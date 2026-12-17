@@ -57,36 +57,14 @@ Reference the [Starlight Documentation](https://starlight.best) for installation
 > Using Starlight Gen1 before the Revamp? Visit the [Legacy Documentation](https://docs.nebulasoftworks.xyz/starlight).
   
 
-## Editing the project
-You can edit/modify the project for your personal use or to contribute to the Starlight Ecosystem.  
-To start, clone the repository to your local machine `git clone https://github.com/Nebula-Softworks/Starlight-Interface-Suite.git`.  
-This will save the entire repository onto your drive and you can edit it freely in your code editor.  
-Feel free to commit changes, and modify the code to your liking.  
-If you are contributing to our ecosystem, you can either create a pull request including a commit(s) of your change **OR** you may create your changes in an addon/plugin. Commit and create a pull request with your addon in the `addons/` folder. The addon method is great for implementing a separate feature that may not be universally useful but will be in handy in certain
-  
-### How To Compile Your Changes?
-> You Will Need Performant Node Package Manager (pnpm)  
-
-Open the repo in your VSC Workspace OR Open the repo in Powershell/Command Prompt.  
-Install the node_modules by running `pnpm install` if you have not.  
-Now, run `pnpm build`. Your changes will be bundled into the result at `dist/Starlight.Interface.Suite.luau` and `dist/Starlight.Interface.Suite.rbxm`.  
-View the `build` folder to see and edit how the code is generated, including the header paragraph etc.  
-  
-#### Using The Dev-Server Method
-> You will need Python for this  
-
-After completing the first 3 steps, run `pnpm dev-server` instead of building. Whenever you save changes, the `dist/main.luau` file will automatically update.  
-In addition, the code will be generated with much more readable content, allowing for easier debugging.  
-Replace your URL for HttpGet with `http://localhost:8642/dist/main.luau` - if you have changed the port, change it here as well.  
-  
-> You can replace all of the pnpm commands with npm run if you know what you are doing and do not wish to use pnpm.  
+## Contributing
+See [CONTRIBUTING.md](/CONTRIBUTING.md) for setup, compiling and pull request guidance. Ensure your code follows the Selene configuration in the repository, and is formatted with Stylua. When ready, make a pull request against `dev`.  
   
 
 ## Supporting the Project
 If you'd like to help fund and support the project, consider donating via any of the following methods:  
-- **[Nebula Softworks Donation Centre (Most Preferred)](https://hunt3r.mykomerza.com/)**  
+- **Donate Robux to @hunt3rvbl on Roblox**  
 - **[Discord Server Boosting](https://dsc.gg/nebulasoftworks)**  
-- **[mrkillinghunt3r's Patreon](https://patreon.com/user?u=72586596)**
 > If you'd like to donate via Crypto, you may DM a Senior Manager in the discord server.  
   
   

@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest an improvement or new capability for Starlight
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Starlight.
+
+        Search existing issues before submitting. Do not include credentials, access tokens, personal data, or other sensitive information. 
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched the existing open and closed issues and did not find an existing proposal.
+          required: true
+        - label: This request describes a problem or use case, not a support request or security vulnerability.
+          required: true
+        - label: I have removed credentials and other sensitive information from this request.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the user need or limitation independently of any particular solution.
+      placeholder: I am trying to ... but ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain how you would like Starlight to implement this feature.
+      placeholder: ...
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example usage or interface
+      description: Show how the proposed feature or behavior might be used, when applicable.
+      render: lua
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add mockups, references, compatibility concerns, or other relevant information.
+      placeholder: Drag mockups here or add links and context.

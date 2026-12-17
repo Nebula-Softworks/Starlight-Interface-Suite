@@ -1,0 +1,94 @@
+name: Bug report
+description: Report a reproducible problem with Starlight
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        Search existing issues before submitting. Do not include credentials, access tokens, private endpoints, personal data, or other sensitive information.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched the existing open and closed issues and did not find a duplicate.
+          required: true
+        - label: This is a bug report, not a support request or security vulnerability.
+          required: true
+        - label: I have removed credentials and other sensitive information from this report.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Clearly and concisely describe the problem and its impact.
+      placeholder: What happened, and how does it affect your use of Starlight?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Affected version or commit
+      description: Provide the Starlight release, branch, or full commit SHA.
+      placeholder: master at a95a26... or vX.Y.Z
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime environment
+      description: Name the Roblox executor and its version.
+      placeholder: Runtime name and version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Include the operating system, device type, and relevant Roblox client version.
+      placeholder: Windows 11, desktop, Roblox client version ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest reliable sequence that demonstrates the problem.
+      placeholder: List...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Share the smallest Luau snippet or a link to a repository that reproduces the issue, when available.
+      render: lua
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: Describe what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: Describe what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or recordings
+      description: Paste relevant logs or attach screenshots or recordings. Redact sensitive information first.
+      placeholder: Drag screenshots or recordings here, or paste sanitized logs.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Any additional info.
