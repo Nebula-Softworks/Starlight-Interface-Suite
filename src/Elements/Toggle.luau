@@ -111,18 +111,38 @@ return function(
 
 	local isHover = false
 
-	Toggle.OnChecked = binder.Wrap(Toggle.OnChecked, {}, nil, { "Connect", "Once", "Fire" })
+	Toggle.OnChecked = binder.Wrap(Toggle.OnChecked, {}, nil, { "Wait", "Connect", "Once", "Fire" })
 	Toggle = binder.Wrap(Toggle, {}, nil, { "Type" })
 	local currentCallbackConnection = nil
 	local Tooltip
 	Toggle.Config = binder.Wrap(Toggle.Config, {
 		CurrentValue = function(value)
-			Toggle.OnChecked:Fire(value)
+			local hasError = Toggle.OnChecked:Fire(value)
+			if hasError then
+				Toggle.Instance.Text = "Callback Error"
+				services.TweenService
+					:Create(
+						Toggle.Instance,
+						TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+						{ BackgroundTransparency = 0.7 }
+					)
+					:Play()
+				task.delay(1.5, function()
+					Toggle.Instance.Text = Toggle.Config.Name
+					services.TweenService
+						:Create(
+							Toggle.Instance,
+							TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+							{ BackgroundTransparency = 1 }
+						)
+						:Play()
+				end)
+			end
 			services.TweenService
 				:Create(
 					Toggle.Instance.Checkbox,
 					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
-					{ BackgroundTransparency = 0 }
+					{ BackgroundTransparency = value and 0 or 0.9 }
 				)
 				:Play()
 		end,
@@ -150,10 +170,9 @@ return function(
 			if currentCallbackConnection then
 				currentCallbackConnection:Disconnect()
 			end
-			Toggle.OnChecked:Connect(value)
+			currentCallbackConnection = Toggle.OnChecked:Connect(value)
 		end,
 	})
-	binder.Apply(Config, Toggle.Config)
 
 	Toggle.Instance = New("TextLabel", {
 		Parent = Container.ElementContainer,
@@ -214,6 +233,8 @@ return function(
 		}),
 	})
 
+	binder.Apply(Config, Toggle.Config)
+
 	Creator:AddSignal(Toggle.Instance.MouseEnter, function()
 		isHover = true
 		if Toggle.CurrentValue then
@@ -230,27 +251,7 @@ return function(
 	end)
 
 	Creator:AddSignal((Toggle.Instance.Checkbox.Interact :: TextButton).MouseButton1Click, function()
-		local hasError = Toggle.OnChecked:Fire()
-		if hasError then
-			Toggle.Instance.Text = "Callback Error"
-			services.TweenService
-				:Create(
-					Toggle.Instance,
-					TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
-					{ BackgroundTransparency = 0.7 }
-				)
-				:Play()
-			task.delay(1.5, function()
-				Toggle.Instance.Text = Toggle.Config.Name
-				services.TweenService
-					:Create(
-						Toggle.Instance,
-						TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
-						{ BackgroundTransparency = 1 }
-					)
-					:Play()
-			end)
-		end
+		Toggle.Config.CurrentValue = not Toggle.Config.CurrentValue
 	end)
 
 	-- tooltip

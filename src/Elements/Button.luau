@@ -355,7 +355,7 @@ return function(
 			if currentCallbackConnection then
 				currentCallbackConnection:Disconnect()
 			end
-			Button.Clicked:Connect(value)
+			currentCallbackConnection = Button.Clicked:Connect(value)
 		end,
 	})
 
@@ -694,7 +694,7 @@ return function(
 				if currentCallbackConnection then
 					currentCallbackConnection:Disconnect()
 				end
-				Button.Clicked:Connect(value)
+				currentCallbackConnection = Button.Clicked:Connect(value)
 			end,
 		})
 

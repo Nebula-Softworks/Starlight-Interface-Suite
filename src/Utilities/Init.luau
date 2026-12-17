@@ -219,7 +219,11 @@ function module:MakeDraggable(Bar, Window: Frame)
 end
 
 local function Tween(object: Instance, goal: { [string]: any }, callback, tweenin)
-	local tween = services.TweenService:Create(object, tweenin or Tween.Info(), goal)
+	local tween = services.TweenService:Create(
+		object,
+		tweenin or TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+		goal
+	)
 	tween.Completed:Once(callback or function() end)
 	tween:Play()
 end

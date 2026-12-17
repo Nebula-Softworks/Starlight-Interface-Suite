@@ -1,25 +1,22 @@
-local binder = require("@packages/binder")
 local Creator = require("../Acrylic/Creator")
-local utilities = require("../Utilities")
-local services = require("../Utilities/Services")
 
 return function(
 	ModalConfig: {
 		Title: string,
-		Content: string | nil,
-		AllowBackgroundExit: boolean | nil,
+		Content: string?,
+		AllowBackgroundExit: boolean?,
 		Actions: {
 			Primary: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 			Danger: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 			[any]: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 		},
 	},

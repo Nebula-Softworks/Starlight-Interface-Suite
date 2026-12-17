@@ -392,20 +392,20 @@ return function(
 
 	function Window:CreateModal(ModalConfig: {
 		Title: string,
-		Content: string | nil,
-		AllowBackgroundExit: boolean | nil,
+		Content: string?,
+		AllowBackgroundExit: boolean?,
 		Actions: {
 			Primary: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 			Danger: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 			[any]: {
 				Name: string,
-				Callback: () -> nil | nil,
+				Callback: (() -> nil)?,
 			},
 		},
 	})
@@ -477,6 +477,8 @@ return function(
 				end
 			else
 				strokeRotation:Pause()
+				-- im too lazy AND stupid to come up with a zindex system that will make the order of inactive windows based on when they were last active
+				-- if you wanna help, you can pull request a change and ill merge and credit you
 				WindowInstance.ZIndex = WindowInstance.LayoutOrder * 6
 			end
 		end

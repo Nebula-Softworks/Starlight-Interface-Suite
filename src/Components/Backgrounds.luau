@@ -28,7 +28,7 @@ return function(GUI: ScreenGui, Library)
 		ZIndex = -10000 + 1,
 		Parent = Holder,
 		Image = imageparser.GetAsset("SnowfallBackground"),
-		ImageTransparency = 0.5,
+		ImageTransparency = 0.7,
 		ScaleType = Enum.ScaleType.Crop,
 		ThemeData = {
 			ImageColor3 = "White",
@@ -38,7 +38,7 @@ return function(GUI: ScreenGui, Library)
 	services.TweenService
 		:Create(
 			Snowfall,
-			TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false),
+			TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false),
 			{ Position = UDim2.fromScale(0, 0.05) }
 		)
 		:Play()
