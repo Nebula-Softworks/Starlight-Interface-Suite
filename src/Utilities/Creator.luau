@@ -90,6 +90,9 @@ function Creator:AddSignal(Signal, Function)
 end
 
 function Creator:RemoveSignal(Connection: RBXScriptConnection)
+	if not Connection then
+		return
+	end
 	table.remove(Creator.Signals, table.find(Creator.Signals, Connection))
 	Connection:Disconnect()
 end

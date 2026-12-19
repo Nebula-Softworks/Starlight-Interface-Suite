@@ -155,7 +155,7 @@ return function(
 				)
 				:Play()
 			Slider.Instance.Value.Text =
-				`{value}<font size ="10"> {Slider.Config.Suffix}{Slider.Config.HideMax and ("/" .. tostring(
+				`{value}<font size ="10"> {Slider.Config.Suffix or ""}{Slider.Config.HideMax and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
@@ -180,13 +180,13 @@ return function(
 		end,
 		Suffix = function(value: string)
 			Slider.Instance.Value.Text =
-				`{Slider.Config.CurrentValue}<font size ="10"> {value}{Slider.Config.HideMax and ("/" .. tostring(
+				`{Slider.Config.CurrentValue}<font size ="10"> {value or ""}{Slider.Config.HideMax and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
 		HideMax = function(value: boolean)
 			Slider.Instance.Value.Text =
-				`{Slider.Config.CurrentValue}<font size ="10"> {Slider.Config.Suffix}{value and ("/" .. tostring(
+				`{Slider.Config.CurrentValue}<font size ="10"> {Slider.Config.Suffix or ""}{value and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
