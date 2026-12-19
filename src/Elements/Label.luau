@@ -57,6 +57,20 @@ return function(
 
 	binder.Apply(Config, Label.Config)
 
+	local zindexupd = Creator:AddSignal(
+		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		function()
+			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+			Label.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+		end
+	)
+
+	function Label:Destroy()
+		Label.Instance:Destroy()
+		zindexupd:Disconnect()
+		Label = nil
+	end
+
 	-- sub elements
 	function Label:_UpdatePositions() end
 
