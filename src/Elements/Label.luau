@@ -1,0 +1,71 @@
+local binder = require("@packages/binder")
+local Creator = require("../Acrylic/Creator")
+local utilities = require("../Utilities")
+
+return function(
+	Config: {
+		Text: string,
+	},
+	ElementContainer,
+	Library
+)
+	if not Config.Text or utilities:Trim(Config.Text) == "" then
+		return task.spawn(
+			error,
+			"Starlight Interface Suite | Specify text for a label!\nStarlight Interface Suite | If you just want to create a keybind or color picker, consider creating it on a toggle."
+		)
+	end
+
+	local New = function(Class, Properties, Children)
+		Creator:New(Class, Properties, Children, Library)
+	end
+
+	local Label = {
+		Type = "Label",
+		InputBinds = {},
+		ColorPickers = {},
+
+		Config = Config,
+	}
+
+	Label = binder.Wrap(Label, {}, nil, { "Type" })
+	Label.Config = binder.Wrap(Label.Config, {
+		Text = function(value: string)
+			Label.Instance.Text = value
+		end,
+	})
+
+	Label.Instance = New("TextLabel", {
+		Name = "LABEL_" .. Label.Config.Text:sub(1, 10),
+		Parent = ElementContainer,
+
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Size = UDim2.fromOffset(100, 20),
+		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		TextWrapped = true,
+		ThemeData = {
+			TextColor3 = "PrimaryText",
+		},
+	}, {
+		New("UIPadding", {
+			PaddingLeft = UDim.new(0, -2),
+			PaddingRight = UDim.new(0, 4),
+			PaddingTop = UDim.new(0, 4),
+		}),
+	})
+
+	binder.Apply(Config, Label.Config)
+
+	-- sub elements
+	function Label:_UpdatePositions() end
+
+	function Label:CreateInputBind(...)
+		-- return Elements.Keybind(Label, ...)
+	end
+	function Label:CreateColorPicker(...)
+		-- return Elements.ColorPicker(Label, ...)
+	end
+
+	return Label
+end
