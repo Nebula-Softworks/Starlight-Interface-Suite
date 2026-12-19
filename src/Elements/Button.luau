@@ -36,7 +36,7 @@ return function(
 	}
 
 	local Button = {
-		Type = "BUTTON",
+		Type = "Button",
 		Clicked = {
 			Wait = function(self)
 				waitedForClick = false

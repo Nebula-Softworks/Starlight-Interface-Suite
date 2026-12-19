@@ -1,6 +1,6 @@
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
-local Acrylic = require("../Acrylic")
+local _Acrylic = require("../Acrylic")
 local imageparser = require("../Utilities/ImageParser")
 
 return function(GUI: ScreenGui, Library)

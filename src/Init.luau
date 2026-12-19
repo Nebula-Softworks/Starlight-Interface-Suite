@@ -5,7 +5,7 @@ local Creator = require("@self/Utilities/Creator")
 local Components = require("@self/Components")
 local Themes = require("@self/Themes")
 local _Elements = require("@self/Elements")
-local Enums = require("@self/Utilities/Enums")
+local Enums = require("./Utilities/Enums") -- luau lsp fix exported types for @self please ong
 
 local binder = require("@packages/binder")
 

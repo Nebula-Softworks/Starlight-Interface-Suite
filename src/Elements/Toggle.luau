@@ -39,7 +39,7 @@ return function(
 	}
 
 	local Toggle = {
-		Type = "TOGGLE",
+		Type = "Toggle",
 		InputBinds = {},
 		ColorPickers = {},
 
@@ -277,6 +277,8 @@ return function(
 	end
 
 	-- sub elements
+	function Toggle:_UpdatePositions() end
+
 	function Toggle:CreateInputBind(...)
 		-- return Elements.Keybind(Toggle, ...)
 	end

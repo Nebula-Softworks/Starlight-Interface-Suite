@@ -1,4 +1,4 @@
-local Config = require("../Config")
+local _Config = require("../Config")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local imageparser = require("../Utilities/ImageParser")
