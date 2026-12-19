@@ -22,6 +22,10 @@ return function(
 	Container,
 	Library
 )
+	if not Config.CurrentValue then
+		Config.CurrentValue = Config.Range[1]
+	end
+
 	local New = function(Class, Properties, Children)
 		Creator:New(Class, Properties, Children, Library)
 	end
@@ -195,6 +199,7 @@ return function(
 		Size = UDim2.fromOffset(100, 32),
 		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		TextYAlignment = Enum.TextYAlignment.Top,
 		ThemeData = {
 			BackgroundColor3 = "Bad", -- error handling
 			TextColor3 = "PrimaryText",

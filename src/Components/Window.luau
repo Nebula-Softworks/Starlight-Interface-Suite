@@ -423,7 +423,7 @@ return function(
 
 		local strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(5, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject, _)
@@ -672,7 +672,7 @@ return function(
 
 		local strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(5, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject, _)
@@ -924,7 +924,7 @@ return function(
 
 		local strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(5, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject, _)

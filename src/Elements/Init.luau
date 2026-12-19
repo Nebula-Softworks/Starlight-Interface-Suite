@@ -5,3 +5,7 @@ return setmetatable({}, {
 		return require(`@self/{key}`)
 	end,
 })
+
+-- for every element while you can use the Callback property, its recommended to just use :Connect and :Disconnect on your own on the element's event properties
+-- this offers alot more customisability and direct-ness compared to a function property.
+-- But of course you can use callback, and changing the callback property dynamically will update the function.
