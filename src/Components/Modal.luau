@@ -1,4 +1,4 @@
-local Creator = require("../Acrylic/Creator")
+local Creator = require("../Utilities/Creator")
 
 return function(
 	ModalConfig: {
