@@ -141,16 +141,23 @@ return function(
 						:Play()
 				end)
 			end
+			local percentage = 0
+			for i = 1, #Slider.Config.Range - 1 do
+				if value <= Slider.Config.Range[i + 1] or i == #Slider.Config.Range - 1 then
+					percentage = (
+						(i - 1)
+						+ (value - Slider.Config.Range[i]) / (Slider.Config.Range[i + 1] - Slider.Config.Range[i])
+					) / (#Slider.Config.Range - 1)
+					break
+				end
+			end
+
 			services.TweenService
 				:Create(
 					Slider.Instance.SliderItem.PART_Progress,
 					TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 					{
-						Size = UDim2.fromScale(
-							(value - Slider.Config.Range[1])
-								/ (Slider.Config.Range[#Slider.Config.Range] - Slider.Config.Range[1]),
-							1
-						),
+						Size = UDim2.fromScale(percentage, 1),
 					}
 				)
 				:Play()
