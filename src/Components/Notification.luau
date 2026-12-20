@@ -30,12 +30,13 @@ function module:Notify(data: {
 	if data.Icon == nil then
 		data.Icon = 110935784457491
 	end
-	if not imageparser.GetAsset(data) then
+	if not imageparser.GetAsset(data.Title) then
 		imageparser.AddAsset(
-			data,
+			data.Title,
 			typeof(data.Icon) == "number" and data.Icon or nil,
 			typeof(data.Icon) ~= "number" and data.Icon or nil,
-			typeof(data.Icon) ~= "number"
+			typeof(data.Icon) ~= "number",
+			true
 		)
 	end
 
@@ -101,7 +102,7 @@ function module:Notify(data: {
 				Position = UDim2.new(0, 7, 0.5, 0),
 				Size = UDim2.fromOffset(18, 18),
 				ZIndex = 2147483643,
-				Image = imageparser.GetAsset(data.Icon),
+				Image = imageparser.GetAsset(data.Title),
 				ScaleType = Enum.ScaleType.Crop,
 				ThemeData = {
 					ImageColor3 = "PrimaryText",

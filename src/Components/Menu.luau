@@ -91,11 +91,13 @@ function MenuModule.Init(Library)
 end
 
 function MenuModule.Update(Window)
-	if not imageparser.GetAsset(Window.Config.Icon) then
+	if not imageparser.GetAsset(Window.Config.Title) then
 		imageparser.AddAsset(
-			Window.Config.Icon,
+			Window.Config.Title,
 			typeof(Window.Config.Icon) == "number" and Window.Config.Icon or nil,
-			typeof(Window.Config.Icon) ~= "number" and Window.Config.Icon or nil
+			typeof(Window.Config.Icon) ~= "number" and Window.Config.Icon or nil,
+			typeof(Window.Config.Icon) ~= "number",
+			true
 		)
 	end
 
@@ -127,7 +129,7 @@ function MenuModule.Update(Window)
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(22, 22),
 			ZIndex = 1000000001,
-			Image = imageparser.GetAsset(Window.Config.Icon),
+			Image = imageparser.GetAsset(Window.Config.Title),
 			ScaleType = Enum.ScaleType.Crop,
 			ThemeData = {
 				ImageColor3 = "Accent",
