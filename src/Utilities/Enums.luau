@@ -4,6 +4,7 @@ export type KeyService = number
 export type KeybindType = number
 export type GetKeyType = number
 export type EspItemType = number
+export type HeightMethod = number
 
 export type SubWindowTypes = {
 	Custom: SubWindowType,
@@ -41,6 +42,11 @@ export type EspItemTypes = {
 	Player: EspItemType,
 	Fixed: EspItemType,
 	Custom: EspItemType,
+}
+
+export type HeightMethods = {
+	Absolute: HeightMethod,
+	AspectRatio: HeightMethod,
 }
 
 return {
@@ -81,5 +87,10 @@ return {
 		Player = 0,
 		Fixed = 1,
 		Custom = 2,
+	},
+
+	HeightMethods = {
+		Absolute = 0,
+		AspectRatio = 1,
 	},
 }
