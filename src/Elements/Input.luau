@@ -20,7 +20,7 @@ return function(
 		ConfigFlag: any?,
 		IgnoreConfig: boolean?,
 	},
-	ElementContainer,
+	Container,
 	Library
 )
 	local New = function(Class, Properties, Children)
@@ -172,7 +172,7 @@ return function(
 
 	Input.Instance = New("TextLabel", {
 		Name = "INPUT_" .. Input.Config.Name,
-		Parent = ElementContainer,
+		Parent = Container.ElementContainer,
 
 		Size = UDim2.fromOffset(100, 54),
 		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,

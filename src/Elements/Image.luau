@@ -10,7 +10,7 @@ return function(
 		Image: string? | number?,
 		AspectRatio: number?,
 	},
-	ElementContainer,
+	Container,
 	Library
 )
 	if not Config.Image or (typeof(Config.Image) == "string" and utilities:Trim(Config.Image) == "") then
@@ -49,7 +49,7 @@ return function(
 
 	Image.Instance = New("Frame", {
 		Name = "IMAGE_" .. tostring(Image.Config.Image):sub(1, 10),
-		Parent = ElementContainer,
+		Parent = Container.ElementContainer,
 
 		BackgroundTransparency = 1,
 		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,

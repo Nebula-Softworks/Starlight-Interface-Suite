@@ -6,7 +6,7 @@ return function(
 	Config: {
 		Text: string,
 	},
-	ElementContainer,
+	Container,
 	Library
 )
 	if not Config.Text or utilities:Trim(Config.Text) == "" then
@@ -37,7 +37,7 @@ return function(
 
 	Label.Instance = New("TextLabel", {
 		Name = "LABEL_" .. Label.Config.Text:sub(1, 10),
-		Parent = ElementContainer,
+		Parent = Container.ElementContainer,
 
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromOffset(100, 20),
