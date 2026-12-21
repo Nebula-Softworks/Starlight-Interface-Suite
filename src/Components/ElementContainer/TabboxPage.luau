@@ -1,4 +1,5 @@
 local Components = require("../../Components")
+local binder = require("@packages/binder")
 local Creator = require("../../Utilities/Creator")
 local services = require("../../Utilities/Services")
 
@@ -64,6 +65,14 @@ return function(Title: string, Tabbox, Library)
 	})
 	Tab.ElementContainer = Tab.Instances.Page
 
+	Tab.Config = binder.Wrap(Tab.Config, {
+		Title = function(newTitle)
+			Tab.Instances.Page.Name = "Tab_" .. newTitle
+			Tab.Instances.Navigator.Name = "Tab_" .. newTitle
+			Tab.Instances.Navigator.Text = newTitle
+		end,
+	})
+
 	function Tab:Select()
 		Tabbox.Instance.PART_Content.UIPageLayout:JumpTo(Tab.Instances.Page)
 		Tabbox.SelectedTab = Tab
@@ -95,13 +104,6 @@ return function(Title: string, Tabbox, Library)
 		Tabbox:UpdateSize()
 	end
 	Creator:AddSignal(Tab.Instances.Navigator.MouseButton1Click, Tab.Select)
-
-	function Tab:Set(newTitle)
-		Tab.Config = { Title = newTitle }
-		Tab.Instances.Page.Name = "Tab_" .. newTitle
-		Tab.Instances.Navigator.Name = "Tab_" .. newTitle
-		Tab.Instances.Navigator.Text = newTitle
-	end
 
 	return Tab
 end

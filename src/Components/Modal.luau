@@ -1,4 +1,5 @@
 local Creator = require("../Utilities/Creator")
+local binder = require("@packages/binder")
 
 return function(
 	ModalConfig: {
@@ -27,10 +28,27 @@ return function(
 		Creator:New(Class, Properties, Children, Library)
 	end
 
-	local Modal = {}
+	local Modal = {
+		Type = "Modal",
+
+		Config = ModalConfig,
+	}
+
+	Modal = binder.Wrap(Modal, {}, nil, {
+		"Type",
+	})
+	Modal.Config = binder.Wrap(Modal.Config, {
+		Title = function(value)
+			Modal.Instance.Name = "MODAL_" .. value
+			Modal.Instance.Title.Text = value
+		end,
+		Content = function(value)
+			Modal.Instance.Content.Text = value
+		end,
+	})
 
 	Modal.Instance = New("Frame", {
-		Name = "MODAL_" .. ModalConfig.Title,
+		Name = "MODAL_" .. Modal.Config.Title,
 		Parent = holder,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -90,7 +108,7 @@ return function(
 			Name = "Title",
 			Size = UDim2.new(1, 0, 0, 18),
 			ZIndex = holder.ZIndex + 3,
-			Text = ModalConfig.Title,
+			Text = Modal.Config.Title,
 			TextSize = 14,
 			TextTransparency = 0.12,
 			TextYAlignment = Enum.TextYAlignment.Top,
@@ -110,7 +128,7 @@ return function(
 			Position = UDim2.fromOffset(0, 26),
 			Size = UDim2.new(1, 0, 1, -66),
 			ZIndex = holder.ZIndex + 3,
-			Text = ModalConfig.Content,
+			Text = Modal.Config.Content,
 			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Medium),
 			TextSize = 14,
 			TextYAlignment = Enum.TextYAlignment.Top,
@@ -166,17 +184,19 @@ return function(
 		end
 	end)
 
-	function Modal.Destroy()
+	function Modal:Destroy()
 		Modal.Instance:Destroy()
 		Modal = nil
 		zindexupd:Disconnect()
 	end
 
-	if ModalConfig.AllowBackgroundExit then
-		Creator.AddSignal((Modal.Instance :: TextButton).MouseButton1Click, Modal.Destroy)
-	end
+	Creator.AddSignal((Modal.Instance :: TextButton).MouseButton1Click, function()
+		if Modal.Config.AllowBackgroundExit then
+			Modal:Destroy()
+		end
+	end)
 
-	for class, button in pairs(ModalConfig.Actions) do
+	for class, button in pairs(Modal.Config.Actions) do
 		local btn
 		if class == "Primary" then
 			btn = New("TextButton", {

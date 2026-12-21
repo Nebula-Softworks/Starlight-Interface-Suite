@@ -144,7 +144,7 @@ return function(
 	Tabbox:UpdateSize()
 
 	function Tabbox:CreateTab(TabTitle, exists)
-		local tab = Components.ElementContainer.TabboxPage(TabTitle, Tabbox, Library)
+		local tab = Components["ElementContainer.TabboxPage"](TabTitle, Tabbox, Library)
 		if Tabbox.SelectedTab == nil then
 			tab:Select()
 		end

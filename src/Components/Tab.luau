@@ -38,9 +38,21 @@ function TabModule:New(Title: string)
 		Boxes = {},
 		TabIndex = TabModule.TabCount,
 	}
-	Tab = binder.Wrap(Tab, {}, nil, {
-		"Type",
-	})
+	Tab = binder.Wrap(
+		Tab,
+		{
+			Title = function(newTitle)
+				Tab.Instances.Navigator.TextLabel.Text = newTitle
+				Tab.Instances.Navigator.Grey.Text = newTitle
+				Tab.Instances.Navigator.Name = "Tab_" .. newTitle
+				Tab.Instances.Page.Name = "Tab_" .. newTitle
+			end,
+		},
+		nil,
+		{
+			"Type",
+		}
+	)
 
 	Tab.Instances.Navigator = New("TextButton", {
 		Name = "Tab_" .. Title,
@@ -194,13 +206,6 @@ function TabModule:New(Title: string)
 		TabModule:SelectTab(Tab)
 	end)
 
-	function Tab:Set(newTitle: string)
-		Tab.Instances.Navigator.TextLabel.Text = newTitle
-		Tab.Instances.Navigator.Grey.Text = newTitle
-		Tab.Instances.Navigator.Name = "Tab_" .. newTitle
-		Tab.Instances.Page.Name = "Tab_" .. newTitle
-	end
-
 	function Tab:SetHeaderBox(Header: string, Content: string, Color: Color3)
 		if not Color then
 			Creator:AddThemeObject(
@@ -264,7 +269,7 @@ function TabModule:New(Title: string)
 	})
 		local parent = (GroupboxConfig.Column == Enums.GroupboxColumns.Left) and Tab.Instances.Page.Columns.Left
 			or Tab.Instances.Page.Columns.Right
-		local box = Components.Groupbox(GroupboxConfig, Tab, parent, TabModule.Library)
+		local box = Components["ElementContainer.Groupbox"](GroupboxConfig, Tab, parent, TabModule.Library)
 		table.insert(Tab.Boxes, box)
 		return box
 	end
@@ -282,6 +287,110 @@ function TabModule:New(Title: string)
 		table.insert(Tab.Boxes, box)
 		return box
 	end
+
+	return Tab
+end
+
+function TabModule:Custom(Title: string, Instance: GuiObject)
+	TabModule.TabCount += 1
+	local Tab = {
+		Type = "TAB",
+
+		Title = Title,
+		Instances = {
+			Navigator = nil,
+			Page = nil,
+		},
+		TabIndex = TabModule.TabCount,
+	}
+	Tab = binder.Wrap(
+		Tab,
+		{
+			Title = function(newTitle)
+				Tab.Instances.Navigator.TextLabel.Text = newTitle
+				Tab.Instances.Navigator.Grey.Text = newTitle
+				Tab.Instances.Navigator.Name = "Tab_" .. newTitle
+				Tab.Instances.Page.Name = "Tab_" .. newTitle
+			end,
+		},
+		nil,
+		{
+			"Type",
+		}
+	)
+
+	Tab.Instances.Navigator = New("TextButton", {
+		Name = "Tab_" .. Title,
+		AutomaticSize = Enum.AutomaticSize.X,
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(0, 26),
+		LayoutOrder = Tab.TabIndex,
+		Parent = TabModule.Window.Instance.TabBar.Tabs,
+		ZIndex = TabModule.Window.Instance.ZIndex + 1,
+	}, {
+		New("UICorner", {
+			CornerRadius = UDim.new(0.25, 0),
+		}),
+		New("UIPadding", {
+			PaddingBottom = UDim.new(0, 3),
+			PaddingTop = UDim.new(0, 3),
+			PaddingLeft = UDim.new(0, 6),
+			PaddingRight = UDim.new(0, 6),
+		}),
+		New("TextLabel", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			AutomaticSize = Enum.AutomaticSize.X,
+			Position = UDim2.fromScale(0, 0.5),
+			Size = UDim2.fromScale(0, 1),
+			ZIndex = TabModule.Window.Instance.ZIndex + 2,
+			Text = Title,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			TextTransparency = 1,
+			ThemeData = {
+				TextColor3 = "Accent",
+			},
+		}),
+		New("TextLabel", {
+			Name = "Grey",
+			AnchorPoint = Vector2.new(0, 0.5),
+			AutomaticSize = Enum.AutomaticSize.X,
+			Position = UDim2.fromScale(0, 0.5),
+			Size = UDim2.fromScale(0, 1),
+			ZIndex = TabModule.Window.Instance.ZIndex + 1,
+			Text = Title,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			TextTransparency = 0.3,
+			ThemeData = {
+				TextColor3 = "PrimaryText",
+			},
+		}),
+	})
+
+	Tab.Instances.Page = New("Frame", {
+		Name = "Tab_" .. Title,
+		Parent = TabModule.Window.Instance.Content,
+		BackgroundTransparency = 1,
+		LayoutOrder = Tab.TabIndex,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = TabModule.Window.Instance.ZIndex + 2,
+		ClipsDescendants = true,
+	}, {
+		Instance,
+	})
+
+	Creator:AddSignal(Tab.Instances.Navigator.MouseButton1Click, function()
+		TabModule:SelectTab(Tab)
+	end)
+
+	Creator:AddSignal(TabModule.Window.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Tab.Instances.Navigator.ZIndex = TabModule.Window.Instance.ZIndex + 1
+		Tab.Instances.Navigator.TextLabel.ZIndex = TabModule.Window.Instance.ZIndex + 2
+		Tab.Instances.Navigator.Grey.ZIndex = TabModule.Window.Instance.ZIndex + 2
+
+		Tab.Instances.Page.ZIndex = TabModule.Window.Instance.ZIndex + 2
+		Tab.Instances.Page:FindFirstChildOfClass("Frame").ZIndex = TabModule.Window.Instance.ZIndex + 2
+	end)
 
 	return Tab
 end

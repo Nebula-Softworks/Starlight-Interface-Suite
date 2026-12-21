@@ -1,4 +1,5 @@
 local Components = require("../../Components")
+local binder = require("@packages/binder")
 local Creator = require("../../Utilities/Creator")
 local imageparser = require("../../Utilities/ImageParser")
 local Enums = require("../../Utilities/Enums")
@@ -26,14 +27,33 @@ return function(
 		Library = Library,
 	}, Components.ElementContainer)
 
-	if not imageparser.GetAsset(Groupbox) then
+	if not imageparser.GetAsset((Parent.Title or "") .. Groupbox.Config.Title) then
 		imageparser.AddAsset(
-			Groupbox,
+			(Parent.Title or "") .. Groupbox.Config.Title,
 			typeof(Groupbox.Config.Icon) == "number" and Groupbox.Config.Icon or nil,
 			typeof(Groupbox.Config.Icon) ~= "number" and Groupbox.Config.Icon or nil,
 			typeof(Groupbox.Config.Icon) ~= "number"
 		)
 	end
+
+	Groupbox.Config = binder.Wrap(Groupbox.Config, {
+		Icon = function(value)
+			imageparser.AddAsset(
+				(Parent.Title or "") .. Groupbox.Config.Title,
+				typeof(value) == "number" and value or nil,
+				typeof(value) ~= "number" and value or nil,
+				typeof(value) ~= "number",
+				true
+			)
+			Groupbox.Instance.Header.Icon.Image = imageparser.GetAsset(Groupbox)
+			Groupbox.Instance.Header.UIPadding.PaddingLeft = UDim.new(0, (value == nil) and 6 or 29)
+		end,
+		Title = function(value)
+			Groupbox.Instance.Header.Text = value
+			Groupbox.Instance.Header.UIPadding.PaddingLeft = UDim.new(0, (value == nil) and 6 or 29)
+			Groupbox.Instance.Name = "Groupbox_" .. value
+		end,
+	})
 
 	Groupbox.Instance = New("Frame", {
 		Name = "Groupbox_" .. GroupboxConfig.Title,
@@ -132,28 +152,6 @@ return function(
 			HorizontalFlex = Enum.UIFlexAlignment.Fill,
 		}),
 	})
-
-	function Groupbox:Set(NewGroupboxConfig: {
-		Title: string,
-		Icon: string? | number?,
-		Column: number,
-	})
-		if NewGroupboxConfig.Column ~= GroupboxConfig.Column then
-			task.spawn(error, "Starlight Interface Suite | Cannot change a Column after creation")
-		end
-		if not imageparser.GetAsset(Groupbox) then
-			imageparser.AddAsset(
-				Groupbox,
-				typeof(NewGroupboxConfig.Icon) == "number" and NewGroupboxConfig.Icon or nil,
-				typeof(NewGroupboxConfig.Icon) ~= "number" and NewGroupboxConfig.Icon or nil,
-				typeof(NewGroupboxConfig.Icon) ~= "number"
-			)
-		end
-		Groupbox.Instance.Header.Text = NewGroupboxConfig.Title
-		Groupbox.Instance.Header.Icon.Image = imageparser.GetAsset(Groupbox)
-		Groupbox.Instance.Header.UIPadding.PaddingLeft = UDim.new(0, (NewGroupboxConfig.Icon == nil) and 6 or 29)
-		Groupbox.Config = NewGroupboxConfig
-	end
 	-- ELEMENT FUNCTIONS ARE IN SRC/COMPONENTS/ELEMENTCONTAINER/INIT.LUAU IF THATS WHAT YOU ARE LOOKING FOR
 
 	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
