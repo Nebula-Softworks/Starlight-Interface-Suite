@@ -415,7 +415,7 @@ return function(
 		if ModalConfig.Content == nil then
 			ModalConfig.Content = ""
 		end
-		if #ModalConfig.Actions < 1 then
+		if #ModalConfig.Actions < 1 and not ModalConfig.AllowBackgroundExit then
 			ModalConfig.Actions = {
 				{
 					Name = "Cancel",

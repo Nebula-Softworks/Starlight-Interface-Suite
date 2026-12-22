@@ -42,6 +42,11 @@ function binder.Wrap(
 		__newindex = function(_, key, value)
 			local handler = bindings[key]
 
+			if readOnlys and table.find(readOnlys, key) then
+				task.spawn(error, `Binder Module | Property: {key} is Read Only!`)
+				return
+			end
+
 			if handler then
 				handler(value)
 			end
@@ -50,13 +55,11 @@ function binder.Wrap(
 					instance[key] = value
 				end)
 
-				if not ok and not (readOnlys and table.find(readOnlys, key)) then
+				if not ok then
 					object[key] = value
 				end
 			else
-				if not (readOnlys and table.find(readOnlys, key)) then
-					object[key] = value
-				end
+				object[key] = value
 			end
 		end,
 	})

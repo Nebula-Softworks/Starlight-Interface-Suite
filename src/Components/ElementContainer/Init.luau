@@ -52,6 +52,12 @@ function ElementModule:CreateViewport(...)
 	return Viewport
 end
 
+function ElementModule:CreatePassthrough(...)
+	local Image = Elements.Passthrough(..., self, Library)
+	table.insert(self.Elements, Image)
+	return Image
+end
+
 function ElementModule:CreateDependencyBox(...)
 	local DependencyBox = Components.ElementContainer.DependencyBox(..., Library)
 	table.insert(self.Elements, DependencyBox)

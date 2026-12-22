@@ -1,6 +1,5 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
 local Enums = require("../Utilities/Enums")
 
 return function(

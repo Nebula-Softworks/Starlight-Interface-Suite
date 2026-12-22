@@ -44,6 +44,10 @@ return function(
 		end,
 		Content = function(value)
 			Modal.Instance.Content.Text = value
+
+			Modal.Instance.Content.Size = UDim2.new(1, 0, 0, math.huge)
+			Modal.Instance.Size = UDim2.fromOffset(300, Modal.Instance.Content.TextBounds.Y + 66)
+			Modal.Instance.Content.Size = UDim2.new(1, 0, 1, -66)
 		end,
 	})
 
@@ -163,10 +167,6 @@ return function(
 			}),
 		}),
 	})
-
-	Modal.Instance.Content.Size = UDim2.new(1, 0, 0, math.huge)
-	Modal.Instance.Size = UDim2.fromOffset(300, Modal.Instance.Content.TextBounds.Y + 66)
-	Modal.Instance.Content.Size = UDim2.new(1, 0, 1, -66)
 
 	local zindexupd = Creator:AddSignal(holder:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
