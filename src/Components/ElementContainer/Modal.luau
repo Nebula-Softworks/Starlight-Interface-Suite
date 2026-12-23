@@ -1,5 +1,6 @@
 local Creator = require("../Utilities/Creator")
 local binder = require("@packages/binder")
+local Components = require("./..")
 
 return function(
 	ModalConfig: {
@@ -28,11 +29,14 @@ return function(
 		Creator:New(Class, Properties, Children, Library)
 	end
 
-	local Modal = {
+	local Modal = setmetatable({
 		Type = "Modal",
 
+		ElementContainer = nil,
+		Elements = {},
+
 		Config = ModalConfig,
-	}
+	}, Components.ElementContainer)
 
 	Modal = binder.Wrap(Modal, {}, nil, {
 		"Type",
@@ -46,7 +50,13 @@ return function(
 			Modal.Instance.Content.Text = value
 
 			Modal.Instance.Content.Size = UDim2.new(1, 0, 0, math.huge)
-			Modal.Instance.Size = UDim2.fromOffset(300, Modal.Instance.Content.TextBounds.Y + 66)
+			Modal.Instance.Size = UDim2.fromOffset(
+				300,
+				Modal.Instance.Content.TextBounds.Y
+					+ (Modal.Instance.Content.TextBounds.Y > 0 and 8 or 0)
+					+ (#ModalConfig.Actions < 1 and 45 or 90)
+					+ Modal.Instance.Elements.AbsoluteSize.Y
+			)
 			Modal.Instance.Content.Size = UDim2.new(1, 0, 1, -66)
 		end,
 	})
@@ -166,6 +176,26 @@ return function(
 				PaddingLeft = UDim.new(0, 4),
 			}),
 		}),
+
+		New("ScrollingFrame", {
+			Name = "Elements",
+			AnchorPoint = Vector2.new(0, 1),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1,
+			Position = UDim2.new(0, 0, 1, -45),
+			Size = UDim2.fromScale(1, 0),
+			ZIndex = holder.ZIndex + 2,
+		}, {
+			New("UIListLayout", {
+				Padding = UDim.new(0, 5),
+				HorizontalFlex = Enum.UIFlexAlignment.Fill,
+			}),
+			New("UIPadding", {
+				PaddingLeft = UDim.new(0, 6),
+				PaddingRight = UDim.new(0, 1),
+				PaddingTop = UDim.new(0, 6),
+			}),
+		}),
 	})
 
 	local zindexupd = Creator:AddSignal(holder:GetPropertyChangedSignal("ZIndex"), function()
@@ -190,9 +220,11 @@ return function(
 		zindexupd:Disconnect()
 	end
 
-	Creator.AddSignal((Modal.Instance :: TextButton).MouseButton1Click, function()
+	local backgroundclick
+	backgroundclick = Creator.AddSignal(holder.MouseButton1Click, function()
 		if Modal.Config.AllowBackgroundExit then
 			Modal:Destroy()
+			backgroundclick:Disconnect()
 		end
 	end)
 
@@ -309,7 +341,7 @@ return function(
 					TextXAlignment = Enum.TextXAlignment.Center,
 					Text = button.Name,
 					ThemeData = {
-						TextColor3 = "Header",
+						TextColor3 = "PrimaryText",
 					},
 				}),
 			})
@@ -320,6 +352,33 @@ return function(
 			Modal.Destroy()
 		end)
 	end
+
+	if #Modal.Config.Actions < 1 then
+		Modal.Instance.Elements.Position = UDim2.fromScale(0, 1)
+	end
+
+	Modal.ElementContainer = Modal.Instance.Elements
+	Creator:AddSignal(Modal.Instance.Elements:GetPropertyChangedSignal("AbsoluteSize"), function()
+		Modal.Instance.Size = UDim2.fromOffset(
+			300,
+			Modal.Instance.Content.TextBounds.Y
+				+ (Modal.Instance.Content.TextBounds.Y > 0 and 8 or 0)
+				+ (#ModalConfig.Actions < 1 and 45 or 90)
+				+ Modal.Instance.Elements.AbsoluteSize.Y
+		)
+	end)
+
+	local function updAutoSize()
+		if Modal.Instance.Elements.UIListLayout.AbsoluteContentSize + 8 < 450 then
+			Modal.Instance.Elements.AutomaticSize = Enum.AutomaticSize.Y
+			Modal.Instance.Elements.Size = UDim2.fromScale(1, 0)
+		else
+			Modal.Instance.Elements.AutomaticSize = Enum.AutomaticSize.None
+			Modal.Instance.Elements.Size = UDim2.new(1, 0, 0, 45)
+		end
+	end
+	Creator:AddSignal(Modal.Instance.Elements.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), updAutoSize)
+	updAutoSize()
 
 	return Modal
 end

@@ -306,6 +306,7 @@ return function(
 			Size = UDim2.fromScale(1, 1),
 			ZIndex = 10,
 			Visible = false,
+			ClipsDescendants = true,
 			ThemeData = {
 				BackgroundColor3 = "GroupboxBackground",
 			},
@@ -424,7 +425,7 @@ return function(
 			}
 		end
 
-		return Components.Modal(ModalConfig, WindowInstance.ModalHolder, Library)
+		return Components["ElementContainer.Modal"](ModalConfig, WindowInstance.ModalHolder, Library)
 	end
 
 	Creator:AddSignal(WindowInstance:GetPropertyChangedSignal("ZIndex"), function()
