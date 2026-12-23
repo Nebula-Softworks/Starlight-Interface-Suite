@@ -7,3 +7,5 @@
 -- if searcher text overflows set align right
 
 -- bleghh i dont have a notepad or anything bear with me 67
+
+-- maxselectedoptions number value, 0 is unlimited

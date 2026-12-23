@@ -51,6 +51,7 @@ return function(Title: string, Tabbox, Library)
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 0),
+		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UIListLayout", {
 			Padding = UDim.new(0, 5),

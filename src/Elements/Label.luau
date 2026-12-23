@@ -41,7 +41,7 @@ return function(
 
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromOffset(100, 20),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		TextWrapped = true,
 		ThemeData = {
@@ -61,7 +61,7 @@ return function(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Label.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Label.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		end
 	)
 

@@ -51,14 +51,14 @@ return function(
 		Parent = Container.ElementContainer,
 
 		BackgroundTransparency = 1,
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 	}, {
 		New("Frame", { -- if this seems stupid its so that the frame erm wont be extra long
 			Name = "Background",
 			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(-2, 0),
 			Size = UDim2.new(1, -2, 1, -2),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 		}, {
 			New("UICorner", {
 				CornerRadius = UDim.new(0, 4),
@@ -74,7 +74,7 @@ return function(
 				Name = "Image",
 				Position = UDim2.fromOffset(1, 1),
 				Size = UDim2.new(1, -2, 1, -2),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 			}, {
 				New("UICorner", {
 					CornerRadius = UDim.new(0, 4),
@@ -97,9 +97,9 @@ return function(
 	local zindexupd = Creator:AddSignal(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
-			Image.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Image.Instance.Background.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Image.Instance.Background.Image.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Image.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Image.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
+			Image.Instance.Background.Image.ZIndex = Container.ElementContainer.ZIndex + 2
 		end
 	)
 

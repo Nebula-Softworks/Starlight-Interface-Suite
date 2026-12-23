@@ -46,7 +46,7 @@ return function(
 		Parent = Container.ElementContainer,
 
 		BackgroundTransparency = 1,
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 		ClipsDescendants = true,
 	}, {
 		New("UIPadding", {
@@ -76,7 +76,7 @@ return function(
 	local zindexupd = Creator:AddSignal(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
-			Passthrough.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
+			Passthrough.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		end
 	)
 

@@ -175,7 +175,7 @@ return function(
 		Parent = Container.ElementContainer,
 
 		Size = UDim2.fromOffset(100, 54),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		TextYAlignment = Enum.TextYAlignment.Top,
 		ThemeData = {
@@ -195,7 +195,7 @@ return function(
 			BackgroundTransparency = 0.65,
 			Position = UDim2.fromOffset(1, 20),
 			Size = UDim2.new(1, -2, 0, 28),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 
 			ThemeData = {
 				BackgroundColor3 = "GroupboxBackground",
@@ -227,7 +227,7 @@ return function(
 					BackgroundTransparency = 1, -- 0.95,
 					Position = UDim2.fromOffset(-8, -6),
 					Size = UDim2.new(1, 16, 1, 14),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -241,7 +241,7 @@ return function(
 					AnchorPoint = Vector2.new(0, 1),
 					Position = UDim2.new(0, -8, 1, -6),
 					Size = UDim2.fromOffset(0, 2),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 1,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -254,7 +254,7 @@ return function(
 				ClearTextOnFocus = Input.Config.ClearOnInputFocus or false,
 				Position = UDim2.fromScale(0, 0.5),
 				Size = UDim2.new(1, 0, 0, 20),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+				ZIndex = Container.ElementContainer.ZIndex + 3,
 				PlaceholderText = Input.Config.PlaceholderText or "",
 				Text = Input.Config.CurrentValue or "",
 				ThemeData = {
@@ -376,11 +376,11 @@ return function(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Input.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Input.Instance.Input.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Input.Instance.Input.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Input.Instance.Input.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Input.Instance.Input.Header.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
+			Input.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Input.Instance.Input.ZIndex = Container.ElementContainer.ZIndex + 1
+			Input.Instance.Input.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+			Input.Instance.Input.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+			Input.Instance.Input.Header.ZIndex = Container.ElementContainer.ZIndex + 3
 		end
 	)
 

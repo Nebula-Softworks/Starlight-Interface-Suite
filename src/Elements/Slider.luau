@@ -204,7 +204,7 @@ return function(
 		Name = "SLIDER_" .. Slider.Config.Name,
 
 		Size = UDim2.fromOffset(100, 32),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		TextYAlignment = Enum.TextYAlignment.Top,
 		ThemeData = {
@@ -224,7 +224,7 @@ return function(
 			AnchorPoint = Vector2.new(1, 0),
 			AutomaticSize = Enum.AutomaticSize.X,
 			Position = UDim2.fromScale(1, 0),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 			RichText = true,
 			TextSize = 11,
 			TextXAlignment = Enum.TextXAlignment.Right,
@@ -239,7 +239,7 @@ return function(
 			AnchorPoint = Vector2.new(1, 0),
 			AutomaticSize = Enum.AutomaticSize.X,
 			Position = UDim2.fromScale(1, 0),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+			ZIndex = Container.ElementContainer.ZIndex + 2,
 			RichText = true,
 			TextSize = 11,
 			TextXAlignment = Enum.TextXAlignment.Right,
@@ -257,7 +257,7 @@ return function(
 			BackgroundTransparency = 0.65,
 			Position = UDim2.new(0.5, 0, 0, 20),
 			Size = UDim2.new(1, -2, 0, 4),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 			ThemeData = {
 				BackgroundColor3 = "GroupboxBackground",
 			},
@@ -274,7 +274,7 @@ return function(
 
 			New("TextButton", {
 				Name = "Interact",
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+				ZIndex = Container.ElementContainer.ZIndex + 3,
 				Size = UDim2.fromScale(1, 1),
 			}),
 
@@ -283,7 +283,7 @@ return function(
 				AnchorPoint = Vector2.new(0, 0.5),
 				Position = UDim2.fromScale(0, 0.5),
 				Size = UDim2.fromScale(0.5, 1),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 				ThemeData = {
 					BackgroundColor3 = "Accent",
 				},
@@ -299,7 +299,7 @@ return function(
 				}, {
 					New("Glow", {
 						Size = UDim2.new(1, 22, 1, 22),
-						ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+						ZIndex = Container.ElementContainer.ZIndex + 1,
 						ImageTransparency = 0.9,
 						SliceCenter = Rect.new(83, 83, 486, 517),
 						ThemeData = {
@@ -313,7 +313,7 @@ return function(
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(1, 0.5),
 					Size = UDim2.fromOffset(8, 8),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+					ZIndex = Container.ElementContainer.ZIndex + 3,
 				}, {
 					New("UICorner", {
 						CornerRadius = UDim.new(1, 0),
@@ -325,7 +325,7 @@ return function(
 					}, {
 						New("Glow", {
 							Size = UDim2.new(1, 14, 1, 14),
-							ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+							ZIndex = Container.ElementContainer.ZIndex + 2,
 							ImageTransparency = 0.7,
 							SliceCenter = Rect.new(100, 100, 500, 500),
 							ThemeData = {
@@ -338,7 +338,7 @@ return function(
 						AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromScale(0.5, 0.5),
 						Size = UDim2.new(1, 7, 1, 7),
-						ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 6,
+						ZIndex = Container.ElementContainer.ZIndex + 4,
 					}),
 				}),
 			}),
@@ -513,17 +513,18 @@ return function(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Slider.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Slider.Instance.Value.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Slider.Instance.ValueEditable.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Slider.Instance.SliderItem.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Slider.Instance.SliderItem.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
-			Slider.Instance.SliderItem.PART_Progress.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Slider.Instance.SliderItem.PART_Progress.DropShadowHolder.DropShadow.ZIndex = Library.Windows.MainWindow.Instance.ZIndex
-				+ 3
-			Slider.Instance.SliderItem.PART_Progress.Knob.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
-			Slider.Instance.SliderItem.PART_Progress.Knob.DropShadowHolder.DropShadow.ZIndex = Library.Windows.MainWindow.Instance.ZIndex
-				+ 4
+			Slider.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Slider.Instance.Value.ZIndex = Container.ElementContainer.ZIndex + 1
+			Slider.Instance.ValueEditable.ZIndex = Container.ElementContainer.ZIndex + 2
+			Slider.Instance.SliderItem.ZIndex = Container.ElementContainer.ZIndex + 1
+			Slider.Instance.SliderItem.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+			Slider.Instance.SliderItem.PART_Progress.ZIndex = Container.ElementContainer.ZIndex + 2
+			Slider.Instance.SliderItem.PART_Progress.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
+				+ 1
+			Slider.Instance.SliderItem.PART_Progress.Knob.ZIndex = Container.ElementContainer.ZIndex + 3
+			Slider.Instance.SliderItem.PART_Progress.Knob.Interact.ZIndex = Container.ElementContainer.ZIndex + 4
+			Slider.Instance.SliderItem.PART_Progress.Knob.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
+				+ 2
 		end
 	)
 

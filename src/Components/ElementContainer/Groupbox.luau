@@ -137,6 +137,7 @@ return function(
 		BackgroundTransparency = 1,
 		Position = UDim2.fromOffset(0, 6),
 		Size = UDim2.new(1, 0, 0, 6),
+		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UICorner", {
 			CornerRadius = UDim.new(0, 8),

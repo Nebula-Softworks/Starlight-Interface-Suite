@@ -179,7 +179,7 @@ return function(
 		Name = "Toggle_" .. Toggle.Config.Name,
 
 		Size = UDim2.fromOffset(100, 20),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		ThemeData = {
 			BackgroundColor3 = "Bad", -- error handling
@@ -201,7 +201,7 @@ return function(
 			BackgroundTransparency = 0.9,
 			Position = UDim2.new(0, -24, 0.5, 0),
 			Size = UDim2.fromOffset(16, 16),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+			ZIndex = Container.ElementContainer.ZIndex + 2,
 		}, {
 			New("UICorner", {
 				CornerRadius = UDim.new(0, 4),
@@ -219,7 +219,7 @@ return function(
 			}, {
 				New("Glow", {
 					Size = UDim2.new(1, 18, 1, 18),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+					ZIndex = Container.ElementContainer.ZIndex + 1,
 					ThemeData = {
 						ImageColor3 = "Accent",
 					},
@@ -227,7 +227,7 @@ return function(
 			}),
 			New("TextButton", {
 				Name = "Interact",
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+				ZIndex = Container.ElementContainer.ZIndex + 3,
 				Size = UDim2.fromScale(1, 1),
 			}),
 		}),
@@ -261,10 +261,10 @@ return function(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Toggle.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Toggle.Instance.Checkbox.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Toggle.Instance.Checkbox.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Toggle.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Toggle.Instance.Checkbox.ZIndex = Container.ElementContainer.ZIndex + 2
+			Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex + 1
+			Toggle.Instance.Checkbox.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
 		end
 	)
 

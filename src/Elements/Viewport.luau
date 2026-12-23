@@ -1,5 +1,3 @@
-local UserInputService = game:GetService("UserInputService")
-
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
@@ -171,13 +169,13 @@ return function(
 		Parent = Container.ElementContainer,
 
 		BackgroundTransparency = 1,
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 	}, {
 		New("Frame", {
 			Name = "Background",
 			Position = UDim2.fromOffset(-2, 0),
 			Size = UDim2.new(1, -2, 1, -2),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 			ThemeData = {
 				BackgroundColor3 = "ElementBackground",
 			},
@@ -195,7 +193,7 @@ return function(
 			New("ViewportFrame", {
 				Position = UDim2.fromOffset(1, 1),
 				Size = UDim2.new(1, -2, 1, -2),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 			}),
 		}),
 	})
@@ -327,9 +325,9 @@ return function(
 	local zindexupd = Creator:AddSignal(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
-			Viewport.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Viewport.Instance.Background.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Viewport.Instance.Background.ViewportFrame.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Viewport.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Viewport.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
+			Viewport.Instance.Background.ViewportFrame.ZIndex = Container.ElementContainer.ZIndex + 2
 		end
 	)
 

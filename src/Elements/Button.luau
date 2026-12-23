@@ -111,7 +111,7 @@ return function(
 
 		BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(0, 28),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Container.ElementContainer.ZIndex + 1,
 	}, {
 		New("UIListLayout", {
 			Padding = UDim.new(0, 4),
@@ -130,7 +130,7 @@ return function(
 				BackgroundColor3 = "ElementBackground",
 			},
 			Size = UDim2.new(1, 0, 0, 28),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 		}, {
 			New("UICorner", {
 				CornerRadius = UDim.new(0, 4),
@@ -144,14 +144,14 @@ return function(
 
 			New("TextButton", {
 				Name = "Interact",
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+				ZIndex = Container.ElementContainer.ZIndex + 3,
 				Size = UDim2.fromScale(1, 1),
 			}),
 
 			New("TextLabel", {
 				Name = "Text",
 				Size = UDim2.new(1, 0, 0, 28),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 				FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 				TextSize = 12,
 				TextXAlignment = Enum.TextXAlignment.Center,
@@ -166,7 +166,7 @@ return function(
 				BackgroundTransparency = 1, -- 0.7,
 				Position = UDim2.fromOffset(-8, -6),
 				Size = UDim2.fromScale(1, 1),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 				ThemeData = {
 					BackgroundColor3 = "Bad",
 				},
@@ -184,7 +184,7 @@ return function(
 					BackgroundTransparency = 1, -- 0.95,
 					Position = UDim2.fromOffset(-8, -6),
 					Size = UDim2.fromScale(1, 1),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -198,7 +198,7 @@ return function(
 					AnchorPoint = Vector2.new(0, 1),
 					Position = UDim2.new(0, -8, 1, -6),
 					Size = UDim2.fromOffset(0, 2),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -336,13 +336,13 @@ return function(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Button.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Button.Instance.Primary.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-			Button.Instance.Primary.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Button.Instance.Primary.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Button.Instance.Primary.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Button.Instance.Primary.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-			Button.Instance.Primary.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
+			Button.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Button.Instance.Primary.ZIndex = Container.ElementContainer.ZIndex + 1
+			Button.Instance.Primary.Text.ZIndex = Container.ElementContainer.ZIndex + 2
+			Button.Instance.Primary.Error.ZIndex = Container.ElementContainer.ZIndex + 2
+			Button.Instance.Primary.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+			Button.Instance.Primary.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+			Button.Instance.Primary.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
 		end
 	)
 
@@ -471,7 +471,7 @@ return function(
 				BackgroundColor3 = "ElementBackground",
 			},
 			Size = UDim2.new(1, 0, 0, 28),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+			ZIndex = Container.ElementContainer.ZIndex + 1,
 		}, {
 			New("UICorner", {
 				CornerRadius = UDim.new(0, 4),
@@ -485,7 +485,7 @@ return function(
 
 			New("TextButton", {
 				Name = "Interact",
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5,
+				ZIndex = Container.ElementContainer.ZIndex + 3,
 			}),
 
 			New("TextLabel", {
@@ -506,7 +506,7 @@ return function(
 				BackgroundTransparency = 1, -- 0.7,
 				Position = UDim2.fromOffset(-8, -6),
 				Size = UDim2.fromScale(1, 1),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Container.ElementContainer.ZIndex + 2,
 				ThemeData = {
 					BackgroundColor3 = "Bad",
 				},
@@ -524,7 +524,7 @@ return function(
 					BackgroundTransparency = 1, -- 0.95,
 					Position = UDim2.fromOffset(-8, -6),
 					Size = UDim2.fromScale(1, 1),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 1,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -538,7 +538,7 @@ return function(
 					AnchorPoint = Vector2.new(0, 1),
 					Position = UDim2.new(0, -8, 1, -6),
 					Size = UDim2.fromOffset(0, 2),
-					ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
 					},
@@ -676,12 +676,12 @@ return function(
 			Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 			function()
 				-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-				Subbutton.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-				Subbutton.Instance.Text.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-				Subbutton.Instance.Error.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-				Subbutton.Instance.HoverFX.Brighten.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-				Subbutton.Instance.HoverFX.Underline.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
-				Subbutton.Instance.Interact.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 5
+				Subbutton.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+				Subbutton.Instance.Text.ZIndex = Container.ElementContainer.ZIndex + 2
+				Subbutton.Instance.Error.ZIndex = Container.ElementContainer.ZIndex + 2
+				Subbutton.Instance.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+				Subbutton.Instance.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+				Subbutton.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
 			end
 		)
 
