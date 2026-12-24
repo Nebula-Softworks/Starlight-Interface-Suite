@@ -25,7 +25,7 @@
 ***
 
 ## The Pitch
-Starlight is an open-sourced, retained-mode, user-centric Full Interface Suite designed to be both easy for developers and beautiful for users. Its API is fully typed, so once you learn one component, you can use 99% of the rest without needing to reference the documentation. Being packed with accesible and useful libraries for developers, Starlight will contain almost every function you need for your scripting experience. When paired with Twilight, you will most likely never need another utility library present in your script.
+Starlight is an open-sourced, user-centric Full Interface Suite designed to be both easy for developers and beautiful for users. Its API is fully typed, so once you learn one component, you can use 99% of the rest without needing to reference the documentation. Being packed with accesible and useful libraries for developers, Starlight will contain almost every function you need for your scripting experience. When paired with Twilight, you will most likely never need another utility library present in your script.
 
 ### Why Starlight? 
 
