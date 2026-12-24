@@ -62,11 +62,11 @@ return function(
 	end
 	if Config.Icon == nil then
 		if Config.Template == Enums.SubWindowTypes.Credits then
-			Config.Icon = ImageParser.GetAsset("CreditsIcon")
+			Config.Icon = 129677565037215
 		elseif Config.Template == Enums.SubWindowTypes.ESPPreview then
-			Config.Icon = ImageParser.GetAsset("ESPPreviewIcon")
+			Config.Icon = 136005970583820
 		else
-			Config.Icon = ImageParser.GetAsset("DefaultWindowIcon")
+			Config.Icon = 74674360702663
 		end
 	end
 
@@ -611,12 +611,12 @@ return function(
 						or Vector3.new(-378.566, 17.188, -11.18)
 					return
 				elseif Window.Config.TemplateOptions.Type == Enums.EspItemTypes.Fixed and Value ~= nil then
-					local object = services.Players:CreateHumanoidModelFromUserId(Value)
+					local object = services.Players:CreateHumanoidModelFromUserIdAsync(Value)
 					object.Parent = Window.Instance.ESPFrame
 					object.PrimaryPart.CFrame = Vector3.new(-378.566, 17.188, -11.18)
 					return
 				else
-					local object = services.Players:CreateHumanoidModelFromUserId(services.LocalPlayer.UserId)
+					local object = services.Players:CreateHumanoidModelFromUserIdAsync(services.LocalPlayer.UserId)
 					object.Parent = Window.Instance.ESPFrame
 					object.PrimaryPart.CFrame = Vector3.new(-378.566, 17.188, -11.18)
 					return

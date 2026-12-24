@@ -5,6 +5,7 @@ export type KeybindType = number
 export type GetKeyType = number
 export type EspItemType = number
 export type HeightMethod = number
+export type DropdownPreset = number
 
 export type SubWindowTypes = {
 	Custom: SubWindowType,
@@ -47,6 +48,12 @@ export type EspItemTypes = {
 export type HeightMethods = {
 	Absolute: HeightMethod,
 	AspectRatio: HeightMethod,
+}
+
+export type DropdownPresets = {
+	None: nil,
+	Players: DropdownPreset,
+	Teams: DropdownPreset,
 }
 
 return {
@@ -92,5 +99,11 @@ return {
 	HeightMethods = {
 		Absolute = 0,
 		AspectRatio = 1,
+	},
+
+	DropdownPresets = {
+		None = nil,
+		Players = 0,
+		Teams = 1,
 	},
 }

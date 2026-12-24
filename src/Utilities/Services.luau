@@ -31,6 +31,8 @@ return setmetatable(
 		TweenService: TweenService,
 		TextService: TextService,
 		UserInputService: UserInputService,
+		Players: Players,
+		Teams: Teams,
 	},
 	{
 		__index = function(table, key)

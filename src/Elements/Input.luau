@@ -128,6 +128,7 @@ return function(
 	Input.Config = binder.Wrap(Input.Config, {
 		Name = function(value: string)
 			Input.Instance.Text = value
+			Input.Instance.Name = "INPUT_" .. value
 		end,
 		PlaceholderText = function(value: string?)
 			Input.Instance.Input.Header.PlaceholderText = value or ""
@@ -138,7 +139,7 @@ return function(
 		CurrentValue = function(value: string)
 			local hasError = Input.TextChanged:Fire(value or "")
 			if hasError then
-				Toggle.Instance.Text = "Callback Error"
+				Input.Instance.Text = "Callback Error"
 				services.TweenService
 					:Create(
 						Input.Instance,
@@ -147,7 +148,7 @@ return function(
 					)
 					:Play()
 				task.delay(1.5, function()
-					Toggle.Instance.Text = Input.Config.Name
+					Input.Instance.Text = Input.Config.Name
 					services.TweenService
 						:Create(
 							Input.Instance,

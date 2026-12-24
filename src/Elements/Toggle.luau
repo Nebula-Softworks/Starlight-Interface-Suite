@@ -162,6 +162,7 @@ return function(
 		end,
 		Name = function(value)
 			Toggle.Instance.Text = value
+			Toggle.Instance.Name = "TOGGLE_" .. value
 		end,
 		Tooltip = function(value)
 			Tooltip.UpdateText(value)

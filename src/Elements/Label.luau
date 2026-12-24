@@ -32,6 +32,7 @@ return function(
 	Label.Config = binder.Wrap(Label.Config, {
 		Text = function(value: string)
 			Label.Instance.Text = value
+			Label.Instance.Name = value:sub(1, 10)
 		end,
 	})
 

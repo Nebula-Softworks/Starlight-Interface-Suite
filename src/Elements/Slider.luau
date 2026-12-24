@@ -122,7 +122,7 @@ return function(
 		CurrentValue = function(value: number)
 			local hasError = Slider.ValueChanged:Fire(value)
 			if hasError then
-				Toggle.Instance.Text = "Callback Error"
+				Slider.Instance.Text = "Callback Error"
 				services.TweenService
 					:Create(
 						Slider.Instance,
@@ -131,7 +131,7 @@ return function(
 					)
 					:Play()
 				task.delay(1.5, function()
-					Toggle.Instance.Text = Slider.Config.Name
+					Slide.rInstance.Text = Slider.Config.Name
 					services.TweenService
 						:Create(
 							Slider.Instance,
@@ -168,6 +168,7 @@ return function(
 		end,
 		Name = function(value: string)
 			Slider.Instance.Text = value
+			Slider.Instance.Name = "SLIDER_" .. value
 		end,
 		Callback = function(value: (number) -> any?)
 			if currentCallbackConnection then
