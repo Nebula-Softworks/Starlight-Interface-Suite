@@ -93,7 +93,7 @@ return function(
 			end,
 		},
 
-		config = Config,
+		Config = Config,
 	}
 	function Dropdown.SelectionChanged:Fire(...)
 		waitedForClick = true
@@ -116,57 +116,209 @@ return function(
 		return hasError
 	end
 
+	local function ActivateOption(optionInstance)
+		pcall(function()
+			services.TweenService
+				:Create(optionInstance, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+					BackgroundTransparency = 0.5,
+				})
+				:Play()
+			services.TweenService
+				:Create(optionInstance.Header, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+					TextTransparency = 0,
+				})
+				:Play()
+			services.TweenService
+				:Create(
+					optionInstance.UIPadding,
+					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+					{
+						PaddingLeft = UDim.new(0, 12),
+					}
+				)
+				:Play()
+			services.TweenService
+				:Create(
+					optionInstance.Indicator,
+					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+					{
+						Size = UDim2.fromOffset(4, 17),
+					}
+				)
+				:Play()
+			optionInstance:SetAttribute("Active", true)
+		end)
+	end
+	local function DeactivateOption(optionInstance)
+		pcall(function()
+			services.TweenService
+				:Create(optionInstance, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+					BackgroundTransparency = utilities:MouseIsOverFrame(optionInstance, services.Mouse) and 0.8 or 0,
+				})
+				:Play()
+			services.TweenService
+				:Create(optionInstance.Header, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+					TextTransparency = utilities:MouseIsOverFrame(optionInstance, services.Mouse) and 0 or 0.5,
+				})
+				:Play()
+			services.TweenService
+				:Create(
+					optionInstance.UIPadding,
+					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+					{
+						PaddingLeft = UDim.new(0, 8),
+					}
+				)
+				:Play()
+			services.TweenService
+				:Create(
+					optionInstance.Indicator,
+					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+					{
+						Size = UDim2.fromOffset(4, 0),
+					}
+				)
+				:Play()
+			optionInstance:SetAttribute("Active", false)
+		end)
+	end
+
+	local userInteractUpdate = false
+	local activeOptions = {}
+	local function ToggleOption(option)
+		userInteractUpdate = true
+		local text = option.Header.Text
+		local isActive = option:GetAttribute("Active") == true
+
+		if isActive then
+			if #Dropdown.Config.CurrentValue <= Dropdown.Config.MinSelectedOptions then
+				userInteractUpdate = false
+				return
+			end
+
+			DeactivateOption(option)
+
+			local index = table.find(activeOptions, option)
+			if index then
+				table.remove(activeOptions, index)
+				table.remove(Dropdown.Config.CurrentValue, index)
+			end
+		else
+			local max = Dropdown.Config.MaxSelectedOptions
+			if max > 0 and #Dropdown.Config.CurrentValue >= max then
+				local oldestFrame = table.remove(activeOptions, 1)
+				table.remove(Dropdown.Config.CurrentValue, 1)
+
+				if oldestFrame then
+					DeactivateOption(oldestFrame)
+				end
+			end
+
+			ActivateOption(option)
+			table.insert(activeOptions, option)
+			table.insert(Dropdown.Config.CurrentValue, text)
+		end
+
+		Dropdown.Config.CurrentValue = Dropdown.Config.CurrentValue
+	end
+
 	Dropdown.SelectionChanged = binder.Wrap(Dropdown.SelectionChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
 	Dropdown = binder.Wrap(Dropdown, {}, nil, { "Type" })
 	local currentCallbackConnection = nil
 	Dropdown.Config = binder.Wrap(Dropdown.Config, {
-		CurrentValue = function(value: {
-			[any]: string,
-		})
-			if value then
-				if typeof(value) == "string" then
-					value = table.find(Dropdown.Config.Options, value) and { value } or {}
-					return
-				elseif typeof(value) == "number" then
-					value = { Dropdown.Config.Options[value] }
-					return
-				elseif typeof(value) ~= "table" then
-					value = {}
-					return
-				end
-			else
-				value = Dropdown.Config.MinSelectedOptions > 0 and {}
+		CurrentValue = function(value)
+			if typeof(value) == "string" then
+				Dropdown.Config.CurrentValue = table.find(Dropdown.Config.Options, value) and { value } or {}
+				return
+			elseif typeof(value) == "number" then
+				Dropdown.Config.CurrentValue = Dropdown.Config.Options[value] ~= nil
+						and { Dropdown.Config.Options[value] }
+					or {}
+				return
+			elseif typeof(value) ~= "table" then
+				Dropdown.Config.CurrentValue = {}
 				return
 			end
-			if #value < Dropdown.Config.MinSelectedOptions then
+
+			local needsUpdate = false
+			local normalized = table.clone(value)
+
+			if not userInteractUpdate then
+				local availableCounts = {}
+				for _, opt in Dropdown.Config.Options do
+					availableCounts[opt] = (availableCounts[opt] or 0) + 1
+				end
+
+				local valid = {}
+				for _, val in normalized do
+					if (availableCounts[val] or 0) > 0 then
+						availableCounts[val] -= 1
+						table.insert(valid, val)
+					else
+						needsUpdate = true
+					end
+				end
+				normalized = valid
+			end
+
+			local max = Dropdown.Config.MaxSelectedOptions
+			if max > 0 and #normalized > max then
+				normalized = table.move(normalized, 1, max, 1, table.create(max))
+				needsUpdate = true
+			end
+
+			if #normalized < Dropdown.Config.MinSelectedOptions then
 				local selectedCounts = {}
-				for _, val in value do
+				for _, val in normalized do
 					selectedCounts[val] = (selectedCounts[val] or 0) + 1
 				end
 
 				for _, option in Dropdown.Config.Options do
-					if #value >= Dropdown.Config.MinSelectedOptions then
+					if #normalized >= Dropdown.Config.MinSelectedOptions then
 						break
 					end
-
 					if (selectedCounts[option] or 0) > 0 then
 						selectedCounts[option] -= 1
 					else
-						table.insert(value, option)
+						table.insert(normalized, option)
+						needsUpdate = true
 					end
 				end
 			end
-			if Dropdown.Config.MaxSelectedOptions > 0 and #value > Dropdown.Config.MaxSelectedOptions then
-				value = table.move(
-					value,
-					1,
-					Dropdown.Config.MaxSelectedOptions,
-					1,
-					table.create(Dropdown.Config.MaxSelectedOptions)
-				)
+
+			if needsUpdate then
+				Dropdown.Config.CurrentValue = normalized
+				return
 			end
 
+			if not userInteractUpdate then
+				local counts = {}
+				for _, val in value do
+					counts[val] = (counts[val] or 0) + 1
+				end
+
+				table.clear(activeOptions)
+				table.clear(value)
+
+				for _, child in Dropdown.PopupInstance.List:GetChildren() do
+					if child:IsA("Frame") then
+						local text = child.Header.Text
+						if (counts[text] or 0) > 0 then
+							counts[text] -= 1
+							ActivateOption(child)
+							table.insert(activeOptions, child)
+							table.insert(value, text)
+						else
+							DeactivateOption(child)
+						end
+					end
+				end
+			end
+
+			Dropdown.Instance.Dropdown.Header.Text = table.concat(value, ", ")
+
 			local hasError = Dropdown.SelectionChanged:Fire(value)
+			userInteractUpdate = false
 			if hasError then
 				Dropdown.Instance.Text = "Callback Error"
 				services.TweenService
@@ -187,13 +339,11 @@ return function(
 						:Play()
 				end)
 			end
-
-			Dropdown.Instance.Dropdown.Header.Text = table.concat(value, ", ") or ""
-			-- update visual states of options
 		end,
 		Options = function(value: { [any]: string }?)
 			if not value or typeof(value) ~= "table" then
-				value = {}
+				Dropdown.Config.Options = {}
+				return
 			end
 
 			if Dropdown.Config.Preset == Enums.DropdownPresets.Players then
@@ -201,22 +351,25 @@ return function(
 				for _, player in pairs(services.Players:GetChildren()) do
 					table.insert(value, player.Name)
 				end
+				Dropdown.Config.Options = value
+				return
 			end
 			if Dropdown.Config.Preset == Enums.DropdownPresets.Teams then
 				value = {}
-				for _, team in pairs(services.Teams.GetChildren()) do
+				for _, team in pairs(services.Teams:GetChildren()) do
 					table.insert(value, team.Name)
 				end
+				Dropdown.Config.Options = value
+				return
 			end
 
-			for _, option in Dropdown.PopupInstance.List:GetChildren() do
+			for _, option in pairs(Dropdown.PopupInstance.List:GetChildren()) do
 				if option:IsA("Frame") then
 					option:Destroy()
 				end
 			end
-			for _, option in value do
-				-- dont even need themes bruh, js transparency and size
-				New("Frame", {
+			for _, option in ipairs(value) do
+				local optionInstance = New("Frame", {
 					Name = "Option",
 					Parent = Dropdown.PopupInstance.List,
 
@@ -268,6 +421,57 @@ return function(
 						},
 					}),
 				})
+
+				Creator:AddSignal(optionInstance.MouseEnter, function()
+					if optionInstance:GetAttribute("Active") == false then
+						services.TweenService
+							:Create(
+								optionInstance,
+								TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+								{
+									BackgroundTransparency = 0.8,
+								}
+							)
+							:Play()
+						services.TweenService
+							:Create(
+								optionInstance.Header,
+								TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+								{
+									TextTransparency = 0,
+								}
+							)
+							:Play()
+					end
+				end)
+				Creator:AddSignal(optionInstance.MouseLeave, function()
+					if optionInstance:GetAttribute("Active") == false then
+						services.TweenService
+							:Create(
+								optionInstance,
+								TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+								{
+									BackgroundTransparency = 1,
+								}
+							)
+							:Play()
+						services.TweenService
+							:Create(
+								optionInstance.Header,
+								TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+								{
+									TextTransparency = 0.5,
+								}
+							)
+							:Play()
+					end
+				end)
+
+				optionInstance:SetAttribute("Active", false)
+
+				Creator:AddSignal(optionInstance.Interact.MouseButton1Click, function()
+					ToggleOption(optionInstance)
+				end)
 			end
 
 			local counts = {}
@@ -297,7 +501,7 @@ return function(
 		end,
 		MaxSelectedOptions = function(value: number)
 			if not value then
-				value = 1
+				Dropdown.Config.MaxSelectedOptions = 1
 				return
 			end
 			if value > 0 and #Dropdown.Config.CurrentValue > value then
@@ -307,7 +511,7 @@ return function(
 		end,
 		MinSelectedOptions = function(value: number)
 			if not value then
-				value = 1
+				Dropdown.Config.MinSelectedOptions = 1
 				return
 			end
 			if #Dropdown.Config.CurrentValue < value then
@@ -331,7 +535,7 @@ return function(
 		end,
 		AllowSearch = function(value: boolean)
 			if value == nil then
-				value = true
+				Dropdown.Config.AllowSearch = true
 				return
 			end
 			Dropdown.Instance.Dropdown.Searcher.Interactable = value
@@ -608,9 +812,95 @@ return function(
 			:Play()
 	end)
 
-	-- dropdown open close size positioning logic and rotate icon
-	-- dropdown item hover logic
-	-- dropdown item select logic, add active state etc back in currentvalue bind
+	local dynamicHeight = 160
+	local function updPos()
+		if Dropdown.Instance.Dropdown.AbsolutePosition.Y + 35 + dynamicHeight >= services.Camera.ViewportSize.Y then
+			Dropdown.PopupInstance.AnchorPoint = Vector2.new(0, 1)
+			Dropdown.PopupInstance.Position = UDim2.fromOffset(
+				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.X),
+				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.Y) - 5
+			)
+		else
+			Dropdown.PopupInstance.AnchorPoint = Vector2.new(0, 0)
+			Dropdown.PopupInstance.Position = UDim2.fromOffset(
+				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.X),
+				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.Y) + 35
+			)
+		end
+	end
+	local function close()
+		services.TweenService
+			:Create(Dropdown.PopupInstance, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+				Size = UDim2.fromOffset(Dropdown.PopupInstance.Size.X.Offset, 0),
+			})
+			:Play()
+		services.TweenService
+			:Create(
+				Dropdown.Instance.Dropdown.Icon,
+				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+				{
+					Rotation = 180,
+				}
+			)
+			:Play()
+		task.wait(0.4)
+		Dropdown.PopupInstance.Visible = false
+	end
+	local function open()
+		dynamicHeight = Dropdown.PopupInstance.List.AbsoluteCanvasSize.Y >= 160 and 160
+			or Dropdown.PopupInstance.List.AbsoluteCanvasSize.Y
+
+		Dropdown.PopupInstance.Visible = true
+		services.TweenService
+			:Create(Dropdown.PopupInstance, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+				Size = UDim2.fromOffset(Dropdown.PopupInstance.Size.X.Offset, dynamicHeight),
+			})
+			:Play()
+		services.TweenService
+			:Create(
+				Dropdown.Instance.Dropdown.Icon,
+				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+				{
+					Rotation = 0,
+				}
+			)
+			:Play()
+		local connection
+		connection = Creator:AddSignal(services.UserInputService.InputBegan, function(i)
+			if
+				i.UserInputType ~= Enum.UserInputType.MouseButton1
+				or utilities:MouseIsOverFrame(Dropdown.PopupInstance, i.Position)
+			then
+				return
+			end
+			close()
+			connection:Disconnect()
+		end)
+	end
+
+	Creator:AddSignal(Dropdown.Instance.Dropdown:GetPropertyChangedSignal("AbsolutePosition"), close)
+	Creator:AddSignal(Dropdown.Instance.Dropdown:GetPropertyChangedSignal("AbsolutePosition"), updPos)
+
+	close()
+	updPos()
+
+	Creator:AddSignal(Dropdown.Instance.Dropdown:GetPropertyChangedSignal("AbsoluteSize"), function()
+		Dropdown.PopupInstance.Size =
+			UDim2.fromOffset(math.ceil(Dropdown.Instance.Dropdown.AbsoluteSize.X), Dropdown.PopupInstance.Size.Y.Offset)
+	end)
+
+	Creator:AddSignal((Dropdown.Instance.Dropdown.Interact :: TextButton).MouseButton1Click, function()
+		if Dropdown.PopupInstance.Visible then
+			close()
+		else
+			open()
+		end
+	end)
+	Creator:AddSignal((Dropdown.Instance.Dropdown.Searcher :: TextBox).Focused, function()
+		if not Dropdown.PopupInstance.Visible then
+			open()
+		end
+	end)
 	-- search logic
 	---- search functionality
 	---- header js visual. hide when the searcher is active
@@ -621,4 +911,6 @@ return function(
 	-- playeradded playerremoved teamadded teamremoved
 	-- add and remove methods for qol (options = { table.unpack(options) } adnd smth liddat for remove)
 	-- zindex and destroy
+
+	return Dropdown
 end

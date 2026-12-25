@@ -2,7 +2,6 @@ local binder = require("@packages/binder")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
-local ImageParser = require("../Utilities/ImageParser")
 local Enums = require("../Utilities/Enums")
 
 return function(

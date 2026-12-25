@@ -99,8 +99,10 @@ end
 
 function Creator:Disconnect()
 	for Idx = #Creator.Signals, 1, -1 do
-		local Connection = table.remove(Creator.Signals, Idx)
-		Connection:Disconnect()
+		pcall(function()
+			local Connection = table.remove(Creator.Signals, Idx)
+			Connection:Disconnect()
+		end)
 	end
 end
 
