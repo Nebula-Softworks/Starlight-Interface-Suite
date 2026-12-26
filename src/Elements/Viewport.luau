@@ -153,7 +153,7 @@ return function(
 		end,
 		Height = function(value)
 			if not value or value < 0 then
-				value = 1
+				Viewport.Config.Height = 1
 			end
 
 			if Viewport.Config.HeightMethod == Enums.HeightMethods.Absolute then

@@ -298,7 +298,7 @@ return function(
 				end
 
 				table.clear(activeOptions)
-				table.clear(value)
+				table.clear(Dropdown.Config.CurrentValue)
 
 				for _, child in Dropdown.PopupInstance.List:GetChildren() do
 					if child:IsA("Frame") then
@@ -307,7 +307,7 @@ return function(
 							counts[text] -= 1
 							ActivateOption(child)
 							table.insert(activeOptions, child)
-							table.insert(value, text)
+							table.insert(Dropdown.Config.CurrentValue, text)
 						else
 							DeactivateOption(child)
 						end
@@ -870,11 +870,12 @@ return function(
 			if
 				i.UserInputType ~= Enum.UserInputType.MouseButton1
 				or utilities:MouseIsOverFrame(Dropdown.PopupInstance, i.Position)
+				or utilities:MouseIsOverFrame(Dropdown.Instance.Dropdown, i.Position)
 			then
+				connection:Disconnect()
 				return
 			end
 			close()
-			connection:Disconnect()
 		end)
 	end
 
@@ -900,17 +901,74 @@ return function(
 		if not Dropdown.PopupInstance.Visible then
 			open()
 		end
+		Dropdown.Instance.Dropdown.Header.Visible = false
 	end)
-	-- search logic
-	---- search functionality
-	---- header js visual. hide when the searcher is active
-	---- when smth is in searcher, only items that match the searcher are visible, the rest are hidden
-	---- text in searcher does not affect items selected
-	---- if searcher text overflows set align right
-	---- typing in searcher will open dropdown
-	-- playeradded playerremoved teamadded teamremoved
-	-- add and remove methods for qol (options = { table.unpack(options) } adnd smth liddat for remove)
-	-- zindex and destroy
+	Creator:AddSignal((Dropdown.Instance.Dropdown.Searcher :: TextBox).FocusLost, function()
+		Dropdown.Instance.Dropdown.Searcher.Text = ""
+		Dropdown.Instance.Dropdown.Header.Visible = true
+	end)
+
+	Creator:AddSignal((Dropdown.Instance.Dropdown.Searcher :: TextBox):GetPropertyChangedSignal("Text"), function()
+		if Dropdown.Instance.Dropdown.Searcher.TextBounds.X >= Dropdown.Instance.Dropdown.Searcher.AbsoluteSize.X then
+			Dropdown.Instance.Dropdown.Searcher.TextXAlignment = Enum.TextXAlignment.Right
+		else
+			Dropdown.Instance.Dropdown.Searcher.TextXAlignment = Enum.TextXAlignment.Left
+		end
+
+		for _, option in pairs(Dropdown.PopupInstance.List:GetChildren()) do
+			if option:IsA("Frame") then
+				option.Visible = Dropdown.Instance.Dropdown.Searcher.Text == ""
+					or ((option.Header.Text :: string):find(Dropdown.Instance.Dropdown.Searcher.Text, 1, true) and true)
+					or false
+			end
+		end
+	end)
+
+	local updconnections = {}
+	updconnections.plr = Creator:AddSignal(services.Players.PlayerAdded, function()
+		if Dropdown.Config.Preset ~= Enums.DropdownPresets.Players then
+			return
+		end
+
+		Dropdown.Config.Options = Dropdown.Config.Options
+	end)
+	updconnections.team = Creator:AddSignal(services.Teams.ChildAdded, function()
+		if Dropdown.Config.Preset ~= Enums.DropdownPresets.Teams then
+			return
+		end
+
+		Dropdown.Config.Options = Dropdown.Config.Options
+	end)
+
+	function Dropdown:Add(option)
+		Dropdown.Config.Options = { unpack(Dropdown.Config.Options), option }
+	end
+	function Dropdown:Remove(option)
+		table.remove(Dropdown.Config.Options, table.find(Dropdown.Config.Options, option))
+		Dropdown.Config.Options = Dropdown.Config.Options
+	end
+
+	updconnections.zindexupd = Creator:AddSignal(
+		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		function()
+			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+			Dropdown.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Dropdown.Instance.Dropdown.ZIndex = Container.ElementContainer.ZIndex + 1
+			Dropdown.Instance.Dropdown.Icon.ZIndex = Container.ElementContainer.ZIndex + 2
+			Dropdown.Instance.Dropdown.Header.ZIndex = Container.ElementContainer.ZIndex + 2
+			Dropdown.Instance.Dropdown.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+			Dropdown.Instance.Dropdown.Searcher.ZIndex = Container.ElementContainer.ZIndex + 4
+		end
+	)
+
+	function Dropdown:Destroy()
+		Dropdown.Instance:Destroy()
+		Dropdown.PopupInstance:Destroy()
+		for _, connection in updconnections do
+			connection:Disconnect()
+		end
+		Dropdown = nil
+	end
 
 	return Dropdown
 end
