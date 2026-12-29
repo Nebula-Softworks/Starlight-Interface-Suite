@@ -123,7 +123,7 @@ return function(
 	end
 
 	Input.TextChanged = binder.Wrap(Input.TextChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
-	Input = binder.Wrap(Input, {}, nil, { "Type" })
+	Input = binder.Wrap(Input, {}, nil, { "Type", "TextChanged" })
 	local currentCallbackConnection = nil
 	Input.Config = binder.Wrap(Input.Config, {
 		Name = function(value: string)

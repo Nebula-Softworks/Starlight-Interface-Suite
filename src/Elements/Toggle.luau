@@ -1,8 +1,10 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local Enums = require("../Utilities/Enums")
 local services = require("../Utilities/Services")
 local Components = require("../Components")
+local Elements = require("./")
 
 return function(
 	Config: {
@@ -112,12 +114,23 @@ return function(
 	local isHover = false
 
 	Toggle.OnChecked = binder.Wrap(Toggle.OnChecked, {}, nil, { "Wait", "Connect", "Once", "Fire" })
-	Toggle = binder.Wrap(Toggle, {}, nil, { "Type" })
+	Toggle = binder.Wrap(Toggle, {}, nil, { "Type", "OnChecked" })
 	local currentCallbackConnection = nil
 	local Tooltip
 	Toggle.Config = binder.Wrap(Toggle.Config, {
 		CurrentValue = function(value)
-			local hasError = Toggle.OnChecked:Fire(value)
+			local hasError
+			if #Toggle.InputBinds > 0 then
+				if Toggle.InputBinds[1].Config.Mode == Enums.KeybindTypes.Always then
+					hasError = Toggle.OnChecked:Fire(value)
+				else
+					if not value then
+						hasError = Toggle.OnChecked:Fire(value)
+					end
+				end
+			else
+				hasError = Toggle.OnChecked:Fire(value)
+			end
 			if hasError then
 				Toggle.Instance.Text = "Callback Error"
 				services.TweenService
@@ -280,12 +293,12 @@ return function(
 	-- sub elements
 	function Toggle:_UpdatePositions() end
 
-	function Toggle:CreateInputBind(...)
-		-- return Elements.Keybind(Toggle, ...)
+	function Toggle:CreateInputBind(Config)
+		return Elements.Keybind(Config, Toggle, Library)
 	end
 
 	function Toggle:CreateColorPicker(...)
-		-- return Elements.ColorPicker(Toggle, ...)
+		return Elements.ColorPicker(Config, Toggle, Library)
 	end
 
 	return Toggle

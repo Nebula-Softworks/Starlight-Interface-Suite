@@ -223,7 +223,7 @@ return function(
 	end
 
 	Dropdown.SelectionChanged = binder.Wrap(Dropdown.SelectionChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
-	Dropdown = binder.Wrap(Dropdown, {}, nil, { "Type" })
+	Dropdown = binder.Wrap(Dropdown, {}, nil, { "Type", "SelectionChanged" })
 	local currentCallbackConnection = nil
 	Dropdown.Config = binder.Wrap(Dropdown.Config, {
 		CurrentValue = function(value)

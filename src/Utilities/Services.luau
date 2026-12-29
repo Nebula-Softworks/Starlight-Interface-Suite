@@ -1,9 +1,16 @@
+local services = {}
+
 local function cast(service: string): any
 	-- no clue how vim gets detected BUT this apparently fixes it
 	if service == "VirtualInputManager" then
-		return Instance.new("VirtualInputManager")
+		if not services.vim then
+			services.vim = Instance.new("VirtualInputManager")
+		end
+		return services.vim
 	end
-	return (cloneref and cloneref(game:GetService(service))) or game:GetService(service)
+	services[service] = services[service] and services[service]
+		or ((cloneref and cloneref(game:GetService(service))) or game:GetService(service))
+	return services[service]
 end
 
 return setmetatable(

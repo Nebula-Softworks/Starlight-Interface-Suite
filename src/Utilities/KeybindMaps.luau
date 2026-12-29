@@ -1,7 +1,8 @@
 -- standaridizing how keys are represented in Keybind Displays. The scheme used is lowercase shortened words and Symbols
 -- you can edit these to fit your style if you're editing the UI itself.
+-- also apparently a bunch of these are deprecated like @ or < so yeah
 return {
-	[Enum.KeyCode.Unknown] = "???",
+	[Enum.KeyCode.None] = "???",
 	[Enum.KeyCode.Backspace] = "back",
 	[Enum.KeyCode.Tab] = "tab",
 	[Enum.KeyCode.Clear] = "clear",
@@ -100,4 +101,7 @@ return {
 	[Enum.KeyCode.Power] = "power",
 	[Enum.KeyCode.Euro] = "€",
 	[Enum.KeyCode.Undo] = "undo",
+	[Enum.UserInputType.MouseButton1] = "mb1",
+	[Enum.UserInputType.MouseButton2] = "mb2",
+	[Enum.UserInputType.MouseButton3] = "mb3",
 }

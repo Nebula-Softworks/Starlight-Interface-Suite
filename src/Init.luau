@@ -199,8 +199,6 @@ function Library:CreateWindow(Config: {
 
 	Icon: string | number,
 
-	MinimizeKey: Enum.KeyCode,
-
 	Discord: {
 		Enabled: boolean,
 		Invite: string,

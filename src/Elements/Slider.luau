@@ -116,7 +116,7 @@ return function(
 	end
 
 	Slider.ValueChanged = binder.Wrap(Slider.ValueChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
-	Slider = binder.Wrap(Slider, {}, nil, { "Type" })
+	Slider = binder.Wrap(Slider, {}, nil, { "Type", "ValueChanged" })
 	local currentCallbackConnection = nil
 	Slider.Config = binder.Wrap(Slider.Config, {
 		CurrentValue = function(value: number)
@@ -131,7 +131,7 @@ return function(
 					)
 					:Play()
 				task.delay(1.5, function()
-					Slide.rInstance.Text = Slider.Config.Name
+					Slider.Instance.Text = Slider.Config.Name
 					services.TweenService
 						:Create(
 							Slider.Instance,

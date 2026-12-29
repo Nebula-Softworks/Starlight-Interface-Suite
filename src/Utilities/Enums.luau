@@ -82,7 +82,6 @@ return {
 		Toggle = 1,
 		Hold = 2,
 		Never = 3,
-		Sync = 4,
 	},
 
 	GetKeyTypes = {

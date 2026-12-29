@@ -46,6 +46,7 @@ return function(
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		TextWrapped = true,
 		ThemeData = {
+			BackgroundColor3 = "Bad", -- error handling for color pickers and binds
 			TextColor3 = "PrimaryText",
 		},
 	}, {

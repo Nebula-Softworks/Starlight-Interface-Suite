@@ -19,9 +19,6 @@ return function(
 
 		Icon: string | number,
 
-		MinimizeKey: Enum.KeyCode,
-		InitialDPIScale: number?,
-
 		Discord: {
 			Enabled: boolean,
 			Invite: string,
@@ -383,7 +380,7 @@ return function(
 	Window.TabModule = Components.Tab.Init(Window, Library)
 	function Window:CreateTab(Title: string | { [any]: string })
 		if typeof(Title) ~= "string" then
-			Title = Title[1] or ""
+			Title = unpack(Title)
 		end
 
 		local tab = Components.Tab:New(Title)

@@ -103,7 +103,7 @@ return function(
 		return hasError
 	end
 	Button.Clicked = binder.Wrap(Button.Clicked, {}, nil, { "Connect", "Once", "Fire" })
-	Button = binder.Wrap(Button, {}, nil, { "Type" })
+	Button = binder.Wrap(Button, {}, nil, { "Type", "Clicked" })
 
 	Button.Instance = New("Frame", {
 		Parent = Container.ElementContainer,

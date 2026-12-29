@@ -25,7 +25,9 @@
 ***
 
 ## The Pitch
-Starlight is an open-sourced, user-centric Full Interface Suite designed to be both easy for developers and beautiful for users. Its API is fully typed, so once you learn one component, you can use 99% of the rest without needing to reference the documentation. Being packed with accesible and useful libraries for developers, Starlight will contain almost every function you need for your scripting experience. When paired with Twilight, you will most likely never need another utility library present in your script.
+Starlight is an open-sourced, user-centric UI Library Suite designed by Nebula Softworks to be both easy for developers and beautiful for users. Its API is fully typed, so once you learn one component, you can use 99% of the rest without needing to reference the documentation. Being packed with accesible and useful libraries for developers, Starlight will contain almost every function you need for your scripting experience. 
+
+**Current release:** `Gen2 v1.0.0`  
 
 ### Why Starlight? 
 
@@ -49,10 +51,39 @@ Starlight is an open-sourced, user-centric Full Interface Suite designed to be b
   
 ## Structure Of Starlight
 A Rokit project made via modular Luau scripts, compiled for usage by Darklua and Lune.  
-Prior to the Generation 2 Revamp, Starlight was a singular source file.  
+Interface generated and drawn with Luau. Prior to the Generation 2 Revamp, Starlight was a singular source file.  
   
   
 ## Installation and Usage
+### Quick start
+</div>
+
+```lua
+local Starlight = loadstring(game:HttpGet("https://starlight.best/starlight"))()
+Starlight:Initialise()
+
+local Window = Starlight:CreateWindow({
+  Title = "Starlight Demo",
+  Footer = "https://starlight.best",
+})
+
+local Main = Window:CreateTab("Main")
+local Groupbox = Main:CreateGroupbox({
+  Title = "Groupbox",
+  Column = Starlight.Enums.GroupboxColumn.Left,
+})
+
+local Toggle = Groupbox:CreateToggle({
+  Name = "Example Toggle",
+  CurrentValue = false,
+})
+Toggle.OnChecked:Connect(function(v)
+  print(v)
+end)
+
+```
+<div align="center">
+
 Reference the [Starlight Documentation](https://starlight.best) for installation guides and the API Reference.  
 > Using Starlight Gen1 before the Revamp? Visit the [Legacy Documentation](https://docs.nebulasoftworks.xyz/starlight).
   
@@ -78,16 +109,21 @@ If you'd like to help fund and support the project, consider donating via any of
 </p>
   
   
-## Credits
-Nebula Softworks - Design And Programming  
+## Credits and Attribution
+**Nebula Softworks** - Design And Programming  
+
+### Third-party Credits
 biggaboy212 - Binder Module used for updating tables  
 dawid-scripts - Project Layout   
-7kayoh - Acrylic Module  
-<!--cyclic@luau.software - Helping With Some Project Setup-->
 seaofvoices & Lune - Compiler  
   
+### License
+This project is licensed under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license.  
+https://creativecommons.org/licenses/by-nc/4.0/  
   
+   
+
 ## Start Now, Use the Greater Library
-  
+
 > Copyright © 2025-2026 Nebula Softworks. All rights reserved.
 </div>
