@@ -1,4 +1,3 @@
-local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local _Acrylic = require("../Acrylic")
 local imageparser = require("../Utilities/ImageParser")
@@ -20,28 +19,28 @@ return function(GUI: ScreenGui, Library)
 			BackgroundColor3 = "WindowBackground",
 		},
 	}, nil, Library)
-	local Snowfall = Creator:New("ImageLabel", {
+	local Snowfall = Creator:New("Frame", {
 		Name = "Snowfall",
 		Visible = true,
 		Position = UDim2.fromScale(-1, -1),
 		Size = UDim2.fromScale(2, 2),
 		ZIndex = -10000 + 1,
 		Parent = Holder,
-		Image = imageparser.GetAsset("SnowfallBackground"),
-		ImageTransparency = 0.7,
-		ScaleType = Enum.ScaleType.Crop,
-		ThemeData = {
-			ImageColor3 = "White",
-		},
 	}, nil, Library)
-
-	services.TweenService
-		:Create(
-			Snowfall,
-			TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false),
-			{ Position = UDim2.fromScale(0, 0.05) }
-		)
-		:Play()
+	Creator:New("ParticleEmitter2D", {
+		Enabled = true,
+		Parent = Snowfall,
+		ZIndex = -10000 + 1,
+		Blend = 1,
+		Color = ColorSequence.new(Color3.new(1, 1, 1)),
+		TextureContent = imageparser.GetAsset("SnowfallBackground"),
+		Size = NumberSequence.new(107),
+		EmissionAngle = 180,
+		EmissionSpread = Vector2.new(0, -1),
+		Rate = 30,
+		Speed = 400,
+		Rotation = 45,
+	}, nil, Library)
 
 	local BlurBG = Creator:New("Frame", {
 		Name = "BlurBackground",
@@ -51,7 +50,7 @@ return function(GUI: ScreenGui, Library)
 		ZIndex = -10000 - 1,
 		Parent = Holder,
 	}, nil, Library)
-	local Blur = Creator:New("UIBlur", {
+	Creator:New("UIBlur", {
 		Name = "Blur",
 		Enabled = true,
 		Parent = BlurBG,
@@ -62,6 +61,6 @@ return function(GUI: ScreenGui, Library)
 	return {
 		Darkener = Darkener,
 		Snowfall = Snowfall,
-		Blur = Blur,
+		Blur = BlurBG,
 	}
 end

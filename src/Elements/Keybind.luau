@@ -143,6 +143,21 @@ return function(
 	binder.Apply(Config, Bind.Config)
 	local isCapturing = false
 
+	Creator:AddSignal(Bind.Instance.MouseEnter, function()
+		services.TweenService
+			:Create(Bind.Instance.UIStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+				Transparency = 0,
+			})
+			:Play()
+	end)
+	Creator:AddSignal(Bind.Instance.MouseEnter, function()
+		services.TweenService
+			:Create(Bind.Instance.UIStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+				Transparency = 0.5,
+			})
+			:Play()
+	end)
+
 	Creator:AddSignal(Bind.Instance.Text.Focused, function()
 		isCapturing = true
 	end)
@@ -176,6 +191,8 @@ return function(
 					Name = "KeybindMenu",
 					Parent = Library.Instance.Tooltips.Popups,
 
+					BackgroundTransparency = 1,
+
 					AnchorPoint = Vector2.new(1, 0),
 					Position = UDim2.fromOffset(
 						Bind.Instance.AbsolutePosition.X + 40,
@@ -199,14 +216,14 @@ return function(
 						PaddingTop = UDim.new(0, 8),
 					}),
 					New("UIStroke", {
-						Transparency = 0.5,
+						Transparency = 1,
 						ThemeData = {
 							Color = "Stroke",
 						},
 					}),
 					New("TextButton", {
 						Name = "0",
-						TextTransparency = 0.2,
+						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
 						Text = "Always",
@@ -216,7 +233,7 @@ return function(
 					}),
 					New("TextButton", {
 						Name = "1",
-						TextTransparency = 0.2,
+						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
 						Text = "Toggle",
@@ -226,7 +243,7 @@ return function(
 					}),
 					New("TextButton", {
 						Name = "2",
-						TextTransparency = 0.2,
+						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
 						Text = "Hold",
@@ -236,7 +253,7 @@ return function(
 					}),
 					New("TextButton", {
 						Name = "3",
-						TextTransparency = 0.2,
+						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
 						Text = "Never",
@@ -246,7 +263,7 @@ return function(
 					}),
 					New("TextButton", {
 						Name = "Remove",
-						TextTransparency = 0,
+						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
 						Text = "Remove",
@@ -255,7 +272,17 @@ return function(
 						},
 					}),
 				})
-				menu[tostring(Bind.Config.Mode)].TextTransparency = 0
+
+				services.TweenService
+					:Create(menu, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+						BackgroundTransparency = 0,
+					})
+					:Play()
+				services.TweenService
+					:Create(menu.UIStroke, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+						Transparency = 0.5,
+					})
+					:Play()
 
 				for _, btn in menu:GetChildren() do
 					if not btn:IsA("TextButton") then
@@ -263,15 +290,27 @@ return function(
 					end
 
 					if btn.Name == "Remove" then
+						services.TweenService
+							:Create(btn, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+								TextTransparency = 0,
+							})
+							:Play()
 						Creator:AddSignal(menu.Remove.MouseButton1Click, function()
 							Bind.Config.CurrentValue = nil
 						end)
 					else
+						services.TweenService
+							:Create(btn, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+								TextTransparency = 0.2,
+							})
+							:Play()
 						Creator:AddSignal(btn.MouseButton1Click, function()
 							Bind.Config.Mode = Enums.KeybindTypes[btn.Text]
 						end)
 					end
 				end
+
+				menu[tostring(Bind.Config.Mode)].TextTransparency = 0
 
 				local connection
 				local connection2

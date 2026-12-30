@@ -96,24 +96,26 @@ function module.AddTooltip(hoverobject, text)
 		}),
 	})
 
-	local toShow = true
+	local delayThread = nil
 	Creator:AddSignal((Tooltip.Hover :: Frame).MouseEnter, function()
-		toShow = true
-		task.wait(1)
-		local x, y = Tooltip.Hover.AbsolutePosition.X + 16, Tooltip.Hover.AbsolutePosition.Y + 21
-
-		if x - Tooltip.Instance.AbsoluteSize.X < 6 then
-			x = 6 + Tooltip.Instance.AbsoluteSize.X
+		if delayThread then
+			task.cancel(delayThread)
 		end
-		if y + Tooltip.Instance.AbsoluteSize.Y < Camera.ViewportSize.Y - 6 then
-			y = Camera.ViewportSize.Y - 6
-		end
+		delayThread = task.delay(1, function()
+			local x, y = Tooltip.Hover.AbsolutePosition.X + 16, Tooltip.Hover.AbsolutePosition.Y + 21
 
-		Tooltip.Instance.Position = UDim2.fromOffset(x, y)
-		Tooltip.Instance.Visible = toShow
+			if x - Tooltip.Instance.AbsoluteSize.X < 6 then
+				x = 6 + Tooltip.Instance.AbsoluteSize.X
+			end
+			if y + Tooltip.Instance.AbsoluteSize.Y < Camera.ViewportSize.Y - 6 then
+				y = Camera.ViewportSize.Y - 6
+			end
+
+			Tooltip.Instance.Position = UDim2.fromOffset(x, y)
+			Tooltip.Instance.Visible = true
+		end)
 	end)
 	Creator:AddSignal((Tooltip.Hover :: Frame).MouseLeave, function()
-		toShow = false
 		Tooltip.Instance.Visible = false
 	end)
 

@@ -6,7 +6,7 @@ local CustomImageManager = {
 local CustomImageManagerAssets = {
 
 	SnowfallBackground = {
-		RobloxId = 108329446100832,
+		RobloxId = 138994719,
 		Path = nil,
 		URL = nil,
 
