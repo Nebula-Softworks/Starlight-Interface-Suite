@@ -290,7 +290,7 @@ return function(
 			ZIndex = 1,
 		}, {
 			New("UIPageLayout", {
-				Circular = true,
+				Circular = false,
 				EasingStyle = Enum.EasingStyle.Exponential,
 				TweenTime = 0.2,
 			}),

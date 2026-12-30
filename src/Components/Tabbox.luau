@@ -106,7 +106,7 @@ return function(
 				PaddingRight = UDim.new(0, 5),
 			}),
 			New("UIPageLayout", {
-				Circular = true,
+				Circular = false,
 				EasingStyle = Enum.EasingStyle.Exponential,
 				TweenTime = 0.2,
 				Padding = UDim.new(0, 20),

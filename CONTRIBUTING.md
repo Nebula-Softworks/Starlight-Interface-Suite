@@ -32,10 +32,19 @@ git pull --ff-only
 Then, if you are trying to fix an issue, create a focused branch from the your local `dev` branch:  
 
 ```bash
-git switch -c <issue-number>-<short-description>
+git switch -c <type>/<issue-number><short-description>
 ```
-For example: `git switch -c 42-fix-dropdown-focus`.  
+For example: `git switch -c fix/42dropdown-focus` or `git switch -c feat/11autosave-configs`.  
   
+| Branch Name | Description |
+| --- | --- |
+| `fix` | Fixing a bug or issue. Include the issue number. |
+| `feat` | Adding a new feature, component, or user-facing capability. Include the issue number if it is from a suggestion. |
+| `chore` | Maintenance, dependency updates, or project system changes like build files. |
+| `refactor` | Cleanup without changing end-user behaviour. |
+| `style` | Code cleanup/formatting; no production code change. |
+| `docs`| Changes to documentation. |
+    
 Install Rokit Tools and PNPM Modules:
 
 ```bash

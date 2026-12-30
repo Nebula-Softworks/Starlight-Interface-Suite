@@ -198,7 +198,7 @@ function module:AddInput(bind)
 		ThemeData = {
 			TextColor3 = "PrimaryText",
 		},
-		Text = `[{KeybindMaps[bind.Config.CurrentValue]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`,
+		Text = `[{KeybindMaps[bind.Config.CurrentValue] or KeybindMaps[Enum.KeyCode.None]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`,
 	})
 	module:Update()
 end
@@ -214,7 +214,7 @@ function module:Update()
 		}, module.Library)
 		instance.TextTransparency = bind.Active and 0 or 0.12
 		instance.Text =
-			`[{KeybindMaps[bind.Config.CurrentValue]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`
+			`[{KeybindMaps[bind.Config.CurrentValue] or KeybindMaps[Enum.KeyCode.None]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`
 	end
 
 	module.Instance.Size = UDim2.fromOffset(
