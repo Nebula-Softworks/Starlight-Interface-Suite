@@ -13,8 +13,11 @@ return function(state: { [any]: boolean }, autoUpdate, Library)
 		ElementContainer = nil,
 		Elements = {},
 
+		Type = "DependencyBox",
+
 		Library = Library,
 	}, Components.ElementContainer)
+	DependencyBox = binder.Wrap(DependencyBox, {}, nil, { "Type" })
 
 	DependencyBox.Instance = New("Frame", {
 		Name = "DependencyBox",

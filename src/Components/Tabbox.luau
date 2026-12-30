@@ -24,7 +24,7 @@ return function(
 	end
 
 	local Tabbox = {
-		Type = "TABBOX",
+		Type = "Tabbox",
 
 		Column = TabboxConfig.Column,
 		Instance = nil,

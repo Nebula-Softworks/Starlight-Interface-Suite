@@ -75,7 +75,7 @@ return function(
 
 	if Config.Template == Enums.SubWindowTypes.Credits then
 		local Window = {
-			Type = "SUBWINDOW_CREDITS",
+			Type = "SubWindowCredits",
 
 			Minimized = false,
 			IsBypassLibraryMinimized = false,
@@ -465,7 +465,7 @@ return function(
 		end
 
 		local Window = {
-			Type = "SUBWINDOW_ESP",
+			Type = "SubWindowESP",
 
 			Minimized = false,
 			IsBypassLibraryMinimized = false,
@@ -710,7 +710,7 @@ return function(
 		return Window
 	else
 		local Window = {
-			Type = "SUBWINDOW",
+			Type = "SubWindow",
 
 			Minimized = false,
 			IsBypassLibraryMinimized = Config.TemplateOptions.IsBypassLibraryMinimized or false,

@@ -7,8 +7,8 @@
 
 
 	hunt3r | Designing + Main Programming
+	biggaboy212 | Binder Module
 	Pookie Pepelss | Testing
-	Inori | Config Concept
 
 	
 	Licensed Under {{LICENSE}} License

@@ -28,7 +28,7 @@ end
 function TabModule:New(Title: string)
 	TabModule.TabCount += 1
 	local Tab = {
-		Type = "TAB",
+		Type = "Tab",
 
 		Title = Title,
 		Instances = {
@@ -294,7 +294,7 @@ end
 function TabModule:Custom(Title: string, Instance: GuiObject)
 	TabModule.TabCount += 1
 	local Tab = {
-		Type = "TAB",
+		Type = "CustomTab",
 
 		Title = Title,
 		Instances = {

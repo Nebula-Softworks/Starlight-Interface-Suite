@@ -33,13 +33,7 @@ local Library = {
 	KeybindListActive = false,
 
 	Keybind = Enum.KeyCode.Insert,
-	RegisteredKeybinds = {} :: {
-		[string]: {
-			Keybind: Enum.KeyCode,
-			Mode: Enums.KeybindType,
-			Active: boolean,
-		},
-	},
+	NotificationAlignment = Enums.NotificationAlignments.Top,
 	DPIScale = 1,
 
 	Themes = Themes,
@@ -85,6 +79,18 @@ Library = binder.Wrap(Library, {
 	end,
 	DPIScale = function(Value)
 		GUI["DPIScale"].Scale = Value
+	end,
+	NotificationAlignment = function(value: Enums.NotificationAlignment)
+		Library.Instance:WaitForChild("NotificationHolder").Position = UDim2.new(
+			1,
+			-12,
+			value == Enums.NotificationAlignments.Bottom and 1 or 0,
+			value == Enums.NotificationAlignments.Bottom and -12 or 12
+		)
+		Library.Instance:WaitForChild("NotificationHolder").UIListLayout.VerticalAlignment = value
+					== Enums.NotificationAlignments.Bottom
+				and Enum.VerticalAlignment.Bottom
+			or Enum.VerticalAlignment.Top
 	end,
 	IsMinimized = function(Value)
 		if not Value then
@@ -371,13 +377,13 @@ function Library:AddKeySystem(
 
 	local KeySys = Components.KeySystem(Config, Library)
 	return binder.Wrap({
-		Type = "KEY_SYSTEM",
+		Type = "KeySystem",
 	}, {}, KeySys, { "Type" })
 end
 
 function Library:Notify(...)
 	return binder.Wrap({
-		Type = "NOTIFICATION",
+		Type = "Notification",
 	}, {}, Components.Notification:Notify(...), { "Type" })
 end
 

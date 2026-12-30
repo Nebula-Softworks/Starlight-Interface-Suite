@@ -1,5 +1,6 @@
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
+local Enums = require("../Utilities/Enums")
 local imageparser = require("../Utilities/ImageParser")
 
 local module = {}
@@ -10,7 +11,12 @@ function module.Init(Library)
 		Name = "NotificationHolder",
 		AnchorPoint = Vector2.new(1, 0),
 		BackgroundTransparency = 1,
-		Position = UDim2.new(1, -12, 0, 12),
+		Position = UDim2.new(
+			1,
+			-12,
+			Library.NotificationAlignment == Enums.NotificationAlignments.Bottom and 1 or 0,
+			Library.NotificationAlignment == Enums.NotificationAlignments.Bottom and -12 or 12
+		),
 		Size = UDim2.fromOffset(300, 0),
 	}, {
 		Creator:New("UIListLayout", {

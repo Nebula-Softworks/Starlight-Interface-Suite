@@ -14,7 +14,9 @@ return function(Title: string, Tabbox, Library)
 		ElementContainer = nil,
 		Elements = {},
 		Library = Library,
+		Type = "TabboxPage",
 	}, Components.ElementContainer)
+	Tab = binder.Wrap(Tab, {}, nil, { "Type" })
 
 	Tab.Instances.Navigator = New("TextButton", {
 		Name = "Tab_" .. Title,

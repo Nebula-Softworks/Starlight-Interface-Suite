@@ -36,7 +36,7 @@ return function(
 	end
 	local Size = UDim2.fromOffset(560, 750)
 	local Window = {
-		Type = "WINDOW",
+		Type = "MainWindow",
 
 		Instance = nil,
 		Tabs = {},

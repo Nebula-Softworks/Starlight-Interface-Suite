@@ -6,6 +6,7 @@ export type GetKeyType = number
 export type EspItemType = number
 export type HeightMethod = number
 export type DropdownPreset = number
+export type NotificationAlignment = number
 
 export type SubWindowTypes = {
 	Custom: SubWindowType,
@@ -56,6 +57,11 @@ export type DropdownPresets = {
 	Teams: DropdownPreset,
 }
 
+export type NotificationAlignments = {
+	Top: NotificationAlignment,
+	Bottom: NotificationAlignment,
+}
+
 return {
 
 	SubWindowTypes = {
@@ -104,5 +110,10 @@ return {
 		None = nil,
 		Players = 0,
 		Teams = 1,
+	},
+
+	NotificationAlignments = {
+		Top = 0,
+		Bottom = 1,
 	},
 }

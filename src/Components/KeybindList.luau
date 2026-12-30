@@ -183,7 +183,7 @@ function module.Init(Library)
 	module:Update()
 end
 
-local keybinds = {}
+module.keybinds = {}
 
 function module:AddInput(bind)
 	keybinds[bind] = New("TextLabel", {
@@ -203,12 +203,12 @@ function module:AddInput(bind)
 	module:Update()
 end
 function module:RemoveInput(bind)
-	keybinds[bind]:Destroy()
+	module.keybinds[bind]:Destroy()
 	module:Update()
 end
 
 function module:Update()
-	for bind, instance in pairs(keybinds) do
+	for bind, instance in pairs(module.keybinds) do
 		Creator:AddThemeObject(instance, {
 			ThemeData = bind.Active and "Accent" or "PrimaryText",
 		}, module.Library)

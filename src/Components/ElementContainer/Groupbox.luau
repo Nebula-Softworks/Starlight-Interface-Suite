@@ -19,6 +19,8 @@ return function(
 	end
 
 	local Groupbox = setmetatable({
+		Type = "Groupbox",
+
 		Column = GroupboxConfig.Column,
 		Instance = nil,
 		Config = GroupboxConfig,
@@ -26,6 +28,7 @@ return function(
 		Elements = {},
 		Library = Library,
 	}, Components.ElementContainer)
+	Groupbox = binder.Wrap(Groupbox, {}, nil, { "Type" })
 
 	if not imageparser.GetAsset((Parent.Title or "") .. Groupbox.Config.Title) then
 		imageparser.AddAsset(
