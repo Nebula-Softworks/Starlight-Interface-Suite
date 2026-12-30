@@ -1,6 +1,6 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
+local events = require("../Utilities/Events")
 local Enums = require("../Utilities/Enums")
 local services = require("../Utilities/Services")
 local Components = require("../Components")
@@ -24,96 +24,17 @@ return function(
 		Creator:New(Class, Properties, Children, Library)
 	end
 
-	local waitedForClick = true
-	local activeOnceConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-	local activeConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-
 	local Toggle = {
 		Type = "Toggle",
 		InputBinds = {},
 		ColorPickers = {},
 
-		OnChecked = {
-			Wait = function(self)
-				waitedForClick = false
-				repeat
-					task.wait()
-				until waitedForClick
-			end,
-			Once = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				connection.Callback = function(...)
-					local result = callback(...)
-					connection:Disconnect()
-					return result
-				end
-				table.insert(activeOnceConnections, connection)
-				return connection
-			end,
-			Connect = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-					Callback = callback,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				table.insert(activeConnections, connection)
-				return connection
-			end,
-		},
+		OnChecked = events(),
 
 		Config = Config,
 	}
-	function Toggle.OnChecked:Fire(...)
-		waitedForClick = true
-		local hasError = false
-
-		for _, connection in pairs(activeConnections) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		for _, connection in ipairs(table.clone(activeOnceConnections)) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		return hasError
-	end
-
 	local isHover = false
 
-	Toggle.OnChecked = binder.Wrap(Toggle.OnChecked, {}, nil, { "Wait", "Connect", "Once", "Fire" })
 	Toggle = binder.Wrap(Toggle, {}, nil, { "Type", "OnChecked" })
 	local currentCallbackConnection = nil
 	local Tooltip

@@ -1,6 +1,7 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local events = require("../Utilities/Events")
 local ImageParser = require("../Utilities/ImageParser")
 local Enums = require("../Utilities/Enums")
 local services = require("../Utilities/Services")
@@ -31,90 +32,13 @@ return function(
 		Creator:New(Class, Properties, Children, Library)
 	end
 
-	local waitedForClick = true
-	local activeOnceConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-	local activeConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-
 	local Dropdown = {
 		Type = "Dropdown",
 
-		SelectionChanged = {
-			Wait = function(self)
-				waitedForClick = false
-				repeat
-					task.wait()
-				until waitedForClick
-			end,
-			Once = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				connection.Callback = function(...)
-					local result = callback(...)
-					connection:Disconnect()
-					return result
-				end
-				table.insert(activeOnceConnections, connection)
-				return connection
-			end,
-			Connect = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-					Callback = callback,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				table.insert(activeConnections, connection)
-				return connection
-			end,
-		},
+		SelectionChanged = events(),
 
 		Config = Config,
 	}
-	function Dropdown.SelectionChanged:Fire(...)
-		waitedForClick = true
-		local hasError = false
-
-		for _, connection in pairs(activeConnections) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		for _, connection in ipairs(table.clone(activeOnceConnections)) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		return hasError
-	end
 
 	local function ActivateOption(optionInstance)
 		pcall(function()
@@ -222,7 +146,6 @@ return function(
 		Dropdown.Config.CurrentValue = Dropdown.Config.CurrentValue
 	end
 
-	Dropdown.SelectionChanged = binder.Wrap(Dropdown.SelectionChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
 	Dropdown = binder.Wrap(Dropdown, {}, nil, { "Type", "SelectionChanged" })
 	local currentCallbackConnection = nil
 	Dropdown.Config = binder.Wrap(Dropdown.Config, {

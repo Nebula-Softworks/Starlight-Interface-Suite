@@ -1,6 +1,6 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
+local events = require("../Utilities/Events")
 local services = require("../Utilities/Services")
 
 return function(
@@ -37,92 +37,13 @@ return function(
 		Config.AllowAlphabet = true
 	end
 
-	local waitedForClick = true
-	local activeOnceConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-	local activeConnections = {} :: {
-		[number]: {
-			Connected: boolean,
-			Disconnect: () -> nil,
-			Callback: (any) -> any,
-		},
-	}
-
 	local Input = {
 		Type = "Input",
 
-		TextChanged = {
-			Wait = function(self)
-				waitedForClick = false
-				repeat
-					task.wait()
-				until waitedForClick
-			end,
-			Once = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				connection.Callback = function(...)
-					local result = callback(...)
-					connection:Disconnect()
-					return result
-				end
-				table.insert(activeOnceConnections, connection)
-				return connection
-			end,
-			Connect = function(self, callback: () -> any)
-				local connection = {
-					Connected = true,
-					Callback = callback,
-				}
-				connection.Disconnect = function(self)
-					if not connection.Connected then
-						return
-					end
-					connection.Connected = false
-					table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-				end
-				table.insert(activeConnections, connection)
-				return connection
-			end,
-		},
+		TextChanged = events(),
 
 		Config = Config,
 	}
-	function Input.TextChanged:Fire(...)
-		waitedForClick = true
-		local hasError = false
-
-		for _, connection in pairs(activeConnections) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		for _, connection in ipairs(table.clone(activeOnceConnections)) do
-			if connection.Connected then
-				if not utilities:SafeCallback(connection.Callback, ...) then
-					hasError = true
-				end
-			end
-		end
-		return hasError
-	end
-
-	Input.TextChanged = binder.Wrap(Input.TextChanged, {}, nil, { "Wait", "Connect", "Once", "Fire" })
 	Input = binder.Wrap(Input, {}, nil, { "Type", "TextChanged" })
 	local currentCallbackConnection = nil
 	Input.Config = binder.Wrap(Input.Config, {
