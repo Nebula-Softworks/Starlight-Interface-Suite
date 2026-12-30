@@ -2,6 +2,7 @@
 -- js pull request
 
 local binder = require("@packages/binder")
+local Components = require("../Components")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
 local events = require("../Utilities/Events")
@@ -72,6 +73,7 @@ return function(
 						:Play()
 				end)
 			end
+			Components.KeybindList:Update()
 		end,
 		Mode = function(value: Enums.KeybindType)
 			if value == Enums.KeybindTypes.Never then
@@ -96,6 +98,7 @@ return function(
 				Bind.Active = false
 				Bind.ActivatedChanged:Fire(false)
 			end
+			Components.KeybindList:Update()
 		end,
 	})
 
@@ -169,6 +172,8 @@ return function(
 		services.UserInputService.InputBegan,
 		function(input: InputObject, processed)
 			if isCapturing then
+				-- maybe shift/ctrl modifier support?
+
 				if input.UserInputType == Enum.UserInputType.Keyboard then
 					Bind.Config.CurrentValue = input.KeyCode
 				else
@@ -222,7 +227,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "0",
+						Name = "Always",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -232,7 +237,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "1",
+						Name = "Toggle",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -242,7 +247,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "2",
+						Name = "Hold",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -252,7 +257,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "3",
+						Name = "Never",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -310,7 +315,7 @@ return function(
 					end
 				end
 
-				menu[tostring(Bind.Config.Mode)].TextTransparency = 0
+				menu[Bind.Config.Mode].TextTransparency = 0
 
 				local connection
 				local connection2
@@ -348,6 +353,7 @@ return function(
 			if Bind.Config.Mode == Enums.KeybindTypes.Hold then
 				Bind.Active = true
 				Bind.ActivatedChanged:Fire(Bind.Active)
+				Components.KeybindList:Update()
 				if ParentElement.Type == "Toggle" then
 					ParentElement.OnChecked:Fire(Bind.Active)
 				end
@@ -359,6 +365,7 @@ return function(
 						Bind.Active = false
 
 						Bind.ActivatedChanged:Fire(Bind.Active)
+						Components.KeybindList:Update()
 						if ParentElement.Type == "Toggle" then
 							ParentElement.OnChecked:Fire(Bind.Active)
 						end
@@ -371,6 +378,7 @@ return function(
 			if Bind.Config.Mode == Enums.KeybindTypes.Toggle then
 				Bind.Active = not Bind.Active
 				Bind.ActivatedChanged:Fire(Bind.Active)
+				Components.KeybindList:Update()
 				if ParentElement.Type == "Toggle" then
 					ParentElement.OnChecked:Fire(Bind.Active)
 				end
@@ -391,11 +399,12 @@ return function(
 	function Bind:Destroy()
 		Bind.Instance:Destroy()
 		zindexupd:Disconnect()
+		Components.KeybindList:RemoveInput(Bind)
 		mainconnection:Disconnect()
 		Bind = nil
 	end
 
-	-- keybind list update tba
+	Components.KeybindList:AddInput(Bind)
 
 	ParentElement:_UpdatePositions()
 	table.insert(ParentElement.InputBinds, Bind)

@@ -78,10 +78,10 @@ return {
 	},
 
 	KeybindTypes = {
-		Always = 0,
-		Toggle = 1,
-		Hold = 2,
-		Never = 3,
+		Always = "Always",
+		Toggle = "Toggle",
+		Hold = "Hold",
+		Never = "Never",
 	},
 
 	GetKeyTypes = {

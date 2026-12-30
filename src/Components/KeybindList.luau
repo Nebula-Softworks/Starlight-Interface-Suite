@@ -1,6 +1,7 @@
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local KeybindMaps = require("../Utilities/KeybindMaps")
 local Components = require("./")
 
 local module = {
@@ -18,7 +19,7 @@ function module.Init(Library)
 		Name = "KeybindList",
 		Parent = Library.Instance,
 		Position = UDim2.fromOffset(12, 51),
-		Size = UDim2.fromOffset(160, 55),
+		Size = UDim2.fromOffset(169, 55),
 		LayoutOrder = #Library.Windows,
 		ThemeData = {
 			BackgroundColor3 = "WindowBackground",
@@ -71,7 +72,7 @@ function module.Init(Library)
 			Name = "Topbar",
 			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(10, 10),
-			Size = UDim2.new(1, -28, 0, 28),
+			Size = UDim2.new(1, -20, 0, 28),
 		}, {
 			New("Folder", {}, {
 				New("UIListLayout", {
@@ -133,7 +134,7 @@ function module.Init(Library)
 			Name = "List",
 			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(14, 45),
-			Size = UDim2.new(1, -20, 1, -55),
+			Size = UDim2.new(1, -28, 1, -55),
 		}, {
 			New("UIListLayout"),
 		}),
@@ -182,13 +183,44 @@ function module.Init(Library)
 	module:Update()
 end
 
-function module:Update()
-	-- recheck all keybinds
-	-- if they already exist, edit changed values (active or keybind or mode)
-	-- if they dont exist yet, make new ones and display
-	-- this function will be called on keybind creation, keybind setting change, and keybind activate/deactivate
+local keybinds = {}
 
-	-- recalculate main list sizing also
+function module:AddInput(bind)
+	keybinds[bind] = New("TextLabel", {
+		Name = "Item",
+		Parent = module.Instance.List,
+		AutomaticSize = Enum.AutomaticSize.X,
+		TextWrapped = false,
+		Size = UDim2.fromOffset(0, 21),
+		ZIndex = module.Instance.ZIndex + 1,
+		TextTransparency = 0.12,
+		TextYAlignment = Enum.TextYAlignment.Top,
+		ThemeData = {
+			TextColor3 = "PrimaryText",
+		},
+		Text = `[{KeybindMaps[bind.Config.CurrentValue]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`,
+	})
+	module:Update()
+end
+function module:RemoveInput(bind)
+	keybinds[bind]:Destroy()
+	module:Update()
+end
+
+function module:Update()
+	for bind, instance in pairs(keybinds) do
+		Creator:AddThemeObject(instance, {
+			ThemeData = bind.Active and "Accent" or "PrimaryText",
+		}, module.Library)
+		instance.TextTransparency = bind.Active and 0 or 0.12
+		instance.Text =
+			`[{KeybindMaps[bind.Config.CurrentValue]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`
+	end
+
+	module.Instance.Size = UDim2.fromOffset(
+		module.Instance.List.UIListLayout.AbsoluteContentSize.X + 28,
+		module.Instance.List.UIListLayout.AbsoluteContentSize.Y + 55
+	)
 end
 
 return module
