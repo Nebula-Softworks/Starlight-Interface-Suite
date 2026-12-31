@@ -117,6 +117,7 @@ return function(
 			BackgroundTransparency = 0.65,
 			Position = UDim2.fromOffset(1, 20),
 			Size = UDim2.new(1, -2, 0, 28),
+			ClipsDescendants = true,
 			ZIndex = Container.ElementContainer.ZIndex + 1,
 
 			ThemeData = {
@@ -160,9 +161,9 @@ return function(
 				}),
 				New("Frame", {
 					Name = "Underline",
-					AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.new(0, -8, 1, -6),
-					Size = UDim2.fromOffset(0, 2),
+					AnchorPoint = Vector2.new(0.5, 1),
+					Position = UDim2.new(0.5, 0, 1, 6),
+					Size = UDim2.fromOffset(0, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 1,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
@@ -236,7 +237,7 @@ return function(
 				Input.Instance.Input.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.new(1, 16, 0, 2),
+					Size = UDim2.new(1, 16, 0, 1),
 				}
 			)
 			:Play()
@@ -247,7 +248,7 @@ return function(
 				Input.Instance.Input.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.fromOffset(0, 2),
+					Size = UDim2.fromOffset(0, 1),
 				}
 			)
 			:Play()

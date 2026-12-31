@@ -69,6 +69,21 @@ return function(
 				Name = "Interact",
 				ZIndex = Container.ElementContainer.ZIndex + 3,
 				Size = UDim2.fromScale(1, 1),
+			}, {
+				New("Frame", {
+					Name = "FX",
+					BackgroundTransparency = 0.9,
+					AnchorPoint = Vector2.new(0.5, 0),
+					Size = UDim2.fromScale(0, 1),
+					ZIndex = Container.ElementContainer.ZIndex + 2,
+					ThemeData = {
+						BackgroundColor3 = "White",
+					},
+				}, {
+					New("UICorner", {
+						CornerRadius = UDim.new(0, 4),
+					}),
+				}),
 			}),
 
 			New("TextLabel", {
@@ -105,7 +120,7 @@ return function(
 				New("Frame", {
 					Name = "Brighten",
 					BackgroundTransparency = 1, -- 0.95,
-					Position = UDim2.fromOffset(-8, -6),
+					Position = UDim2.fromOffset(0, 0),
 					Size = UDim2.fromScale(1, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
@@ -119,8 +134,8 @@ return function(
 				New("Frame", {
 					Name = "Underline",
 					AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.new(0, -8, 1, -6),
-					Size = UDim2.fromOffset(0, 2),
+					Position = UDim2.fromScale(0.5, 1),
+					Size = UDim2.fromOffset(0, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
@@ -155,7 +170,7 @@ return function(
 				Button.Instance.Primary.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.new(1, 0, 0, 2),
+					Size = UDim2.new(1, 0, 0, 1),
 				}
 			)
 			:Play()
@@ -185,7 +200,7 @@ return function(
 				Button.Instance.Primary.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.fromOffset(0, 2),
+					Size = UDim2.fromOffset(0, 1),
 				}
 			)
 			:Play()
@@ -232,27 +247,28 @@ return function(
 			end)
 		end
 	end)
-	Creator:AddSignal((Button.Instance.Primary.Interact :: TextButton).MouseButton1Down, function()
+	Creator:AddSignal((Button.Instance.Primary.Interact :: TextButton).MouseButton1Click, function()
 		services.TweenService
 			:Create(
-				Button.Instance.Primary.HoverFX.Brighten,
+				Button.Instance.Primary.Interact.FX,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					BackgroundTransparency = 0.9,
+					Size = UDim2.fromScale(1, 1),
 				}
 			)
 			:Play()
-	end)
-	Creator:AddSignal((Button.Instance.Primary.Interact :: TextButton).MouseButton1Up, function()
-		services.TweenService
-			:Create(
-				Button.Instance.Primary.HoverFX.Brighten,
-				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
-				{
-					BackgroundTransparency = isHover and 0.95 or 1,
-				}
-			)
-			:Play()
+		task.wait(0.3)
+		local tween = services.TweenService:Create(
+			Button.Instance.Primary.Interact.FX,
+			TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+			{
+				BackgroundTransparency = 1,
+			}
+		)
+		tween.Completed:Connect(function()
+			Button.Instance.Primary.Interact.FX.Size = UDim2.fromScale(0, 1)
+			Button.Instance.Primary.Interact.FX.BackgroundTransparency = 0.9
+		end)
 	end)
 
 	local zindexupd = Creator:AddSignal(
@@ -266,6 +282,7 @@ return function(
 			Button.Instance.Primary.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
 			Button.Instance.Primary.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
 			Button.Instance.Primary.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+			Button.Instance.Primary.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 3
 		end
 	)
 
@@ -299,90 +316,12 @@ return function(
 			--IgnoreConfig: boolean?,
 		}
 	)
-		local waitedForClick = true
-		local activeOnceConnections = {} :: {
-			[number]: {
-				Connected: boolean,
-				Disconnect: () -> nil,
-				Callback: (any) -> any,
-			},
-		}
-		local activeConnections = {} :: {
-			[number]: {
-				Connected: boolean,
-				Disconnect: () -> nil,
-				Callback: (any) -> any,
-			},
-		}
-
 		local Subbutton = {
-			Type = "SUBBUTTON",
-			Clicked = {
-				Wait = function(self)
-					waitedForClick = false
-					repeat
-						task.wait()
-					until waitedForClick
-				end,
-				Once = function(self, callback: () -> any)
-					local connection = {
-						Connected = true,
-					}
-					connection.Disconnect = function(self)
-						if not connection.Connected then
-							return
-						end
-						connection.Connected = false
-						table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-					end
-					connection.Callback = function(...)
-						local result = callback(...)
-						connection:Disconnect()
-						return result
-					end
-					table.insert(activeOnceConnections, connection)
-					return connection
-				end,
-				Connect = function(self, callback: () -> any)
-					local connection = {
-						Connected = true,
-						Callback = callback,
-					}
-					connection.Disconnect = function(self)
-						if not connection.Connected then
-							return
-						end
-						connection.Connected = false
-						table.remove(activeOnceConnections, table.find(activeOnceConnections, connection))
-					end
-					table.insert(activeConnections, connection)
-					return connection
-				end,
-			},
+			Type = "SubButton",
+			Clicked = events(),
 
 			Config = Config,
 		}
-		function Subbutton.Clicked:Fire(...)
-			waitedForClick = true
-			local hasError = false
-
-			for _, connection in pairs(activeConnections) do
-				if connection.Connected then
-					if not utilities:SafeCallback(connection.Callback, ...) then
-						hasError = true
-					end
-				end
-			end
-			for _, connection in ipairs(table.clone(activeOnceConnections)) do
-				if connection.Connected then
-					if not utilities:SafeCallback(connection.Callback, ...) then
-						hasError = true
-					end
-				end
-			end
-			return hasError
-		end
-		Subbutton.Clicked = binder.Wrap(Subbutton.Clicked, {}, nil, { "Connect", "Once", "Fire" })
 		Subbutton = binder.Wrap(Subbutton, {}, nil, { "Type" })
 
 		Subbutton.Instance = New("Frame", {
@@ -409,6 +348,22 @@ return function(
 			New("TextButton", {
 				Name = "Interact",
 				ZIndex = Container.ElementContainer.ZIndex + 3,
+				Size = UDim2.fromScale(1, 1),
+			}, {
+				New("Frame", {
+					Name = "FX",
+					BackgroundTransparency = 0.9,
+					AnchorPoint = Vector2.new(0.5, 0),
+					Size = UDim2.fromScale(0, 1),
+					ZIndex = Container.ElementContainer.ZIndex + 2,
+					ThemeData = {
+						BackgroundColor3 = "White",
+					},
+				}, {
+					New("UICorner", {
+						CornerRadius = UDim.new(0, 4),
+					}),
+				}),
 			}),
 
 			New("TextLabel", {
@@ -572,27 +527,28 @@ return function(
 				end)
 			end
 		end)
-		Creator:AddSignal((Subbutton.Instance.Interact :: TextButton).MouseButton1Down, function()
+		Creator:AddSignal((Subbutton.Instance.Primary.Interact :: TextButton).MouseButton1Click, function()
 			services.TweenService
 				:Create(
-					Subbutton.Instance.HoverFX.Brighten,
+					Subbutton.Instance.Primary.Interact.FX,
 					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 					{
-						BackgroundTransparency = 0.9,
+						Size = UDim2.fromScale(1, 1),
 					}
 				)
 				:Play()
-		end)
-		Creator:AddSignal((Subbutton.Instance.Interact :: TextButton).MouseButton1Up, function()
-			services.TweenService
-				:Create(
-					Subbutton.Instance.HoverFX.Brighten,
-					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
-					{
-						BackgroundTransparency = isHover and 0.95 or 1,
-					}
-				)
-				:Play()
+			task.wait(0.3)
+			local tween = services.TweenService:Create(
+				Subbutton.Instance.Primary.Interact.FX,
+				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+				{
+					BackgroundTransparency = 1,
+				}
+			)
+			tween.Completed:Connect(function()
+				Subbutton.Instance.Primary.Interact.FX.Size = UDim2.fromScale(0, 1)
+				Subbutton.Instance.Primary.Interact.FX.BackgroundTransparency = 0.9
+			end)
 		end)
 
 		local zindexupd = Creator:AddSignal(
@@ -605,6 +561,7 @@ return function(
 				Subbutton.Instance.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
 				Subbutton.Instance.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
 				Subbutton.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+				Subbutton.Instance.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 2
 			end
 		)
 

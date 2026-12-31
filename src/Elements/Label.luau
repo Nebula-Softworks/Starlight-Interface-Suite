@@ -1,6 +1,7 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
+local Elements = require("./")
 
 return function(
 	Config: {
@@ -76,11 +77,12 @@ return function(
 	-- sub elements
 	function Label:_UpdatePositions() end
 
-	function Label:CreateInputBind(...)
-		-- return Elements.Keybind(Label, ...)
+	function Toggle:CreateInputBind(Config)
+		return Elements.Keybind(Config, Label, Library)
 	end
-	function Label:CreateColorPicker(...)
-		-- return Elements.ColorPicker(Label, ...)
+
+	function Toggle:CreateColorPicker(...)
+		return Elements.ColorPicker(Config, Label, Library)
 	end
 
 	return Label

@@ -30,10 +30,6 @@ return function(
 		Creator:New(Class, Properties, Children, Library)
 	end
 
-	if not Config.Mode then
-		Config.Mode = Enums.KeybindTypes.Toggle
-	end
-
 	local Bind = {
 		Type = "Bind",
 
@@ -76,6 +72,10 @@ return function(
 			Components.KeybindList:Update()
 		end,
 		Mode = function(value: Enums.KeybindType)
+			if not value then
+				Bind.Config.Mode = Enums.KeybindTypes.Toggle
+				return
+			end
 			if value == Enums.KeybindTypes.Never then
 				Bind.Active = false
 				Bind.ActivatedChanged:Fire(false)
