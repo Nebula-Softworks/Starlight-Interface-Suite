@@ -77,7 +77,6 @@ return function(
 
 			local h, s, v = value:ToHSV()
 			ColorPicker.PopupInstance.Container.ColorPicker.BackgroundColor3 = Color3.fromHSV(h, 1, 1)
-			ColorPicker.PopupInstance.Container.ColorPicker.Point.Position = UDim2.fromScale(s, 1 - v)
 			ColorPicker.PopupInstance.Container.TransparencySlider.Color.BackgroundColor3 = value
 			ColorPicker.Instance.BackgroundColor3 = value
 			services.TweenService
@@ -85,6 +84,13 @@ return function(
 					ColorPicker.PopupInstance.Container.HueSlider.Value,
 					TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 					{ Size = UDim2.fromScale(h, 1) }
+				)
+				:Play()
+			services.TweenService
+				:Create(
+					ColorPicker.PopupInstance.Container.ColorPicker.Point,
+					TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
+					{ Position = UDim2.fromScale(s, 1 - v) }
 				)
 				:Play()
 			ColorPicker.PopupInstance.Container.Input.Header.Text = "#"
@@ -110,6 +116,7 @@ return function(
 				ColorPicker.PopupInstance.Container.TransparencySlider.ImageColor3 = Color3.new(1, 1, 1)
 				ColorPicker.PopupInstance.Container.ColorPicker.Point.UIStroke.Color = Color3.fromRGB(165, 165, 165)
 			end
+			ColorPicker.PopupInstance.Container.ColorPicker.Point.BackgroundColor3 = value
 		end,
 		Transparency = function(value)
 			if not value then
@@ -413,7 +420,7 @@ return function(
 				New("Frame", {
 					Name = "Point",
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					BackgroundTransparency = 1,
+					BackgroundTransparency = 0,
 					Size = UDim2.fromOffset(5, 5),
 					ZIndex = 503,
 				}, {
@@ -968,15 +975,12 @@ return function(
 		dragOverlay = New("Frame", {
 			Name = "ColorPickerLinkDrag",
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			BackgroundColor3 = ColorPicker.Config.CurrentValue,
+			BackgroundTransparency = 1,
 			Position = UDim2.fromOffset(services.Mouse.X, services.Mouse.Y),
 			Size = UDim2.fromOffset(22, 22),
 			ZIndex = 1000,
 			Parent = Library.Instance.Tooltips.Popups,
 		}, {
-			New("UICorner", {
-				CornerRadius = UDim.new(0, 6),
-			}),
 			New("ImageLabel", {
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Image = imageparser.GetAsset("LinkIcon"),
@@ -990,7 +994,11 @@ return function(
 		})
 		dragPositionConnection = services.RunService.RenderStepped:Connect(function()
 			if dragOverlay then
-				dragOverlay.Position = UDim2.fromOffset(services.Mouse.X, services.Mouse.Y)
+				services.TweenService
+					:Create(dragOverlay, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+						Position = UDim2.fromOffset(services.Mouse.X, services.Mouse.Y),
+					})
+					:Play()
 			end
 		end)
 	end)
