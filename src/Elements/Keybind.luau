@@ -267,7 +267,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "Remove",
+						Name = "remove",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -300,7 +300,7 @@ return function(
 								TextTransparency = 0,
 							})
 							:Play()
-						Creator:AddSignal(menu.Remove.MouseButton1Click, function()
+						Creator:AddSignal(menu:FindFirstChild("Remove").MouseButton1Click, function()
 							Bind.Config.CurrentValue = nil
 						end)
 					else
