@@ -57,7 +57,7 @@ return function(
 
 	-- this exists cus I am so fucking tired of passing Library into the Creator function. Fuck you cyclic module dependency errors
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local WindowInstance = New("Frame", {

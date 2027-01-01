@@ -29,7 +29,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Dropdown = {
@@ -873,7 +873,7 @@ return function(
 	end
 
 	updconnections.zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 			Dropdown.Instance.ZIndex = Container.ElementContainer.ZIndex + 1

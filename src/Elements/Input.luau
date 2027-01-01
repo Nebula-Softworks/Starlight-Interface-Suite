@@ -24,7 +24,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	if Config.AllowSymbols == nil then
@@ -295,17 +295,14 @@ return function(
 		end
 	end)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Input.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Input.Instance.Input.ZIndex = Container.ElementContainer.ZIndex + 1
-			Input.Instance.Input.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
-			Input.Instance.Input.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
-			Input.Instance.Input.Header.ZIndex = Container.ElementContainer.ZIndex + 3
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Input.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Input.Instance.Input.ZIndex = Container.ElementContainer.ZIndex + 1
+		Input.Instance.Input.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+		Input.Instance.Input.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+		Input.Instance.Input.Header.ZIndex = Container.ElementContainer.ZIndex + 3
+	end)
 
 	function Input:CaptureFocus()
 		return Input.Instance.Input.Header:CaptureFocus()

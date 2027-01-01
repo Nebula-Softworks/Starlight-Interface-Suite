@@ -16,7 +16,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Button = {
@@ -267,20 +267,17 @@ return function(
 		end)
 	end)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Button.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Button.Instance.Primary.ZIndex = Container.ElementContainer.ZIndex + 1
-			Button.Instance.Primary.Text.ZIndex = Container.ElementContainer.ZIndex + 2
-			Button.Instance.Primary.Error.ZIndex = Container.ElementContainer.ZIndex + 2
-			Button.Instance.Primary.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
-			Button.Instance.Primary.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
-			Button.Instance.Primary.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
-			Button.Instance.Primary.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 3
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Button.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Button.Instance.Primary.ZIndex = Container.ElementContainer.ZIndex + 1
+		Button.Instance.Primary.Text.ZIndex = Container.ElementContainer.ZIndex + 2
+		Button.Instance.Primary.Error.ZIndex = Container.ElementContainer.ZIndex + 2
+		Button.Instance.Primary.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+		Button.Instance.Primary.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+		Button.Instance.Primary.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+		Button.Instance.Primary.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 3
+	end)
 
 	local currentCallbackConnection = nil
 	Button.Config = binder.Wrap(Button.Config, {
@@ -365,7 +362,7 @@ return function(
 			New("TextLabel", {
 				Name = "Text",
 				Size = UDim2.new(1, 0, 0, 28),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Library.MainWindow.Instance.ZIndex + 4,
 				FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 				TextSize = 12,
 				TextXAlignment = Enum.TextXAlignment.Center,
@@ -544,19 +541,16 @@ return function(
 			end)
 		end)
 
-		local zindexupd = Creator:AddSignal(
-			Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-			function()
-				-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-				Subbutton.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-				Subbutton.Instance.Text.ZIndex = Container.ElementContainer.ZIndex + 2
-				Subbutton.Instance.Error.ZIndex = Container.ElementContainer.ZIndex + 2
-				Subbutton.Instance.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
-				Subbutton.Instance.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
-				Subbutton.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
-				Subbutton.Instance.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 2
-			end
-		)
+		local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+			Subbutton.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+			Subbutton.Instance.Text.ZIndex = Container.ElementContainer.ZIndex + 2
+			Subbutton.Instance.Error.ZIndex = Container.ElementContainer.ZIndex + 2
+			Subbutton.Instance.HoverFX.Brighten.ZIndex = Container.ElementContainer.ZIndex + 2
+			Subbutton.Instance.HoverFX.Underline.ZIndex = Container.ElementContainer.ZIndex + 2
+			Subbutton.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+			Subbutton.Instance.Interact.FX.ZIndex = Container.ElementContainer.ZIndex + 2
+		end)
 
 		local currentCallbackConnection = nil
 		Subbutton.Config = binder.Wrap(Subbutton.Config, {

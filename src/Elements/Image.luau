@@ -20,7 +20,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Image = {
@@ -94,14 +94,11 @@ return function(
 		Image.Instance.Size = UDim2.fromOffset(0, (Image.Instance.AbsoluteSize.X - 2) * Image.Config.AspectRatio)
 	end)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			Image.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Image.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
-			Image.Instance.Background.Image.ZIndex = Container.ElementContainer.ZIndex + 2
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		Image.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Image.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
+		Image.Instance.Background.Image.ZIndex = Container.ElementContainer.ZIndex + 2
+	end)
 
 	function Image:Destroy()
 		Image.Instance:Destroy()

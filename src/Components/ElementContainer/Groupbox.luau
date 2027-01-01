@@ -15,7 +15,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Groupbox = setmetatable({
@@ -62,7 +62,7 @@ return function(
 		Name = "Groupbox_" .. GroupboxConfig.Title,
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2,
+		ZIndex = Library.MainWindow.Instance.ZIndex + 2,
 		Parent = Parent,
 	}, {
 		New("UICorner", {
@@ -73,7 +73,7 @@ return function(
 			Name = "Header",
 			Position = UDim2.fromOffset(6, 6),
 			Size = UDim2.fromOffset(200, 20),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+			ZIndex = Library.MainWindow.Instance.ZIndex + 4,
 			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 			Text = GroupboxConfig.Title,
 			TextTransparency = 0.1,
@@ -90,7 +90,7 @@ return function(
 				Name = "Icon",
 				Position = UDim2.fromOffset(-26, -4),
 				Size = UDim2.fromOffset(20, 20),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+				ZIndex = Library.MainWindow.Instance.ZIndex + 4,
 				Image = imageparser.GetAsset(GroupboxConfig.Icon),
 				ScaleType = Enum.ScaleType.Crop,
 				ImageTransparency = 0.1,
@@ -104,7 +104,7 @@ return function(
 			Name = "PART_Backdrop",
 			Position = UDim2.fromOffset(1, 1),
 			Size = UDim2.new(1, -2, 1, -2),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2,
+			ZIndex = Library.MainWindow.Instance.ZIndex + 2,
 			ThemeData = {
 				BackgroundColor3 = "WindowBackground",
 			},
@@ -122,7 +122,7 @@ return function(
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5),
 				Size = UDim2.new(1, -2, 1, -2),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+				ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 				ThemeData = {
 					BackgroundColor3 = "GroupboxBackground",
 				},
@@ -140,7 +140,7 @@ return function(
 		BackgroundTransparency = 1,
 		Position = UDim2.fromOffset(0, 6),
 		Size = UDim2.new(1, 0, 0, 6),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UICorner", {
 			CornerRadius = UDim.new(0, 8),
@@ -158,13 +158,13 @@ return function(
 	})
 	-- ELEMENT FUNCTIONS ARE IN SRC/COMPONENTS/ELEMENTCONTAINER/INIT.LUAU IF THATS WHAT YOU ARE LOOKING FOR
 
-	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-		Groupbox.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
-		Groupbox.Instance.Header.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Groupbox.Instance.Header.Icon.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3
-		Groupbox.Instance.PART_Backdrop.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
-		Groupbox.Instance.PART_Backdrop.Inner.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
+		Groupbox.Instance.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+		Groupbox.Instance.Header.ZIndex = Library.MainWindow.Instance.ZIndex + 3
+		Groupbox.Instance.Header.Icon.ZIndex = Library.MainWindow.Instance.ZIndex + 3
+		Groupbox.Instance.PART_Backdrop.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+		Groupbox.Instance.PART_Backdrop.Inner.ZIndex = Library.MainWindow.Instance.ZIndex + 2
 	end)
 
 	local function UpdateSize()

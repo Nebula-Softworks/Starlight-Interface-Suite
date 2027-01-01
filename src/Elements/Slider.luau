@@ -27,7 +27,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Slider = {
@@ -432,24 +432,21 @@ return function(
 		Slider.Instance.ValueEditable.Text = tostring(Slider.Config.CurrentValue)
 	end)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Slider.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Slider.Instance.Value.ZIndex = Container.ElementContainer.ZIndex + 1
-			Slider.Instance.ValueEditable.ZIndex = Container.ElementContainer.ZIndex + 2
-			Slider.Instance.SliderItem.ZIndex = Container.ElementContainer.ZIndex + 1
-			Slider.Instance.SliderItem.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
-			Slider.Instance.SliderItem.PART_Progress.ZIndex = Container.ElementContainer.ZIndex + 2
-			Slider.Instance.SliderItem.PART_Progress.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
-				+ 1
-			Slider.Instance.SliderItem.PART_Progress.Knob.ZIndex = Container.ElementContainer.ZIndex + 3
-			Slider.Instance.SliderItem.PART_Progress.Knob.Interact.ZIndex = Container.ElementContainer.ZIndex + 4
-			Slider.Instance.SliderItem.PART_Progress.Knob.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
-				+ 2
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Slider.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Slider.Instance.Value.ZIndex = Container.ElementContainer.ZIndex + 1
+		Slider.Instance.ValueEditable.ZIndex = Container.ElementContainer.ZIndex + 2
+		Slider.Instance.SliderItem.ZIndex = Container.ElementContainer.ZIndex + 1
+		Slider.Instance.SliderItem.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+		Slider.Instance.SliderItem.PART_Progress.ZIndex = Container.ElementContainer.ZIndex + 2
+		Slider.Instance.SliderItem.PART_Progress.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
+			+ 1
+		Slider.Instance.SliderItem.PART_Progress.Knob.ZIndex = Container.ElementContainer.ZIndex + 3
+		Slider.Instance.SliderItem.PART_Progress.Knob.Interact.ZIndex = Container.ElementContainer.ZIndex + 4
+		Slider.Instance.SliderItem.PART_Progress.Knob.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex
+			+ 2
+	end)
 
 	function Slider:Destroy()
 		Slider.Instance:Destroy()

@@ -21,7 +21,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Toggle = {
@@ -192,16 +192,13 @@ return function(
 	-- tooltip
 	Tooltip = Components.Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Toggle.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Toggle.Instance.Checkbox.ZIndex = Container.ElementContainer.ZIndex + 2
-			Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex + 1
-			Toggle.Instance.Checkbox.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Toggle.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Toggle.Instance.Checkbox.ZIndex = Container.ElementContainer.ZIndex + 2
+		Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex + 1
+		Toggle.Instance.Checkbox.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+	end)
 
 	function Toggle:Destroy()
 		Toggle.Instance:Destroy()

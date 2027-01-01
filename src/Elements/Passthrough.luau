@@ -12,7 +12,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Passthrough = {
@@ -73,12 +73,9 @@ return function(
 	end)
 
 	-- user is required to have their instance auto update zindex and ensure it doesnt error when its destroyed
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			Passthrough.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		Passthrough.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+	end)
 
 	function Passthrough:Destroy()
 		Passthrough.Instance:Destroy()

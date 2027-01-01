@@ -23,6 +23,7 @@ local Library = {
 	IsMinimized = false,
 	SecureMode = false,
 	Windows = {},
+	MainWindow = nil,
 	Instance = GUI,
 
 	HasKeySystem = false,
@@ -218,7 +219,7 @@ function Library:CreateWindow(Config: {
 	end
 
 	assert(Config.Title, "Starlight Interface Suite | Missing Title")
-	if Library.Windows.MainWindow then
+	if Library.MainWindow then
 		task.spawn(
 			error,
 			"Starlight Interface Suite | Cannot Create More than One Main Window.\nStarlight Interface Suite | Consider using Library:CreateSubWindow instead"
@@ -228,7 +229,8 @@ function Library:CreateWindow(Config: {
 
 	local Window = Components.MainWindow(Config, Library)
 
-	Library.Windows.MainWindow = Window
+	Library.MainWindow = Window
+	table.insert(Library.Windows, Window)
 	if Config.Theme then
 		warn(
 			"Starlight Interface Suite | Deprecated Arguments\nIncluding the Theme argument in your window, while works, is superseded by directly setting the CurrentTheme property of the Starlight Module. Consider Switching to that."

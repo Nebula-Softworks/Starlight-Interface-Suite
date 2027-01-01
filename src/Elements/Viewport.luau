@@ -28,7 +28,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Viewport = setmetatable({
@@ -322,14 +322,11 @@ return function(
 		Viewport.Camera.CFrame = CFrame.lookAt(Viewport.Camera.CFrame.Position, pos or Viewport:GetPivotPosition())
 	end
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			Viewport.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-			Viewport.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
-			Viewport.Instance.Background.ViewportFrame.ZIndex = Container.ElementContainer.ZIndex + 2
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		Viewport.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Viewport.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
+		Viewport.Instance.Background.ViewportFrame.ZIndex = Container.ElementContainer.ZIndex + 2
+	end)
 
 	function Viewport:Destroy()
 		Viewport.Instance:Destroy()

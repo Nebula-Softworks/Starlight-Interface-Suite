@@ -16,7 +16,7 @@ return function(
 	Library
 )
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	if typeof(TabboxConfig).SelectedTab == string then
@@ -37,7 +37,7 @@ return function(
 		Name = "Tabbox",
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2,
+		ZIndex = Library.MainWindow.Instance.ZIndex + 2,
 		Parent = Parent,
 	}, {
 		New("UICorner", {
@@ -63,7 +63,7 @@ return function(
 			Name = "PART_Backdrop",
 			Position = UDim2.fromOffset(1, 1),
 			Size = UDim2.new(1, -2, 1, -2),
-			ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2,
+			ZIndex = Library.MainWindow.Instance.ZIndex + 2,
 			ThemeData = {
 				BackgroundColor3 = "WindowBackground",
 			},
@@ -81,7 +81,7 @@ return function(
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5),
 				Size = UDim2.new(1, -2, 1, -2),
-				ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+				ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 				ThemeData = {
 					BackgroundColor3 = "GroupboxBackground",
 				},
@@ -117,19 +117,19 @@ return function(
 		"Type",
 	})
 
-	Creator:AddSignal(Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-		Tabbox.Instance.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
-		Tabbox.Instance.Header.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
+		Tabbox.Instance.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+		Tabbox.Instance.Header.ZIndex = Library.MainWindow.Instance.ZIndex + 2
 		for _, Tab in pairs(Tabbox.Instance.Header:GetChildren()) do
 			if not Tab:IsA("TextButton") then
 				continue
 			end
 
-			Tab.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4
+			Tab.ZIndex = Library.MainWindow.Instance.ZIndex + 4
 		end
-		Tabbox.Instance.PART_Backdrop.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
-		Tabbox.Instance.PART_Backdrop.Inner.ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 2
+		Tabbox.Instance.PART_Backdrop.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+		Tabbox.Instance.PART_Backdrop.Inner.ZIndex = Library.MainWindow.Instance.ZIndex + 2
 	end)
 
 	function Tabbox:UpdateSize()

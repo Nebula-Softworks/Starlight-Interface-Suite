@@ -27,7 +27,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Bind = {
@@ -387,14 +387,11 @@ return function(
 		end
 	)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Bind.Instance.ZIndex = ParentElement.Instance.ZIndex
-			Bind.Instance.Text.ZIndex = ParentElement.Instance.ZIndex + 1
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Bind.Instance.ZIndex = ParentElement.Instance.ZIndex
+		Bind.Instance.Text.ZIndex = ParentElement.Instance.ZIndex + 1
+	end)
 
 	function Bind:Destroy()
 		Bind.Instance:Destroy()

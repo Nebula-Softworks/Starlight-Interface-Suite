@@ -5,7 +5,7 @@ local services = require("../../Utilities/Services")
 
 return function(Title: string, Tabbox, Library)
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Tab = setmetatable({
@@ -23,7 +23,7 @@ return function(Title: string, Tabbox, Library)
 		Parent = Tabbox.Instance.Header,
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 4,
+		ZIndex = Library.MainWindow.Instance.ZIndex + 4,
 		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
 		Text = Title,
 		TextTransparency = 0.1,
@@ -53,7 +53,7 @@ return function(Title: string, Tabbox, Library)
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 0),
-		ZIndex = Library.Windows.MainWindow.Instance.ZIndex + 3,
+		ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UIListLayout", {
 			Padding = UDim.new(0, 5),

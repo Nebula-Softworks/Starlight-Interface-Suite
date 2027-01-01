@@ -4,7 +4,7 @@ local Creator = require("../../Utilities/Creator")
 
 return function(state: { [any]: boolean }, autoUpdate, Library)
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local DependencyBox = setmetatable({

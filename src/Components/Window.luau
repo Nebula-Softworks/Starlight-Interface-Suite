@@ -70,7 +70,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	if Config.Template == Enums.SubWindowTypes.Credits then

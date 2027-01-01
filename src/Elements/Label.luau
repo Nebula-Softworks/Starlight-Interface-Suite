@@ -18,7 +18,7 @@ return function(
 	end
 
 	local New = function(Class, Properties, Children)
-		Creator:New(Class, Properties, Children, Library)
+		return Creator:New(Class, Properties, Children, Library)
 	end
 
 	local Label = {
@@ -60,13 +60,10 @@ return function(
 
 	binder.Apply(Config, Label.Config)
 
-	local zindexupd = Creator:AddSignal(
-		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
-		function()
-			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-			Label.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
-		end
-	)
+	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Label.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+	end)
 
 	function Label:Destroy()
 		Label.Instance:Destroy()
