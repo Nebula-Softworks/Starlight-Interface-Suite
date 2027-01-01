@@ -22,6 +22,7 @@ return function(GUI: ScreenGui, Library)
 	local Snowfall = Creator:New("Frame", {
 		Name = "Snowfall",
 		Visible = true,
+		BackgroundTransparency = 1,
 		Position = UDim2.fromScale(-1, -1),
 		Size = UDim2.fromScale(2, 2),
 		ZIndex = -10000 + 1,
@@ -33,13 +34,13 @@ return function(GUI: ScreenGui, Library)
 		ZIndex = -10000 + 1,
 		Blend = 1,
 		Color = ColorSequence.new(Color3.new(1, 1, 1)),
-		TextureContent = imageparser.GetAsset("SnowfallBackground"),
+		TextureContent = Content.fromUri(imageparser.GetAsset("SnowfallBackground")),
 		Size = NumberSequence.new(107),
 		EmissionAngle = 180,
 		EmissionSpread = Vector2.new(0, -1),
-		Rate = 30,
-		Speed = 400,
-		Rotation = 45,
+		Rate = 28,
+		Speed = NumberRange.new(300),
+		Transparency = NumberSequence.new(0.3),
 	}, nil, Library)
 
 	local BlurBG = Creator:New("Frame", {

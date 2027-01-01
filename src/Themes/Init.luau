@@ -1,4 +1,31 @@
 local customthemelist = {}
+local localThemes = {
+	BBot = require("@self/BBot"),
+	["Catppuccin Mocha"] = require("@self/Catppuccin Mocha"),
+	["Catppuccin Frappe"] = require("@self/Catppuccin Frappe"),
+	["Catppuccin Latte"] = require("@self/Catppuccin Latte"),
+	["Catppuccin Macchiato"] = require("@self/Catppuccin Macchiato"),
+	Crimson = require("@self/Crimson"),
+	Cyberpunk = require("@self/Cyberpunk"),
+	["Dark (Default)"] = require("@self/Dark (Default)"),
+	Evergreen = require("@self/Evergreen"),
+	Fatality = require("@self/Fatality"),
+	Glacier = require("@self/Glacier"),
+	["Hollywood Fluent"] = require("@self/Hollywood Fluent"),
+	Light = require("@self/Light"),
+	Luna = require("@self/Luna"),
+	Matcha = require("@self/Matcha"),
+	Nebula = require("@self/Nebula"),
+	Neo = require("@self/Neo"),
+	Pacific = require("@self/Pacific"),
+	Quartz = require("@self/Quartz"),
+	Sorbet = require("@self/Sorbet"),
+	["Starlight Gen1"] = require("@self/Starlight Gen1"),
+	["Tokyo Night"] = require("@self/Tokyo Night"),
+	BUbuntuBot = require("@self/Ubuntu"),
+	Vaporwave = require("@self/Vaporwave"),
+	Warmstone = require("@self/Warmstone"),
+}
 
 return setmetatable({
 	ADD_NEW_THEME = function(name, themetable)
@@ -8,7 +35,7 @@ return setmetatable({
 	__index = function(table, key)
 		local themetoreturn = nil
 		local success, _ = pcall(function()
-			themetoreturn = require(`@self/{key}`)
+			themetoreturn = localThemes[key]
 		end)
 		if not success then
 			themetoreturn = customthemelist[key]

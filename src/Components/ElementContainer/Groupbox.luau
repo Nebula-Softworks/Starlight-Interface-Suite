@@ -1,8 +1,8 @@
-local Components = require("../../Components")
 local binder = require("@packages/binder")
 local Creator = require("../../Utilities/Creator")
 local imageparser = require("../../Utilities/ImageParser")
 local Enums = require("../../Utilities/Enums")
+local ElementContainer = require("./")
 
 return function(
 	GroupboxConfig: {
@@ -27,12 +27,12 @@ return function(
 		ElementContainer = nil,
 		Elements = {},
 		Library = Library,
-	}, Components.ElementContainer)
+	}, ElementContainer)
 	Groupbox = binder.Wrap(Groupbox, {}, nil, { "Type" })
 
-	if not imageparser.GetAsset((Parent.Title or "") .. Groupbox.Config.Title) then
+	if not imageparser.GetAsset((Parent.Name or "") .. Groupbox.Config.Title) then
 		imageparser.AddAsset(
-			(Parent.Title or "") .. Groupbox.Config.Title,
+			(Parent.Name or "") .. Groupbox.Config.Title,
 			typeof(Groupbox.Config.Icon) == "number" and Groupbox.Config.Icon or nil,
 			typeof(Groupbox.Config.Icon) ~= "number" and Groupbox.Config.Icon or nil,
 			typeof(Groupbox.Config.Icon) ~= "number"
@@ -74,7 +74,7 @@ return function(
 			Position = UDim2.fromOffset(6, 6),
 			Size = UDim2.fromOffset(200, 20),
 			ZIndex = Library.MainWindow.Instance.ZIndex + 4,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 			Text = GroupboxConfig.Title,
 			TextTransparency = 0.1,
 			TextYAlignment = Enum.TextYAlignment.Top,
@@ -138,8 +138,8 @@ return function(
 		Parent = Groupbox.Instance,
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
-		Position = UDim2.fromOffset(0, 6),
-		Size = UDim2.new(1, 0, 0, 6),
+		Position = UDim2.fromOffset(0, 35),
+		Size = UDim2.new(1, 0, 0, 16),
 		ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UICorner", {

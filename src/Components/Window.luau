@@ -188,7 +188,7 @@ return function(
 					Position = UDim2.fromOffset(0, 22),
 					Size = UDim2.new(1, 0, 0, 20),
 					ZIndex = 1,
-					FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+					FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 					TextTransparency = 0.3,
 					Text = Config.TemplateOptions.Subtitle,
 					ThemeData = {
@@ -384,13 +384,13 @@ return function(
 				Window.Minimized = true
 				debounce = true
 				utilities:Hide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			else
 				Window.Minimized = false
 				debounce = true
 				utilities:Unhide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			end
 		end
@@ -421,9 +421,9 @@ return function(
 		end)
 
 		Window.strokeRotation = services.TweenService:Create(
-			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 360 }
+			Window.Instance.UIStroke.UIGradient,
+			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			{ Rotation = 180 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window
@@ -606,13 +606,13 @@ return function(
 				Window.Minimized = true
 				debounce = true
 				utilities:Hide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			else
 				Window.Minimized = false
 				debounce = true
 				utilities:Unhide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			end
 		end
@@ -641,9 +641,9 @@ return function(
 		end)
 
 		Window.strokeRotation = services.TweenService:Create(
-			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 360 }
+			Window.Instance.UIStroke.UIGradient,
+			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			{ Rotation = 180 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window
@@ -842,13 +842,13 @@ return function(
 				Window.Minimized = true
 				debounce = true
 				utilities:Hide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			else
 				Window.Minimized = false
 				debounce = true
 				utilities:Unhide(Window.Instance)
-				task.wait(1)
+				task.wait(0.5)
 				debounce = false
 			end
 		end
@@ -864,9 +864,9 @@ return function(
 		end)
 
 		Window.strokeRotation = services.TweenService:Create(
-			Window.Instance.UIStroke.Accent,
-			TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 360 }
+			Window.Instance.UIStroke.UIGradient,
+			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			{ Rotation = 180 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window

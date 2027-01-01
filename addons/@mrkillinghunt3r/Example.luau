@@ -149,7 +149,7 @@ return function(Starlight)
 					Name = "Text",
 					Size = UDim2.fromScale(1, 1),
 					ZIndex = 22,
-					FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+					FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 					Text = "Toggle Desync",
 					TextXAlignment = Enum.TextXAlignment.Center,
 					ThemeData = {

@@ -1,8 +1,9 @@
 local binder = require("@packages/binder")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
-local Components = require("../Components")
 local Enums = require("../Utilities/Enums")
+local Groupbox = require("./ElementContainer/Groupbox")
+local Tabbox = require("./Tabbox")
 
 local TabModule = {
 	Window = nil,
@@ -18,11 +19,11 @@ function TabModule.Init(Window, Library)
 end
 
 function TabModule:GetCurrentTabXPos()
-	return TabModule.Window.Instance.TabBar.AbsolutePosition.X
-		- TabModule.CurrentTab.Instances.Navigator.AbsolutePosition.X
+	return TabModule.CurrentTab.Instances.Navigator.AbsolutePosition.X
+		- TabModule.Window.Instance.TabBar.AbsolutePosition.X
 end
 local New = function(Class, Properties, Children)
-	Creator:New(Class, Properties, Children, TabModule.Library)
+	return Creator:New(Class, Properties, Children, TabModule.Library)
 end
 
 function TabModule:New(Title: string)
@@ -67,8 +68,8 @@ function TabModule:New(Title: string)
 			CornerRadius = UDim.new(0.25, 0),
 		}),
 		New("UIPadding", {
-			PaddingBottom = UDim.new(0, 3),
-			PaddingTop = UDim.new(0, 3),
+			--PaddingBottom = UDim.new(0, 3),
+			--PaddingTop = UDim.new(0, 3),
 			PaddingLeft = UDim.new(0, 6),
 			PaddingRight = UDim.new(0, 6),
 		}),
@@ -81,9 +82,15 @@ function TabModule:New(Title: string)
 			Text = Title,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextTransparency = 1,
+			TextWrapped = false,
 			ThemeData = {
 				TextColor3 = "Accent",
 			},
+		}, {
+			New("UIPadding", {
+				PaddingLeft = UDim.new(0, 5),
+				PaddingRight = UDim.new(0, 5),
+			}),
 		}),
 		New("TextLabel", {
 			Name = "Grey",
@@ -98,6 +105,11 @@ function TabModule:New(Title: string)
 			ThemeData = {
 				TextColor3 = "PrimaryText",
 			},
+		}, {
+			New("UIPadding", {
+				PaddingLeft = UDim.new(0, 5),
+				PaddingRight = UDim.new(0, 5),
+			}),
 		}),
 	})
 
@@ -144,6 +156,12 @@ function TabModule:New(Title: string)
 				ThemeData = {
 					TextColor3 = "Header",
 				},
+			}, {
+				New("UIPadding", {
+					PaddingLeft = UDim.new(0, 4),
+					PaddingRight = UDim.new(0, 4),
+					PaddingTop = UDim.new(0, 3),
+				}),
 			}),
 			New("TextLabel", {
 				Name = "Paragraph",
@@ -156,8 +174,14 @@ function TabModule:New(Title: string)
 				TextYAlignment = Enum.TextYAlignment.Top,
 				TextWrapped = true,
 				ThemeData = {
-					TextColor3 = "Primary",
+					TextColor3 = "PrimaryText",
 				},
+			}, {
+				New("UIPadding", {
+					PaddingLeft = UDim.new(0, 4),
+					PaddingRight = UDim.new(0, 4),
+					PaddingTop = UDim.new(0, 3),
+				}),
 			}),
 		}),
 		New("Folder", {
@@ -237,6 +261,7 @@ function TabModule:New(Title: string)
 			Tab.Instances.Page.HeaderBox.Paragraph.TextColor3 = Color
 			Tab.Instances.Page.HeaderBox.UIStroke.Transparency = 0.5
 		end
+		Creator:UpdateTheme(TabModule.Library)
 
 		Tab.Instances.Page.HeaderBox.Header.Text = Header
 		Tab.Instances.Page.HeaderBox.Paragraph.Text = Content
@@ -245,7 +270,8 @@ function TabModule:New(Title: string)
 		Tab.Instances.Page.HeaderBox.Paragraph.Size = UDim2.new(1, -16, 0, bounds + 9)
 		Tab.Instances.Page.HeaderBox.Size = UDim2.new(1, -4, 0, bounds + 39)
 		Tab.Instances.Page.HeaderBox.Position = UDim2.fromOffset(2, -(bounds + 46))
-		Tab.Instances.Page.HeaderBoxSpacing.PaddingTop = UDim.new(0, -(bounds + 47))
+		Tab.Instances.Page.HeaderBoxSpacing.PaddingTop = UDim.new(0, (bounds + 47))
+		Tab.Instances.Page.HeaderBox.Visible = Header ~= ""
 	end
 
 	Creator:AddSignal(TabModule.Window.Instance:GetPropertyChangedSignal("ZIndex"), function()
@@ -269,7 +295,7 @@ function TabModule:New(Title: string)
 	})
 		local parent = (GroupboxConfig.Column == Enums.GroupboxColumns.Left) and Tab.Instances.Page.Columns.Left
 			or Tab.Instances.Page.Columns.Right
-		local box = Components["ElementContainer.Groupbox"](GroupboxConfig, Tab, parent, TabModule.Library)
+		local box = Groupbox(GroupboxConfig, Tab, parent, TabModule.Library)
 		table.insert(Tab.Boxes, box)
 		return box
 	end
@@ -283,9 +309,13 @@ function TabModule:New(Title: string)
 	})
 		local parent = (TabboxConfig.Column == Enums.GroupboxColumns.Left) and Tab.Instances.Page.Columns.Left
 			or Tab.Instances.Page.Columns.Right
-		local box = Components.Tabbox(TabboxConfig, Tab, parent, TabModule.Library)
+		local box = Tabbox(TabboxConfig, Tab, parent, TabModule.Library)
 		table.insert(Tab.Boxes, box)
 		return box
+	end
+
+	if not TabModule.CurrentTab then
+		TabModule:SelectTab(Tab)
 	end
 
 	return Tab
@@ -332,8 +362,8 @@ function TabModule:Custom(Title: string, Instance: GuiObject)
 			CornerRadius = UDim.new(0.25, 0),
 		}),
 		New("UIPadding", {
-			PaddingBottom = UDim.new(0, 3),
-			PaddingTop = UDim.new(0, 3),
+			--PaddingBottom = UDim.new(0, 3),
+			--PaddingTop = UDim.new(0, 3),
 			PaddingLeft = UDim.new(0, 6),
 			PaddingRight = UDim.new(0, 6),
 		}),
@@ -346,9 +376,15 @@ function TabModule:Custom(Title: string, Instance: GuiObject)
 			Text = Title,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextTransparency = 1,
+			TextWrapped = false,
 			ThemeData = {
 				TextColor3 = "Accent",
 			},
+		}, {
+			New("UIPadding", {
+				PaddingLeft = UDim.new(0, 5),
+				PaddingRight = UDim.new(0, 5),
+			}),
 		}),
 		New("TextLabel", {
 			Name = "Grey",
@@ -363,6 +399,11 @@ function TabModule:Custom(Title: string, Instance: GuiObject)
 			ThemeData = {
 				TextColor3 = "PrimaryText",
 			},
+		}, {
+			New("UIPadding", {
+				PaddingLeft = UDim.new(0, 5),
+				PaddingRight = UDim.new(0, 5),
+			}),
 		}),
 	})
 
@@ -391,6 +432,10 @@ function TabModule:Custom(Title: string, Instance: GuiObject)
 		Tab.Instances.Page.ZIndex = TabModule.Window.Instance.ZIndex + 2
 		Tab.Instances.Page:FindFirstChildOfClass("Frame").ZIndex = TabModule.Window.Instance.ZIndex + 2
 	end)
+
+	if not TabModule.CurrentTab then
+		TabModule:SelectTab(Tab)
+	end
 
 	return Tab
 end
@@ -421,9 +466,14 @@ function TabModule:SelectTab(Tab)
 		:Create(
 			TabModule.Window.Instance.TabBar.ActiveIndicator,
 			TweenInfo.new(0.4, Enum.EasingStyle.Exponential, Enum.EasingDirection.InOut),
-			{ Position = UDim2.fromOffset(TabModule:GetCurrentTabXPos(), 1) }
+			{
+				Position = UDim2.fromOffset(TabModule:GetCurrentTabXPos(), 1),
+			}
 		)
 		:Play()
+	TabModule.Window.Instance.TabBar.ActiveIndicator.Size =
+		UDim2.fromOffset(math.ceil(Tab.Instances.Navigator.AbsoluteSize.X / 2) * 2 + 2, 28)
+	TabModule.Window.Instance.TabBar.ActiveIndicator.Visible = true
 	TabModule.Window.Instance.Content.UIPageLayout:JumpTo(Tab.Instances.Page)
 end
 

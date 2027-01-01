@@ -6,7 +6,7 @@ local Creator = {
 	DefaultProperties = {
 		ScreenGui = {
 			ResetOnSpawn = false,
-			ZIndexBehaviour = Enum.ZIndexBehavior.Global,
+			ZIndexBehavior = Enum.ZIndexBehavior.Global,
 			IgnoreGuiInset = true,
 			DisplayOrder = 2147483647,
 		},
@@ -24,7 +24,7 @@ local Creator = {
 		TextLabel = {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.SemiBold),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold),
 			TextColor3 = Color3.fromRGB(185, 184, 193),
 			TextSize = 12,
 			TextXAlignment = Enum.TextXAlignment.Left,
@@ -46,7 +46,7 @@ local Creator = {
 			BorderSizePixel = 0,
 			ClearTextOnFocus = false,
 			ClipsDescendants = true,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.SemiBold),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold),
 			Text = "",
 			TextColor3 = Color3.fromRGB(185, 184, 193),
 			PlaceholderColor3 = Color3.fromRGB(102, 101, 108),
@@ -109,6 +109,7 @@ end
 local SpecialClasses = {
 	AntumbraShadow = {
 		ClassName = "ImageLabel",
+		BackgroundTransparency = 1,
 		Name = "antumbraShadow",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -119,6 +120,7 @@ local SpecialClasses = {
 	},
 	PenumbraShadow = {
 		ClassName = "ImageLabel",
+		BackgroundTransparency = 1,
 		Name = "penumbraShadow",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -129,6 +131,7 @@ local SpecialClasses = {
 	},
 	UmbraShadow = {
 		ClassName = "ImageLabel",
+		BackgroundTransparency = 1,
 		Name = "umbraShadow",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -139,6 +142,7 @@ local SpecialClasses = {
 	},
 	Glow = {
 		ClassName = "ImageLabel",
+		BackgroundTransparency = 1,
 		Name = "DropShadow",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -151,7 +155,7 @@ local SpecialClasses = {
 
 function Creator:New(Class: string, Properties: { [string]: any }?, Children: { [any]: GuiObject }?, Root: any?)
 	local SpecialConfig = SpecialClasses[Class]
-	local Object: Instance
+	local Object: any
 
 	if SpecialConfig then
 		Object = Instance.new(SpecialConfig.ClassName)

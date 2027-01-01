@@ -70,7 +70,7 @@ local Window = Starlight:CreateWindow({
 local Main = Window:CreateTab("Main")
 local Groupbox = Main:CreateGroupbox({
   Title = "Groupbox",
-  Column = Starlight.Enums.GroupboxColumn.Left,
+  Column = Starlight.Enums.GroupboxColumns.Left,
 })
 
 local Toggle = Groupbox:CreateToggle({

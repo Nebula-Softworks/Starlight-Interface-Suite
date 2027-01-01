@@ -1,7 +1,7 @@
-local Components = require("../../Components")
 local binder = require("@packages/binder")
 local Creator = require("../../Utilities/Creator")
 local services = require("../../Utilities/Services")
+local ElementContainer = require("./")
 
 return function(Title: string, Tabbox, Library)
 	local New = function(Class, Properties, Children)
@@ -15,7 +15,7 @@ return function(Title: string, Tabbox, Library)
 		Elements = {},
 		Library = Library,
 		Type = "TabboxPage",
-	}, Components.ElementContainer)
+	}, ElementContainer)
 	Tab = binder.Wrap(Tab, {}, nil, { "Type" })
 
 	Tab.Instances.Navigator = New("TextButton", {
@@ -24,7 +24,7 @@ return function(Title: string, Tabbox, Library)
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
 		ZIndex = Library.MainWindow.Instance.ZIndex + 4,
-		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 		Text = Title,
 		TextTransparency = 0.1,
 		ThemeData = {

@@ -9,7 +9,7 @@ local MenuModule = {
 	Instance = nil,
 }
 local New = function(Class, Properties, Children)
-	Creator:New(Class, Properties, Children, MenuModule.Library)
+	return Creator:New(Class, Properties, Children, MenuModule.Library)
 end
 
 function MenuModule.Init(Library)
@@ -105,7 +105,7 @@ function MenuModule.Update(Window)
 
 	local Tab = New("Frame", {
 		Name = "Window_" .. Window.Config.Title,
-		Parent = MenuModule.Tabbar.Instance,
+		Parent = MenuModule.Instance.TabBar,
 		BackgroundTransparency = 0.8,
 		LayoutOrder = (Window.Tabs ~= nil and -1 or (Window.IsKeybindList == true and 0 or MenuModule.TabCount)),
 		Size = UDim2.fromOffset(31, 30),
@@ -118,10 +118,8 @@ function MenuModule.Update(Window)
 			CornerRadius = UDim.new(0.25, 0),
 		}),
 		New("UIPadding", {
-			PaddingBottom = UDim.new(10, 0),
 			PaddingLeft = UDim.new(10, 0),
 			PaddingRight = UDim.new(10, 0),
-			PaddingTop = UDim.new(9, 0),
 		}),
 		New("ImageButton", {
 			Name = "Icon",
@@ -137,22 +135,18 @@ function MenuModule.Update(Window)
 		}),
 	})
 
-	Creator:AddSignal(Tab.Instance.Icon.MouseButton1Click, function()
+	Creator:AddSignal(Tab.Icon.MouseButton1Click, function()
 		Window:Toggle()
 		if Window.Minimized then
-			Creator:AddThemeObject(Tab.Instance.Icon, { TextColor3 = "PrimaryText" }, MenuModule.Library)
-			services.TweenService:Create(
-				Tab.Instance,
-				TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
-				{ BackgroundTransparency = 1 }
-			)
+			services.TweenService
+				:Create(Tab, TweenInfo.new(0.4, Enum.EasingStyle.Exponential), { BackgroundTransparency = 1 })
+				:Play()
+			Creator:AddThemeObject(Tab.Icon, { ImageColor3 = "PrimaryText" }, MenuModule.Library)
 		else
-			Creator:AddThemeObject(Tab.Instance.Icon, { TextColor3 = "Accent" }, MenuModule.Library)
-			services.TweenService:Create(
-				Tab.Instance,
-				TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
-				{ BackgroundTransparency = 0.8 }
-			)
+			services.TweenService
+				:Create(Tab, TweenInfo.new(0.4, Enum.EasingStyle.Exponential), { BackgroundTransparency = 0.8 })
+				:Play()
+			Creator:AddThemeObject(Tab.Icon, { ImageColor3 = "Accent" }, MenuModule.Library)
 		end
 	end)
 

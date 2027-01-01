@@ -98,7 +98,7 @@ return function(
 
 		Size = UDim2.fromOffset(100, 54),
 		ZIndex = Container.ElementContainer.ZIndex + 1,
-		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 		TextYAlignment = Enum.TextYAlignment.Top,
 		ThemeData = {
 			BackgroundColor3 = "Bad", -- error handling

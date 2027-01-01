@@ -161,7 +161,7 @@ function module:SafeCallback(Func: (...any) -> ...any, ...: any)
 		print("Response: " .. Response)
 		return false
 	else
-		return Response
+		return true, Response
 	end
 end
 
@@ -212,7 +212,7 @@ function module:MakeDraggable(Bar, Window: Frame)
 					Window,
 					TweenInfo.new(0.35, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out),
 					{ Position = newMainPosition }
-				)
+				):Play()
 			end
 		end)
 	end)

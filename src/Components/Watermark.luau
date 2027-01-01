@@ -29,7 +29,7 @@ return function(Library)
 			Transparency = 0.78,
 			Color = Color3.new(1, 1, 1),
 		}, {
-			Creator:New("UIAccent", {
+			Creator:New("UIGradient", {
 				Rotation = -87,
 				ThemeData = {
 					"Accent",
@@ -108,7 +108,8 @@ return function(Library)
 	local FrameUpdateTable = {}
 	local TimeFunction = services.RunService:IsRunning() and time or os.clock
 	local good, mid, bad
-	Creator:AddSignal(services.RunService.Heartbeat, function()
+
+	local function heartbeatUpdate()
 		LastIteration = TimeFunction()
 		for Index = #FrameUpdateTable, 1, -1 do
 			FrameUpdateTable[Index + 1] = FrameUpdateTable[Index] >= LastIteration - 1 and FrameUpdateTable[Index]
@@ -129,7 +130,9 @@ return function(Library)
 		FrameUpdateTable[1] = LastIteration
 		WatermarkObject.TextLabel.Text =
 			`{Library.WatermarkTitle}}   |   {services.LocalPlayer.Name}   |   <font color="rgb({fps >= 60 and good or (fps >= 20 and mid or bad)})">{fps} FPS</font>  |   <font color="rgb({ping <= 60 and good or (fps <= 120 and mid or bad)})">{ping}}ms</font>`
-	end)
+	end
+	Start = TimeFunction()
+	Creator:AddSignal(services.RunService.Heartbeat, heartbeatUpdate)
 
 	utilities:MakeDraggable(WatermarkObject, WatermarkObject)
 

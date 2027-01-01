@@ -1,14 +1,17 @@
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
 local KeybindMaps = require("../Utilities/KeybindMaps")
-local Components = require("./")
+local Menu = require("./Menu")
 
 local module = {
 	IsBypassLibraryMinimized = true,
-	Icon = 72407002146102,
+	Config = {
+		Icon = 72407002146102,
+		Title = "KeybindList",
+	},
 }
 local New = function(Class, Properties, Children)
-	Creator:New(Class, Properties, Children, module.Library)
+	return Creator:New(Class, Properties, Children, module.Library)
 end
 
 function module.Init(Library)
@@ -91,7 +94,6 @@ function module.Init(Library)
 					AutomaticSize = Enum.AutomaticSize.X,
 					Size = UDim2.fromOffset(0, 21),
 					Text = "Hotkeys",
-					FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Medium),
 					ThemeData = {
 						TextColor3 = "Accent",
 					},
@@ -156,8 +158,28 @@ function module.Init(Library)
 	end)
 
 	utilities:MakeDraggable(module.Instance.Topbar, module.Instance)
-	Components.Menu.Update(module)
+	Menu.Update(module)
 	module:Update()
+end
+
+local debounce = false
+function module:Toggle()
+	if debounce then
+		return
+	end
+	if not module.Minimized then
+		module.Minimized = true
+		debounce = true
+		utilities:Hide(module.Instance)
+		task.wait(0.5)
+		debounce = false
+	else
+		module.Minimized = false
+		debounce = true
+		utilities:Unhide(module.Instance)
+		task.wait(0.5)
+		debounce = false
+	end
 end
 
 module.keybinds = {}
@@ -195,7 +217,7 @@ function module:Update()
 	end
 
 	module.Instance.Size = UDim2.fromOffset(
-		module.Instance.List.UIListLayout.AbsoluteContentSize.X + 28,
+		math.clamp(module.Instance.List.UIListLayout.AbsoluteContentSize.X + 28, 150, 600),
 		module.Instance.List.UIListLayout.AbsoluteContentSize.Y + 55
 	)
 end

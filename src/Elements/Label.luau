@@ -1,7 +1,6 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
-local Elements = require("./")
 
 return function(
 	Config: {
@@ -44,7 +43,7 @@ return function(
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromOffset(100, 20),
 		ZIndex = Container.ElementContainer.ZIndex + 1,
-		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 		TextWrapped = true,
 		ThemeData = {
 			BackgroundColor3 = "Bad", -- error handling for color pickers and binds
@@ -85,7 +84,7 @@ return function(
 	end
 
 	function Label:CreateInputBind(Config)
-		return Elements.Keybind(Config, Label, Library)
+		return require("./Keybind")(Config, Label, Library)
 	end
 
 	function Label:CreateColorPicker(...)
@@ -108,7 +107,7 @@ return function(
 				}),
 			})
 		end
-		return Elements.ColorPicker(Config, Label, Library)
+		return require("./ColorPicker")(Config, Label, Library)
 	end
 
 	return Label

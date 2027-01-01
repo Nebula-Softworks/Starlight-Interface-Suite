@@ -8,7 +8,7 @@ local Camera = services.Camera
 local module = {}
 
 local New = function(Class, Properties, Children)
-	Creator:New(Class, Properties, Children, module.Library)
+	return Creator:New(Class, Properties, Children, module.Library)
 end
 
 function module.Init(Library)
@@ -43,9 +43,11 @@ function module.AddTooltip(hoverobject, text)
 			CornerRadius = UDim.new(0, 8),
 		}),
 		New("UIStroke", {
-			Color = Color3.new(1, 1, 1),
-			Thickness = 1.5,
-			Transparency = 0.78,
+			Thickness = 0.5,
+			Transparency = 0.5,
+			ThemeData = {
+				Color = "Stroke",
+			},
 		}),
 		New("UIPadding", {
 			PaddingBottom = UDim.new(0, 6),
@@ -56,10 +58,11 @@ function module.AddTooltip(hoverobject, text)
 		New("TextLabel", {
 			Name = "Text",
 			ZIndex = 501,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 			ThemeData = {
 				TextColor3 = "PrimaryText",
 			},
+			TextWrapped = false,
 			TextTransparency = 0.2,
 			TextXAlignment = Enum.TextXAlignment.Center,
 		}),
@@ -107,7 +110,7 @@ function module.AddTooltip(hoverobject, text)
 			if x - Tooltip.Instance.AbsoluteSize.X < 6 then
 				x = 6 + Tooltip.Instance.AbsoluteSize.X
 			end
-			if y + Tooltip.Instance.AbsoluteSize.Y < Camera.ViewportSize.Y - 6 then
+			if y + Tooltip.Instance.AbsoluteSize.Y > Camera.ViewportSize.Y - 6 then
 				y = Camera.ViewportSize.Y - 6
 			end
 
@@ -116,18 +119,23 @@ function module.AddTooltip(hoverobject, text)
 		end)
 	end)
 	Creator:AddSignal((Tooltip.Hover :: Frame).MouseLeave, function()
+		if delayThread then
+			task.cancel(delayThread)
+		end
 		Tooltip.Instance.Visible = false
 	end)
 
 	function Tooltip.UpdateText(newText: string)
-		Tooltip.Hover.Visible = Utilities:Trim(newText or "") == ""
+		Tooltip.Hover.Visible = Utilities:Trim(newText or "") ~= ""
 
+		Tooltip.Instance.Visible = true
 		Tooltip.Instance.Text.Size = UDim2.fromOffset(176, math.huge)
-		Tooltip.Instance.Text.Text = newText
+		Tooltip.Instance.Text.Text = newText or ""
 		Tooltip.Instance.Text.Size =
 			UDim2.fromOffset(Tooltip.Instance.Text.TextBounds.X, Tooltip.Instance.Text.TextBounds.Y)
 		Tooltip.Instance.Size =
 			UDim2.fromOffset(Tooltip.Instance.Text.TextBounds.X + 24, Tooltip.Instance.Text.TextBounds.Y + 12)
+		Tooltip.Instance.Visible = false
 	end
 	Tooltip.UpdateText(text)
 

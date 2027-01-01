@@ -2,8 +2,8 @@ local binder = require("@packages/binder")
 local services = require("../Utilities/Services")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
-local ImageParser = require("../Utilities/ImageParser")
-local Components = require("./")
+local Tab = require("./Tab")
+local Modal = require("./ElementContainer/Modal")
 
 return function(
 	Config: {
@@ -32,7 +32,7 @@ return function(
 	Library
 )
 	if Config.Icon == nil then
-		Config.Icon = ImageParser.GetAsset("MainWindowIcon")
+		Config.Icon = 112910337033330
 	end
 	local Size = UDim2.fromOffset(560, 750)
 	local Window = {
@@ -155,7 +155,7 @@ return function(
 				Position = UDim2.fromScale(0, 0.5),
 				Size = UDim2.fromScale(1, 1),
 				ZIndex = 1,
-				FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Medium),
+				FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium),
 				Text = Config.Footer,
 				TextTransparency = 0.5,
 				TextXAlignment = Enum.TextXAlignment.Center,
@@ -250,6 +250,12 @@ return function(
 		}, {
 			New("Folder", {
 				Name = "Tabs",
+			}, {
+				New("UIListLayout", {
+					Padding = UDim.new(0, 6),
+					FillDirection = Enum.FillDirection.Horizontal,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+				}),
 			}),
 			New("Frame", {
 				Name = "ActiveIndicator",
@@ -288,6 +294,7 @@ return function(
 			Position = UDim2.fromOffset(17, 85),
 			Size = UDim2.new(1, -34, 1, -120),
 			ZIndex = 1,
+			ClipsDescendants = true,
 		}, {
 			New("UIPageLayout", {
 				Circular = false,
@@ -348,10 +355,15 @@ return function(
 				TextColor3 = Color,
 				TextTransparency = 0.1,
 				TextXAlignment = Enum.TextXAlignment.Center,
+			}, {
+				New("UIPadding", {
+					PaddingLeft = UDim.new(0, 4),
+					PaddingRight = UDim.new(0, 6),
+				}),
 			}),
 		})
 	end
-	for _, Tag in pairs(Config.Tags) do
+	for _, Tag in pairs(Config.Tags or {}) do
 		Window:CreateTag(Tag.Title, Tag.Color)
 	end
 
@@ -366,24 +378,24 @@ return function(
 			Window.Minimized = true
 			debounce = true
 			utilities:Hide(WindowInstance)
-			task.wait(1)
+			task.wait(0.5)
 			debounce = false
 		else
 			Window.Minimized = false
 			debounce = true
 			utilities:Unhide(WindowInstance)
-			task.wait(1)
+			task.wait(0.5)
 			debounce = false
 		end
 	end
 
-	Window.TabModule = Components.Tab.Init(Window, Library)
+	Window.TabModule = Tab.Init(Window, Library)
 	function Window:CreateTab(Title: string | { [any]: string })
 		if typeof(Title) ~= "string" then
 			Title = unpack(Title)
 		end
 
-		local tab = Components.Tab:New(Title)
+		local tab = Tab:New(Title)
 		table.insert(Window.Tabs, tab)
 		return tab
 	end
@@ -422,7 +434,7 @@ return function(
 			}
 		end
 
-		return Components["ElementContainer.Modal"](ModalConfig, WindowInstance.ModalHolder, Library)
+		return Modal(ModalConfig, WindowInstance.ModalHolder, Library)
 	end
 
 	Creator:AddSignal(WindowInstance:GetPropertyChangedSignal("ZIndex"), function()
@@ -451,9 +463,9 @@ return function(
 	end)
 
 	Window.strokeRotation = services.TweenService:Create(
-		WindowInstance.UIStroke.Accent,
-		TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-		{ Rotation = 360 }
+		WindowInstance.UIStroke.UIGradient,
+		TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+		{ Rotation = 180 }
 	)
 	if Library.ActiveWindow == nil then
 		Library.ActiveWindow = Window

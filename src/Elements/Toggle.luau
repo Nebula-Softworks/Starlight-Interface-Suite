@@ -3,8 +3,7 @@ local Creator = require("../Utilities/Creator")
 local events = require("../Utilities/Events")
 local Enums = require("../Utilities/Enums")
 local services = require("../Utilities/Services")
-local Components = require("../Components")
-local Elements = require("./")
+local Tooltips = require("../Components/Tooltips")
 
 return function(
 	Config: {
@@ -33,8 +32,6 @@ return function(
 
 		Config = Config,
 	}
-	local isHover = false
-
 	Toggle = binder.Wrap(Toggle, {}, nil, { "Type", "OnChecked" })
 	local currentCallbackConnection = nil
 	local Tooltip
@@ -91,7 +88,7 @@ return function(
 				Toggle.Instance.TextTransparency = 0
 				Toggle.Instance.Checkbox.UIStroke.Transparency = 0.5
 				Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ImageTransparency = 0.5
-				Toggle.Instance.Checkbox.BackgroundTransparency = isHover and 0.8 or 0.9
+				Toggle.Instance.Checkbox.BackgroundTransparency = 0.9
 			end
 		end,
 		Name = function(value)
@@ -115,7 +112,7 @@ return function(
 
 		Size = UDim2.fromOffset(100, 20),
 		ZIndex = Container.ElementContainer.ZIndex + 1,
-		FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 		ThemeData = {
 			BackgroundColor3 = "Bad", -- error handling
 			TextColor3 = "PrimaryText",
@@ -171,15 +168,13 @@ return function(
 	binder.Apply(Config, Toggle.Config)
 
 	Creator:AddSignal(Toggle.Instance.MouseEnter, function()
-		isHover = true
-		if Toggle.CurrentValue then
+		if Toggle.Config.CurrentValue then
 			return
 		end
 		Toggle.Instance.Checkbox.BackgroundTransparency = 0.8
 	end)
 	Creator:AddSignal(Toggle.Instance.MouseLeave, function()
-		isHover = false
-		if Toggle.CurrentValue then
+		if Toggle.Config.CurrentValue then
 			return
 		end
 		Toggle.Instance.Checkbox.BackgroundTransparency = 0.9
@@ -190,7 +185,7 @@ return function(
 	end)
 
 	-- tooltip
-	Tooltip = Components.Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
+	Tooltip = Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
 	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
@@ -221,7 +216,7 @@ return function(
 	end
 
 	function Toggle:CreateInputBind(Config)
-		return Elements.Keybind(Config, Toggle, Library)
+		return require("./Keybind")(Config, Toggle, Library)
 	end
 
 	function Toggle:CreateColorPicker(...)
@@ -245,7 +240,7 @@ return function(
 			})
 		end
 
-		return Elements.ColorPicker(Config, Toggle, Library)
+		return require("./ColorPicker")(Config, Toggle, Library)
 	end
 
 	return Toggle

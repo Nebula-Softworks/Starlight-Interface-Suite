@@ -5,7 +5,7 @@ local Creator = require("@self/Utilities/Creator")
 local Components = require("@self/Components")
 local Themes = require("@self/Themes")
 local _Elements = require("@self/Elements")
-local Enums = require("./Utilities/Enums") -- luau lsp fix exported types for @self please ong
+local Enums = require("@self/Utilities/Enums") -- luau lsp fix exported types for @self please ong
 
 local binder = require("@packages/binder")
 
@@ -97,10 +97,7 @@ Library = binder.Wrap(Library, {
 		if not Value then
 			Library.BackgroundObjects.Snowfall.Visible = Library.Backgrounds.Snowfall
 			Library.BackgroundObjects.Darkener.Visible = Library.Backgrounds.Darken
-			if Library.Backgrounds.Blur.Enabled then
-				Library.BackgroundObjects.Blur.Enable()
-			end
-			Components.Menu.Instance.Visible = true
+			require("@self/Components/Menu").Instance.Visible = true
 			for _, Window in pairs(Library.Windows) do
 				if not Window.Minimized then
 					Window.Instance.Visible = true
@@ -109,8 +106,8 @@ Library = binder.Wrap(Library, {
 		else
 			Library.BackgroundObjects.Snowfall.Visible = false
 			Library.BackgroundObjects.Darkener.Visible = false
-			Library.BackgroundObjects.Blur.Disable()
-			Components.Menu.Instance.Visible = false
+			--pcall(Library.BackgroundObjects.Blur.Disable)
+			require("@self/Components/Menu").Instance.Visible = false
 			for _, Window in pairs(Library.Windows) do
 				if Window.IsBypassLibraryMinimized then
 					continue
@@ -159,7 +156,7 @@ imageparser.Library = Library
 -- blablabla
 
 function Library:Initialise(Icon: string | number)
-	local Backgrounds = Components.Backgrounds(GUI, Library)
+	local Backgrounds = require("@self/Components/Backgrounds")(GUI, Library)
 	Library.BackgroundObjects = Backgrounds
 
 	Creator:New("UIScale", {
@@ -168,20 +165,20 @@ function Library:Initialise(Icon: string | number)
 		Scale = Library.DPIScale,
 	}, nil, Library)
 
-	Components.Tooltip.Init(Library)
+	require("@self/Components/Tooltips").Init(Library)
 
-	Components.Notification.Init(Library)
+	require("@self/Components/Notification").Init(Library)
 
 	if Icon then
 		Library.Icon = Icon
 	end
 
-	Components.Watermark(Library)
+	require("@self/Components/Watermark")(Library)
 	Library:ToggleWatermark(Library.WatermarkActive)
 
-	Components.Menu.Init(Library)
+	require("@self/Components/Menu").Init(Library)
 
-	-- to add keybind list
+	require("@self/Components/KeybindList").Init(Library)
 end
 function Library:UpdateWatermarkIcon()
 	GUI.Watermark.Icon.Image = imageparser.AddAsset(
@@ -227,7 +224,7 @@ function Library:CreateWindow(Config: {
 		return
 	end
 
-	local Window = Components.MainWindow(Config, Library)
+	local Window = require("@self/Components/MainWindow")(Config, Library)
 
 	Library.MainWindow = Window
 	table.insert(Library.Windows, Window)
@@ -277,7 +274,7 @@ function Library:CreateWindow(Config: {
 		end
 	end
 
-	Components.Menu.Update(Window)
+	require("@self/Components/Menu").Update(Window)
 
 	return Window
 end
@@ -335,11 +332,11 @@ function Library:CreateSubWindow(
 		end
 	end
 
-	local Window = Components.Window(Config, Library)
+	local Window = require("@self/Components/Window")(Config, Library)
 
 	table.insert(Library.Windows, Window)
 
-	Components.Menu.Update(Window)
+	require("@self/Components/Menu").Update(Window)
 
 	return Window
 end
@@ -377,7 +374,7 @@ function Library:AddKeySystem(
 	Library.IsKeyDone = false
 	Library.HasKeySystem = true
 
-	local KeySys = Components.KeySystem(Config, Library)
+	local KeySys = require("@self/Components/KeySystem")(Config, Library)
 	return binder.Wrap({
 		Type = "KeySystem",
 	}, {}, KeySys, { "Type" })
@@ -406,7 +403,13 @@ function Library:FocusWindow(targetWindow)
 	end
 end
 Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject)
-	if input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+	if input.KeyCode == Library.Keybind or input.UserInputType == Library.Keybind then
+		Library:Toggle()
+
+		return
+	end
+
+	if input.UserInputType ~= Enum.UserInputType.MouseButton1 or input.UserInputType ~= Enum.UserInputType.Touch then
 		return
 	end
 
@@ -424,7 +427,7 @@ end)
 function Library:Notify(...)
 	return binder.Wrap({
 		Type = "Notification",
-	}, {}, Components.Notification:Notify(...), { "Type" })
+	}, {}, require("@self/Components/Notification"):Notify(...), { "Type" })
 end
 
 function Library:Toggle()

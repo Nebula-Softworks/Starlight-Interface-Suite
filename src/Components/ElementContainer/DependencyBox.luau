@@ -1,8 +1,7 @@
-local Components = require("../../Components")
 local binder = require("@packages/binder")
 local Creator = require("../../Utilities/Creator")
 
-return function(state: { [any]: boolean }, autoUpdate, Library)
+return function(state: { [any]: boolean }, autoUpdate, Library, ElementContainer)
 	local New = function(Class, Properties, Children)
 		return Creator:New(Class, Properties, Children, Library)
 	end
@@ -16,7 +15,7 @@ return function(state: { [any]: boolean }, autoUpdate, Library)
 		Type = "DependencyBox",
 
 		Library = Library,
-	}, Components.ElementContainer)
+	}, ElementContainer)
 	DependencyBox = binder.Wrap(DependencyBox, {}, nil, { "Type" })
 
 	DependencyBox.Instance = New("Frame", {

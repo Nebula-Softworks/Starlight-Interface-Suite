@@ -1,7 +1,7 @@
 local binder = require("@packages/binder")
-local Components = require("../Components")
 local Creator = require("../Utilities/Creator")
 local Enums = require("../Utilities/Enums")
+local TabboxPage = require("./ElementContainer/TabboxPage")
 
 return function(
 	TabboxConfig: {
@@ -144,7 +144,7 @@ return function(
 	Tabbox:UpdateSize()
 
 	function Tabbox:CreateTab(TabTitle, exists)
-		local tab = Components["ElementContainer.TabboxPage"](TabTitle, Tabbox, Library)
+		local tab = TabboxPage(TabTitle, Tabbox, Library)
 		if Tabbox.SelectedTab == nil then
 			tab:Select()
 		end

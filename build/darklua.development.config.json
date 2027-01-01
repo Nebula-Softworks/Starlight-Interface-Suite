@@ -21,7 +21,6 @@
 	  "convert_index_to_field",
 	  "filter_after_early_return",
 	  "remove_empty_do",
-	  "remove_function_call_parens",
-	  "remove_spaces"
+	  "remove_function_call_parens"
 	]
   }

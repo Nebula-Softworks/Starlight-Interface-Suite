@@ -24,7 +24,6 @@
 	  "filter_after_early_return",
 	  "remove_empty_do",
 	  "remove_function_call_parens",
-	  "remove_spaces",
 	  {
 		"rule": "rename_variables",
 		"include_functions": true

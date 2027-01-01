@@ -1,6 +1,6 @@
-local Creator = require("../Utilities/Creator")
+local Creator = require("../../Utilities/Creator")
 local binder = require("@packages/binder")
-local Components = require("./..")
+local ElementContainer = require("./")
 
 return function(
 	ModalConfig: {
@@ -36,7 +36,8 @@ return function(
 		Elements = {},
 
 		Config = ModalConfig,
-	}, Components.ElementContainer)
+		Library = Library,
+	}, ElementContainer)
 
 	Modal = binder.Wrap(Modal, {}, nil, {
 		"Type",
@@ -143,7 +144,7 @@ return function(
 			Size = UDim2.new(1, 0, 1, -66),
 			ZIndex = holder.ZIndex + 3,
 			Text = Modal.Config.Content,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Medium),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium),
 			TextSize = 14,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			TextWrapped = true,

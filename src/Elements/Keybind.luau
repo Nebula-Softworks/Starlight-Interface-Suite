@@ -2,7 +2,7 @@
 -- js pull request
 
 local binder = require("@packages/binder")
-local Components = require("../Components")
+local KeybindList = require("../Components/KeybindList")
 local Creator = require("../Utilities/Creator")
 local utilities = require("../Utilities")
 local events = require("../Utilities/Events")
@@ -69,7 +69,7 @@ return function(
 						:Play()
 				end)
 			end
-			Components.KeybindList:Update()
+			KeybindList:Update()
 		end,
 		Mode = function(value: Enums.KeybindType)
 			if not value then
@@ -98,7 +98,7 @@ return function(
 				Bind.Active = false
 				Bind.ActivatedChanged:Fire(false)
 			end
-			Components.KeybindList:Update()
+			KeybindList:Update()
 		end,
 	})
 
@@ -127,7 +127,7 @@ return function(
 			TextEditable = false,
 			Size = UDim2.fromScale(1, 1),
 			ZIndex = ParentElement.Instance.ZIndex + 1,
-			FontFace = Font.new("rbxasset://fonts/families/Inter.json", Enum.FontWeight.Bold),
+			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 			PlaceholderText = "None",
 			TextSize = 11,
 			TextTransparency = 0.2,
@@ -353,7 +353,7 @@ return function(
 			if Bind.Config.Mode == Enums.KeybindTypes.Hold then
 				Bind.Active = true
 				Bind.ActivatedChanged:Fire(Bind.Active)
-				Components.KeybindList:Update()
+				KeybindList:Update()
 				if ParentElement.Type == "Toggle" then
 					ParentElement.OnChecked:Fire(Bind.Active)
 				end
@@ -365,7 +365,7 @@ return function(
 						Bind.Active = false
 
 						Bind.ActivatedChanged:Fire(Bind.Active)
-						Components.KeybindList:Update()
+						KeybindList:Update()
 						if ParentElement.Type == "Toggle" then
 							ParentElement.OnChecked:Fire(Bind.Active)
 						end
@@ -378,7 +378,7 @@ return function(
 			if Bind.Config.Mode == Enums.KeybindTypes.Toggle then
 				Bind.Active = not Bind.Active
 				Bind.ActivatedChanged:Fire(Bind.Active)
-				Components.KeybindList:Update()
+				KeybindList:Update()
 				if ParentElement.Type == "Toggle" then
 					ParentElement.OnChecked:Fire(Bind.Active)
 				end
@@ -396,13 +396,13 @@ return function(
 	function Bind:Destroy()
 		Bind.Instance:Destroy()
 		zindexupd:Disconnect()
-		Components.KeybindList:RemoveInput(Bind)
+		KeybindList:RemoveInput(Bind)
 		mainconnection:Disconnect()
 		ParentElement:_UpdatePositions()
 		Bind = nil
 	end
 
-	Components.KeybindList:AddInput(Bind)
+	KeybindList:AddInput(Bind)
 
 	ParentElement:_UpdatePositions()
 	table.insert(ParentElement.InputBinds, Bind)
