@@ -29,6 +29,22 @@ local CustomImageManagerAssets = {
 		Id = nil,
 	},
 
+	RainbowIcon = {
+		RobloxId = 6031625148,
+		Path = nil,
+		URL = nil,
+
+		Id = nil,
+	},
+
+	LinkIcon = {
+		RobloxId = 108613279334326,
+		Path = nil,
+		URL = nil,
+
+		Id = nil,
+	},
+
 	TooltipIcon = {
 		RobloxId = 99343233698094,
 		Path = nil,

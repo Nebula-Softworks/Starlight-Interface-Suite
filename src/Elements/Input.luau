@@ -149,7 +149,7 @@ return function(
 					Name = "Brighten",
 					BackgroundTransparency = 1, -- 0.95,
 					Position = UDim2.fromOffset(-8, -6),
-					Size = UDim2.new(1, 16, 1, 14),
+					Size = UDim2.new(1, 14, 1, 14),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
 						BackgroundColor3 = "Accent",
@@ -237,7 +237,7 @@ return function(
 				Input.Instance.Input.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.new(1, 16, 0, 1),
+					Size = UDim2.new(1, 14, 0, 1),
 				}
 			)
 			:Play()

@@ -15,7 +15,7 @@ local GUI = Creator:New("ScreenGui", {
 utilities:ParentUI(GUI)
 
 local Library = {
-	Version = "Gen2 v1.0",
+	Version = "Gen2 v1.0.0",
 
 	WatermarkTitle = "Starlight Gen2",
 	Icon = 92936499827985,
@@ -380,6 +380,44 @@ function Library:AddKeySystem(
 		Type = "KeySystem",
 	}, {}, KeySys, { "Type" })
 end
+
+function Library:FocusWindow(targetWindow)
+	if self.ActiveWindow == targetWindow then
+		return
+	end
+
+	local index = table.find(self.Windows, targetWindow)
+	if index then
+		table.remove(self.Windows, index)
+	end
+	table.insert(self.Windows, targetWindow)
+
+	self.ActiveWindow = targetWindow
+
+	for i, win in ipairs(self.Windows) do
+		win.Instance.ZIndex = i * 8
+		if win == targetWindow and win.strokeRotation then
+			win.strokeRotation:Play()
+		elseif win.strokeRotation then
+			win.strokeRotation:Pause()
+		end
+	end
+end
+Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject)
+	if input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+		return
+	end
+
+	local mousePos = Vector2.new(services.Mouse.X, services.Mouse.Y)
+
+	for i = #Library.Windows, 1, -1 do
+		local win = Library.Windows[i]
+		if utilities:MouseIsOverFrame(win.Instance, mousePos) then
+			Library:FocusWindow(win)
+			break
+		end
+	end
+end)
 
 function Library:Notify(...)
 	return binder.Wrap({

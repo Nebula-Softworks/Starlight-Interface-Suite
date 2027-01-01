@@ -212,13 +212,42 @@ return function(
 	end
 
 	-- sub elements
-	function Toggle:_UpdatePositions() end
+	function Toggle:_UpdatePositions()
+		if Toggle.InputBinds[1] then
+			Toggle.InputBinds[1].Instance.Position = UDim2.new(
+				1,
+				-2 - (#Toggle.ColorPickers > 0 and Toggle.Instance.ColorPickers.AbsoluteSize.X + 4 or 0),
+				0.5,
+				1
+			)
+		end
+	end
 
 	function Toggle:CreateInputBind(Config)
 		return Elements.Keybind(Config, Toggle, Library)
 	end
 
 	function Toggle:CreateColorPicker(...)
+		if not Toggle.Instance.ColorPickers then
+			New("Frame", {
+				Name = "ColorPickers",
+				Parent = Toggle.Instance,
+
+				AnchorPoint = Vector2.new(1, 0.5),
+				BackgroundTransparency = 1,
+				AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromScale(0, 0),
+				ZIndex = Container.ElementContainer.ZIndex + 1,
+			}, {
+				New("UIListLayout", {
+					Padding = UDim.new(0, 4),
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Right,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+				}),
+			})
+		end
+
 		return Elements.ColorPicker(Config, Toggle, Library)
 	end
 

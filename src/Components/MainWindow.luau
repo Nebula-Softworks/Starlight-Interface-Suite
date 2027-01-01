@@ -450,37 +450,11 @@ return function(
 		WindowInstance.ModalHolder.ZIndex = WindowInstance.ZIndex + 10
 	end)
 
-	local strokeRotation = services.TweenService:Create(
+	Window.strokeRotation = services.TweenService:Create(
 		WindowInstance.UIStroke.Accent,
 		TweenInfo.new(12, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
 		{ Rotation = 360 }
 	)
-	Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject, _)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
-			if utilities:MouseIsOverFrame(WindowInstance, Vector2.new(services.Mouse.X, services.Mouse.Y)) then
-				if Library.ActiveWindow ~= Window then
-					local passthrough = true
-					for _, window in pairs(Library.Windows) do
-						if
-							utilities:MouseIsOverFrame(window.Instance, Vector2.new(services.Mouse.X, services.Mouse.Y))
-						then
-							passthrough = false
-						end
-					end
-					if passthrough then
-						Library.ActiveWindow = Window
-						strokeRotation:Play()
-						WindowInstance.ZIndex = 100
-					end
-				end
-			else
-				strokeRotation:Pause()
-				-- im too lazy AND stupid to come up with a zindex system that will make the order of inactive windows based on when they were last active
-				-- if you wanna help, you can pull request a change and ill merge and credit you
-				WindowInstance.ZIndex = WindowInstance.LayoutOrder * 6
-			end
-		end
-	end)
 	if Library.ActiveWindow == nil then
 		Library.ActiveWindow = Window
 	end

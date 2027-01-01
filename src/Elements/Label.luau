@@ -75,13 +75,42 @@ return function(
 	end
 
 	-- sub elements
-	function Label:_UpdatePositions() end
+	function Label:_UpdatePositions()
+		if Label.InputBinds[1] then
+			Label.InputBinds[1].Instance.Position = UDim2.new(
+				1,
+				-2 - (#Label.ColorPickers > 0 and Label.Instance.ColorPickers.AbsoluteSize.X + 4 or 0),
+				0.5,
+				1
+			)
+		end
+		Label.Instance.TextWrapped = not (#Label.InputBinds > 0 or #Label.ColorPickers > 0)
+	end
 
-	function Toggle:CreateInputBind(Config)
+	function Label:CreateInputBind(Config)
 		return Elements.Keybind(Config, Label, Library)
 	end
 
-	function Toggle:CreateColorPicker(...)
+	function Label:CreateColorPicker(...)
+		if not Label.Instance.ColorPickers then
+			New("Frame", {
+				Name = "ColorPickers",
+				Parent = Label.Instance,
+
+				AnchorPoint = Vector2.new(1, 0.5),
+				BackgroundTransparency = 1,
+				AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromScale(0, 0),
+				ZIndex = Container.ElementContainer.ZIndex + 1,
+			}, {
+				New("UIListLayout", {
+					Padding = UDim.new(0, 4),
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Right,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+				}),
+			})
+		end
 		return Elements.ColorPicker(Config, Label, Library)
 	end
 

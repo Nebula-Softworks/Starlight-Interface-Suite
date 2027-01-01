@@ -1,6 +1,5 @@
 local binder = require("@packages/binder")
 local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
 local events = require("../Utilities/Events")
 local services = require("../Utilities/Services")
 
@@ -144,9 +143,7 @@ return function(
 			}),
 		}),
 	})
-	local isHover = false
 	Creator:AddSignal((Button.Instance.Primary :: Frame).MouseEnter, function()
-		isHover = true
 		services.TweenService
 			:Create(
 				Button.Instance.Primary.HoverFX.Brighten,
@@ -170,13 +167,12 @@ return function(
 				Button.Instance.Primary.HoverFX.Underline,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
-					Size = UDim2.new(1, 0, 0, 1),
+					Size = UDim2.new(1, -3, 0, 1),
 				}
 			)
 			:Play()
 	end)
 	Creator:AddSignal((Button.Instance.Primary :: Frame).MouseLeave, function()
-		isHover = false
 		services.TweenService
 			:Create(
 				Button.Instance.Primary.HoverFX.Brighten,
@@ -424,9 +420,7 @@ return function(
 			}),
 		})
 
-		local isHover = false
 		Creator:AddSignal((Subbutton.Instance :: Frame).MouseEnter, function()
-			isHover = true
 			services.TweenService
 				:Create(
 					Subbutton.Instance.HoverFX.Brighten,
@@ -450,13 +444,12 @@ return function(
 					Subbutton.Instance.HoverFX.Underline,
 					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 					{
-						Size = UDim2.new(1, 0, 0, 2),
+						Size = UDim2.new(1, -3, 0, 1),
 					}
 				)
 				:Play()
 		end)
 		Creator:AddSignal((Subbutton.Instance :: Frame).MouseLeave, function()
-			isHover = false
 			services.TweenService
 				:Create(
 					Subbutton.Instance.HoverFX.Brighten,

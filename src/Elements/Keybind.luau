@@ -401,6 +401,7 @@ return function(
 		zindexupd:Disconnect()
 		Components.KeybindList:RemoveInput(Bind)
 		mainconnection:Disconnect()
+		ParentElement:_UpdatePositions()
 		Bind = nil
 	end
 

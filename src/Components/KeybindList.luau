@@ -140,28 +140,6 @@ function module.Init(Library)
 		}),
 	})
 
-	Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObject, _)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 then
-			if utilities:MouseIsOverFrame(module.Instance, Vector2.new(services.Mouse.X, services.Mouse.Y)) then
-				if Library.ActiveWindow ~= module.Instance then
-					local passthrough = true
-					for _, window in pairs(Library.Windows) do
-						if
-							utilities:MouseIsOverFrame(window.Instance, Vector2.new(services.Mouse.X, services.Mouse.Y))
-						then
-							passthrough = false
-						end
-					end
-					if passthrough then
-						Library.ActiveWindow = module
-						module.Instance.ZIndex = 100
-					end
-				end
-			else
-				module.Instance.ZIndex = module.Instance.LayoutOrder * 6
-			end
-		end
-	end)
 	Creator:AddSignal(module.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		module.Instance.DropShadowHolder.antumbraShadow.ZIndex = module.Instance.ZIndex - 1

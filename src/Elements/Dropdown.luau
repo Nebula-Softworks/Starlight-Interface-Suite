@@ -587,6 +587,7 @@ return function(
 	})
 	Dropdown.PopupInstance = New("TextButton", {
 		Name = "DROPDOWN_" .. Dropdown.Config.Name,
+		Parent = Library.Instance.Tooltips.Popups,
 		BackgroundTransparency = 0,
 		ZIndex = 500,
 		ThemeData = {
