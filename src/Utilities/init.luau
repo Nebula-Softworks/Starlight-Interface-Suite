@@ -165,7 +165,7 @@ function module:SafeCallback(Func: (...any) -> ...any, ...: any)
 	end
 end
 
-function module:MakeDraggable(Bar, Window: Frame)
+function module:MakeDraggable(Bar, Window: Frame, parent: Frame?)
 	local UserInputService = services.UserInputService
 	local TweenService: TweenService = services.TweenService
 
@@ -199,6 +199,9 @@ function module:MakeDraggable(Bar, Window: Frame)
 		end)
 
 		UserInputService.InputChanged:Connect(function(Input)
+			if parent and not parent.Visible then
+				return
+			end
 			if Input == DragInput and Dragging then
 				local Delta = Input.Position - MousePos
 

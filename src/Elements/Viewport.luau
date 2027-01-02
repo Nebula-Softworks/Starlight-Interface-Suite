@@ -322,7 +322,7 @@ return function(
 		Viewport.Camera.CFrame = CFrame.lookAt(Viewport.Camera.CFrame.Position, pos or Viewport:GetPivotPosition())
 	end
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		Viewport.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Viewport.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
 		Viewport.Instance.Background.ViewportFrame.ZIndex = Container.ElementContainer.ZIndex + 2

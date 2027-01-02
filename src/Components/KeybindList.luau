@@ -50,21 +50,21 @@ function module.Init(Library)
 		}, {
 			New("AntumbraShadow", {
 				Size = UDim2.fromScale(1.34, 1.34),
-				ZIndex = 2147483644,
+				ZIndex = -1,
 				ThemeData = {
 					ImageColor3 = "Shadow",
 				},
 			}),
 			New("PenumbraShadow", {
 				Size = UDim2.fromScale(1.25, 1.25),
-				ZIndex = 2147483644,
+				ZIndex = -1,
 				ThemeData = {
 					ImageColor3 = "Shadow",
 				},
 			}),
 			New("UmbraShadow", {
 				Size = UDim2.new(1, 58, 1, 58),
-				ZIndex = 2147483644,
+				ZIndex = -1,
 				ThemeData = {
 					ImageColor3 = "Shadow",
 				},
@@ -100,7 +100,7 @@ function module.Init(Library)
 				}, {
 					New("UIPadding", {
 						PaddingRight = UDim.new(0, 4),
-						PaddingTop = UDim.new(0, 4),
+						PaddingTop = UDim.new(0, 0),
 					}),
 				}),
 			}),
@@ -152,12 +152,12 @@ function module.Init(Library)
 			end
 			keybind.ZIndex = module.Instance.ZIndex + 1
 		end
-		module.Instance.Topbar.Folder.Icon.ZIndex = module.Instance.ZIndex + 1
-		module.Instance.Topbar.Folder.TextLabel.ZIndex = module.Instance.ZIndex + 1
+		module.Instance.Topbar.Folder.Icon.ZIndex = module.Instance.ZIndex + 2
+		module.Instance.Topbar.Folder.TextLabel.ZIndex = module.Instance.ZIndex + 2
 		module.Instance.Topbar.Divider.PART_Line.ZIndex = module.Instance.ZIndex + 1
 	end)
 
-	utilities:MakeDraggable(module.Instance.Topbar, module.Instance)
+	utilities:MakeDraggable(module.Instance.Topbar, module.Instance, Library.Instance.Menu)
 	Menu.Update(module)
 	module:Update()
 end

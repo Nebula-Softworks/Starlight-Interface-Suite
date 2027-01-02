@@ -165,6 +165,7 @@ return function(
 		Groupbox.Instance.Header.Icon.ZIndex = Library.MainWindow.Instance.ZIndex + 3
 		Groupbox.Instance.PART_Backdrop.ZIndex = Library.MainWindow.Instance.ZIndex + 2
 		Groupbox.Instance.PART_Backdrop.Inner.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+		Groupbox.Instance.PART_Content.ZIndex = Library.MainWindow.Instance.ZIndex + 3
 	end)
 
 	local function UpdateSize()

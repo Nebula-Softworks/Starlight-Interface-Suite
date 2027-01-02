@@ -873,7 +873,7 @@ return function(
 	end
 
 	updconnections.zindexupd = Creator:AddSignal(
-		Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
+		Container.ElementContainer:GetPropertyChangedSignal("ZIndex"),
 		function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 			Dropdown.Instance.ZIndex = Container.ElementContainer.ZIndex + 1

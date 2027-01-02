@@ -83,25 +83,23 @@ return function(Library)
 			Size = UDim2.new(1, -24, 0, 21),
 			ZIndex = 2147483640,
 			Text = Library.WatermarkTitle,
+			TextWrapped = false,
+			RichText = true,
 			TextTransparency = 0.12,
 			ThemeData = {
 				TextColor3 = "Header",
 			},
 		}, {
 			Creator:New("UIPadding", {
-				PaddingLeft = UDim.new(0, 22),
+				PaddingLeft = UDim.new(0, 32),
 			}, nil, Library),
 		}, Library),
 	}, Library)
 
 	local function getPing()
 		return math.round(
-			(
-				(
-					services.RunService:IsStudio() and services.LocalPlayer:GetNetworkPing()
-					or services.Stats.PerformanceStats.Ping:GetValue()
-				) * 2
-			) / 0.01
+			services.RunService:IsStudio() and services.LocalPlayer:GetNetworkPing()
+				or services.Stats.PerformanceStats.Ping:GetValue()
 		)
 	end
 	local LastIteration, Start = nil, nil
@@ -121,20 +119,29 @@ return function(Library)
 		)
 		local ping = getPing()
 		good =
-			`{Library.CurrentTheme.Good.R * 255}, {Library.CurrentTheme.Good.G * 255}, {Library.CurrentTheme.Good.B * 255}`
+			`{math.floor(Library.CurrentTheme.Good.R * 255)}, {math.floor(Library.CurrentTheme.Good.G * 255)}, {math.floor(
+				Library.CurrentTheme.Good.B * 255
+			)}`
 		mid =
-			`{Library.CurrentTheme.Mid.R * 255}, {Library.CurrentTheme.Mid.G * 255}, {Library.CurrentTheme.Mid.B * 255}`
+			`{math.floor(Library.CurrentTheme.Mid.R * 255)}, {math.floor(Library.CurrentTheme.Mid.G * 255)}, {math.floor(
+				Library.CurrentTheme.Mid.B * 255
+			)}`
 		bad =
-			`{Library.CurrentTheme.Bad.R * 255}, {Library.CurrentTheme.Bad.G * 255}, {Library.CurrentTheme.Bad.B * 255}`
+			`{math.floor(Library.CurrentTheme.Bad.R * 255)}, {math.floor(Library.CurrentTheme.Bad.G * 255)}, {math.floor(
+				Library.CurrentTheme.Bad.B * 255
+			)}`
 
 		FrameUpdateTable[1] = LastIteration
 		WatermarkObject.TextLabel.Text =
-			`{Library.WatermarkTitle}}   |   {services.LocalPlayer.Name}   |   <font color="rgb({fps >= 60 and good or (fps >= 20 and mid or bad)})">{fps} FPS</font>  |   <font color="rgb({ping <= 60 and good or (fps <= 120 and mid or bad)})">{ping}}ms</font>`
+			`{Library.WatermarkTitle}   |   {services.LocalPlayer.Name}   |   <font color="rgb({fps >= 60 and good or (fps >= 20 and mid or bad)})">{fps} FPS</font>  |   <font color="rgb({ping <= 60 and good or (fps <= 120 and mid or bad)})">{ping}ms</font>`
 	end
 	Start = TimeFunction()
 	Creator:AddSignal(services.RunService.Heartbeat, heartbeatUpdate)
-
-	utilities:MakeDraggable(WatermarkObject, WatermarkObject)
+	Creator:AddSignal(WatermarkObject.TextLabel:GetPropertyChangedSignal("TextBounds"), function()
+		WatermarkObject.Size = UDim2.fromOffset(WatermarkObject.TextLabel.TextBounds.X + 46, 32)
+	end)
+	WatermarkObject.Size = UDim2.fromOffset(WatermarkObject.TextLabel.TextBounds.X + 46, 32)
+	utilities:MakeDraggable(WatermarkObject, WatermarkObject, Library.Instance.Menu)
 
 	return WatermarkObject
 end

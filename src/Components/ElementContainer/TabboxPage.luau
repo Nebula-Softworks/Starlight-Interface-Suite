@@ -76,6 +76,11 @@ return function(Title: string, Tabbox, Library)
 		end,
 	})
 
+	Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		Tab.Instances.Page.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+	end)
+
 	function Tab:Select()
 		Tabbox.Instance.PART_Content.UIPageLayout:JumpTo(Tab.Instances.Page)
 		Tabbox.SelectedTab = Tab

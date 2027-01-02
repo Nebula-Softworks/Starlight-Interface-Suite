@@ -59,7 +59,7 @@ return function(
 
 	binder.Apply(Config, Label.Config)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Label.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 	end)

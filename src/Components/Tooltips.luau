@@ -58,6 +58,8 @@ function module.AddTooltip(hoverobject, text)
 		New("TextLabel", {
 			Name = "Text",
 			ZIndex = 501,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
 			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 			ThemeData = {
 				TextColor3 = "PrimaryText",
@@ -134,7 +136,7 @@ function module.AddTooltip(hoverobject, text)
 		Tooltip.Instance.Text.Size =
 			UDim2.fromOffset(Tooltip.Instance.Text.TextBounds.X, Tooltip.Instance.Text.TextBounds.Y)
 		Tooltip.Instance.Size =
-			UDim2.fromOffset(Tooltip.Instance.Text.TextBounds.X + 24, Tooltip.Instance.Text.TextBounds.Y + 12)
+			UDim2.fromOffset(Tooltip.Instance.Text.TextBounds.X + 48, Tooltip.Instance.Text.TextBounds.Y + 12)
 		Tooltip.Instance.Visible = false
 	end
 	Tooltip.UpdateText(text)

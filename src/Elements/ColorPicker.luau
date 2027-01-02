@@ -1012,7 +1012,7 @@ return function(
 		end
 	end)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(ParentElement.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		ColorPicker.Instance.ZIndex = ParentElement.Instance.ZIndex + 1
 		ColorPicker.Instance.Interact.ZIndex = ParentElement.Instance.ZIndex + 2

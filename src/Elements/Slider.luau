@@ -432,7 +432,7 @@ return function(
 		Slider.Instance.ValueEditable.Text = tostring(Slider.Config.CurrentValue)
 	end)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Slider.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Slider.Instance.Value.ZIndex = Container.ElementContainer.ZIndex + 1

@@ -295,7 +295,7 @@ return function(
 		end
 	end)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Input.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Input.Instance.Input.ZIndex = Container.ElementContainer.ZIndex + 1

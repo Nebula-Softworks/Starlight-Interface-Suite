@@ -18,7 +18,7 @@ local Library = {
 	Version = "Gen2 v1.0.0",
 
 	WatermarkTitle = "Starlight Gen2",
-	Icon = 92936499827985,
+	Icon = 89278040054748,
 
 	IsMinimized = false,
 	SecureMode = false,
@@ -173,12 +173,13 @@ function Library:Initialise(Icon: string | number)
 		Library.Icon = Icon
 	end
 
+	require("@self/Components/Menu").Init(Library)
+
 	require("@self/Components/Watermark")(Library)
 	Library:ToggleWatermark(Library.WatermarkActive)
 
-	require("@self/Components/Menu").Init(Library)
-
 	require("@self/Components/KeybindList").Init(Library)
+	table.insert(Library.Windows, require("@self/Components/KeybindList"))
 end
 function Library:UpdateWatermarkIcon()
 	GUI.Watermark.Icon.Image = imageparser.AddAsset(
@@ -381,10 +382,6 @@ function Library:AddKeySystem(
 end
 
 function Library:FocusWindow(targetWindow)
-	if self.ActiveWindow == targetWindow then
-		return
-	end
-
 	local index = table.find(self.Windows, targetWindow)
 	if index then
 		table.remove(self.Windows, index)
@@ -409,11 +406,13 @@ Creator:AddSignal(services.UserInputService.InputBegan, function(input: InputObj
 		return
 	end
 
-	if input.UserInputType ~= Enum.UserInputType.MouseButton1 or input.UserInputType ~= Enum.UserInputType.Touch then
+	if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then
 		return
 	end
 
-	local mousePos = Vector2.new(services.Mouse.X, services.Mouse.Y)
+	local mousePos = if input.UserInputType == Enum.UserInputType.Touch
+		then Vector2.new(input.Position.X, input.Position.Y)
+		else Vector2.new(services.Mouse.X, services.Mouse.Y)
 
 	for i = #Library.Windows, 1, -1 do
 		local win = Library.Windows[i]

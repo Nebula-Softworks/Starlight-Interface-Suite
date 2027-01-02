@@ -29,6 +29,11 @@ return function(state: { [any]: boolean }, autoUpdate, Library, ElementContainer
 		}),
 	})
 
+	Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
+		DependencyBox.Instance.ZIndex = Library.MainWindow.Instance.ZIndex + 2
+	end)
+
 	function DependencyBox:UpdateVisbility()
 		DependencyBox.Instance.Visible = state.Value
 	end

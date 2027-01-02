@@ -94,7 +94,7 @@ return function(
 		Image.Instance.Size = UDim2.fromOffset(0, (Image.Instance.AbsoluteSize.X - 2) * Image.Config.AspectRatio)
 	end)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		Image.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Image.Instance.Background.ZIndex = Container.ElementContainer.ZIndex + 1
 		Image.Instance.Background.Image.ZIndex = Container.ElementContainer.ZIndex + 2

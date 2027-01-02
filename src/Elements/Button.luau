@@ -267,7 +267,7 @@ return function(
 		end)
 	end)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Button.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Button.Instance.Primary.ZIndex = Container.ElementContainer.ZIndex + 1
@@ -541,7 +541,7 @@ return function(
 			end)
 		end)
 
-		local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+		local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 			-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 			Subbutton.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 			Subbutton.Instance.Text.ZIndex = Container.ElementContainer.ZIndex + 2

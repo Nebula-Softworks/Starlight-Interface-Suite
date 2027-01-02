@@ -157,11 +157,11 @@ return function(
 					},
 				}),
 			}),
-			New("TextButton", {
-				Name = "Interact",
-				ZIndex = Container.ElementContainer.ZIndex + 3,
-				Size = UDim2.fromScale(1, 1),
-			}),
+		}),
+		New("TextButton", {
+			Name = "Interact",
+			ZIndex = Container.ElementContainer.ZIndex + 3,
+			Size = UDim2.fromScale(1, 1),
 		}),
 	})
 
@@ -180,19 +180,19 @@ return function(
 		Toggle.Instance.Checkbox.BackgroundTransparency = 0.9
 	end)
 
-	Creator:AddSignal((Toggle.Instance.Checkbox.Interact :: TextButton).MouseButton1Click, function()
+	Creator:AddSignal((Toggle.Instance.Interact :: TextButton).MouseButton1Click, function()
 		Toggle.Config.CurrentValue = not Toggle.Config.CurrentValue
 	end)
 
 	-- tooltip
 	Tooltip = Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Toggle.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 		Toggle.Instance.Checkbox.ZIndex = Container.ElementContainer.ZIndex + 2
 		Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex + 1
-		Toggle.Instance.Checkbox.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
+		Toggle.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
 	end)
 
 	function Toggle:Destroy()

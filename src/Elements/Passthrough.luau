@@ -73,7 +73,7 @@ return function(
 	end)
 
 	-- user is required to have their instance auto update zindex and ensure it doesnt error when its destroyed
-	local zindexupd = Creator:AddSignal(Library.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"), function()
+	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		Passthrough.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
 	end)
 

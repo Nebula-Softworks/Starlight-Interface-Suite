@@ -447,8 +447,8 @@ return function(
 		WindowInstance.Footer.UIStroke.ZIndex = WindowInstance.ZIndex + 1
 		WindowInstance.Footer.TextLabel.ZIndex = WindowInstance.ZIndex + 1
 		WindowInstance.Topbar.ZIndex = WindowInstance.ZIndex + 1
-		WindowInstance.Topbar.LeftSide.TextLabel.ZIndex = WindowInstance.ZIndex + 1
-		WindowInstance.Topbar.RightSide.TextLabel.ZIndex = WindowInstance.ZIndex + 1
+		WindowInstance.Topbar.LeftSide.Title.ZIndex = WindowInstance.ZIndex + 1
+		WindowInstance.Topbar.RightSide.Subtitle.ZIndex = WindowInstance.ZIndex + 1
 		for _, Tag in pairs(WindowInstance.Topbar.LeftSide:GetChildren()) do
 			if not Tag:IsA("Frame") then
 				continue
@@ -465,7 +465,7 @@ return function(
 	Window.strokeRotation = services.TweenService:Create(
 		WindowInstance.UIStroke.UIGradient,
 		TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-		{ Rotation = 180 }
+		{ Rotation = 360 }
 	)
 	if Library.ActiveWindow == nil then
 		Library.ActiveWindow = Window

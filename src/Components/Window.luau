@@ -423,7 +423,7 @@ return function(
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
 			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 180 }
+			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window
@@ -643,7 +643,7 @@ return function(
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
 			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 180 }
+			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window
@@ -866,7 +866,7 @@ return function(
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
 			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
-			{ Rotation = 180 }
+			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then
 			Library.ActiveWindow = Window
