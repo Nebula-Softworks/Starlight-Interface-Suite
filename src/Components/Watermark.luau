@@ -133,7 +133,7 @@ return function(Library)
 
 		FrameUpdateTable[1] = LastIteration
 		WatermarkObject.TextLabel.Text =
-			`{Library.WatermarkTitle}   |   {services.LocalPlayer.Name}   |   <font color="rgb({fps >= 60 and good or (fps >= 20 and mid or bad)})">{fps} FPS</font>  |   <font color="rgb({ping <= 60 and good or (fps <= 120 and mid or bad)})">{ping}ms</font>`
+			`{Library.WatermarkTitle}   |   {services.LocalPlayer.Name}   |   <font color="rgb({fps >= 60 and good or (fps >= 20 and mid or bad)})">{fps} FPS</font>  |   <font color="rgb({ping <= 60 and good or (ping <= 120 and mid or bad)})">{ping}ms</font>`
 	end
 	Start = TimeFunction()
 	Creator:AddSignal(services.RunService.Heartbeat, heartbeatUpdate)

@@ -249,6 +249,7 @@ function TabModule:New(Title: string)
 				TabModule.Library
 			)
 			Tab.Instances.Page.HeaderBox.UIStroke.Transparency = 0
+			Tab.Instances.Page.HeaderBox.BackgroundTransparency = 0
 		else
 			Creator.ThemeRegistry[Tab.Instances.Page.HeaderBox] = nil
 			Creator.ThemeRegistry[Tab.Instances.Page.HeaderBox.UIStroke] = nil
@@ -260,6 +261,7 @@ function TabModule:New(Title: string)
 			Tab.Instances.Page.HeaderBox.Header.TextColor3 = Color
 			Tab.Instances.Page.HeaderBox.Paragraph.TextColor3 = Color
 			Tab.Instances.Page.HeaderBox.UIStroke.Transparency = 0.5
+			Tab.Instances.Page.HeaderBox.BackgroundTransparency = 0.9
 		end
 		Creator:UpdateTheme(TabModule.Library)
 

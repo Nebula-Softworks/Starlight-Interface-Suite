@@ -87,13 +87,14 @@ return function(
 		return require("./Keybind")(Config, Label, Library)
 	end
 
-	function Label:CreateColorPicker(...)
-		if not Label.Instance.ColorPickers then
+	function Label:CreateColorPicker(Config)
+		if not Label.Instance:FindFirstChild("ColorPickers") then
 			New("Frame", {
 				Name = "ColorPickers",
 				Parent = Label.Instance,
 
 				AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.fromScale(1, 0.5),
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.X,
 				Size = UDim2.fromScale(0, 0),

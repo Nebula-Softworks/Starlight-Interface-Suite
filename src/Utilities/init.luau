@@ -165,11 +165,25 @@ function module:SafeCallback(Func: (...any) -> ...any, ...: any)
 	end
 end
 
+local DraggableBars = setmetatable({}, { __mode = "k" })
+
+local function isfront(Bar, Position: Vector3): boolean
+	for _, CurrentObject in ipairs(services.CoreGui:GetGuiObjectsAtPosition(Position.X, Position.Y)) do
+		if DraggableBars[CurrentObject] then
+			return CurrentObject == Bar
+		end
+		--CurrentObject = CurrentObject.Parent
+	end
+
+	return true
+end
+
 function module:MakeDraggable(Bar, Window: Frame, parent: Frame?)
 	local UserInputService = services.UserInputService
 	local TweenService: TweenService = services.TweenService
 
 	pcall(function()
+		DraggableBars[Bar] = true
 		local Dragging, DragInput, MousePos, FramePos
 
 		Bar.InputBegan:Connect(function(Input)
@@ -177,6 +191,10 @@ function module:MakeDraggable(Bar, Window: Frame, parent: Frame?)
 				Input.UserInputType == Enum.UserInputType.MouseButton1
 				or Input.UserInputType == Enum.UserInputType.Touch
 			then
+				if not isfront(Bar, Input.Position) then
+					return
+				end
+
 				Dragging = true
 				MousePos = Input.Position
 				FramePos = Window.Position

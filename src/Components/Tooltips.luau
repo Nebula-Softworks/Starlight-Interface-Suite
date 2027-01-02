@@ -77,7 +77,7 @@ function module.AddTooltip(hoverobject, text)
 		BackgroundTransparency = 1,
 		Position = UDim2.new(1, -2, 0.5, 1),
 		Size = UDim2.fromOffset(16, 16),
-		ZIndex = 6,
+		ZIndex = hoverobject.ZIndex + 1,
 	}, {
 		New("UICorner", {
 			CornerRadius = UDim.new(1, 0),
@@ -93,7 +93,7 @@ function module.AddTooltip(hoverobject, text)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromOffset(10, 10),
-			ZIndex = 6,
+			ZIndex = hoverobject.ZIndex + 1,
 			Image = ImageParser.GetAsset("TooltipIcon"),
 			ThemeData = {
 				ImageColor3 = "TooltipIcon",

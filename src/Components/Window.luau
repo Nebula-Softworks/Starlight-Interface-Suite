@@ -86,11 +86,12 @@ return function(
 
 		Window.Instance = New("Frame", {
 			Name = "Credits",
+			Parent = Library.Instance,
 			ThemeData = {
 				BackgroundColor3 = "WindowBackground",
 			},
 			Position = UDim2.fromOffset(
-				services.Camera.ViewportSize.X / 2 - 160,
+				services.Camera.ViewportSize.X / 2 - 620,
 				services.Camera.ViewportSize.Y / 2 - 225
 			),
 			Size = UDim2.fromOffset(320, 450),
@@ -194,6 +195,10 @@ return function(
 					ThemeData = {
 						TextColor3 = "PrimaryText",
 					},
+				}, {
+					New("UIPadding", {
+						PaddingLeft = UDim.new(0, 4),
+					}),
 				}),
 			}),
 
@@ -207,7 +212,7 @@ return function(
 			}, {
 				New("UIListLayout", {
 					Padding = UDim.new(0, 6),
-					HorizontalFlex = Enum.UIFlexMode.Fill,
+					HorizontalFlex = Enum.UIFlexAlignment.Fill,
 				}),
 				New("UIPadding", {
 					PaddingBottom = UDim.new(0, 1),
@@ -219,27 +224,11 @@ return function(
 		})
 		Window.Config = binder.Wrap(Window.Config, {
 			Title = function(Value)
-				Window.Instance.Topbar.LeftSide.TextLabel.Text = Value
+				Window.Instance.Topbar.LeftSide.Title.Text = Value
 			end,
 		})
 		Window = binder.Wrap(Window, {}, nil, {
 			"Type",
-		})
-
-		for _, card in ipairs(Config.TemplateOptions.Cards) do
-			Window:CreateCard(card)
-		end
-		Window.Config.TemplateOptions = binder.Wrap(Window.Config.TemplateOptions, {
-			Cards = function(Value)
-				for _, cardInstance in pairs(Window.Instance.Cards:GetChildren()) do
-					if cardInstance:IsA("Frame") then
-						cardInstance:Destroy()
-					end
-				end
-				for _, card in ipairs(Value) do
-					Window:CreateCard(card)
-				end
-			end,
 		})
 
 		function Window:CreateCard(CardConfig: {
@@ -280,8 +269,8 @@ return function(
 					Name = "Topbar",
 					Active = true,
 					BackgroundTransparency = 1,
-					Position = UDim2.fromOffset(14, 11),
-					Size = UDim2.new(1, -28, 0, 28),
+					Position = UDim2.fromOffset(8, 8),
+					Size = UDim2.new(1, -28, 0, 20),
 					ZIndex = 1,
 				}, {
 					New("Folder", {
@@ -328,8 +317,8 @@ return function(
 							New("UIPadding", {
 								PaddingBottom = UDim.new(0, 3),
 								PaddingTop = UDim.new(0, 3),
-								PaddingLeft = UDim.new(0, 10),
-								PaddingRight = UDim.new(0, 12),
+								PaddingLeft = UDim.new(0, 6),
+								PaddingRight = UDim.new(0, 6),
 							}),
 							New("UIStroke", {
 								Color = CardConfig.Tag.Color,
@@ -345,6 +334,11 @@ return function(
 								TextColor3 = CardConfig.Tag.Color,
 								TextTransparency = 0.1,
 								TextXAlignment = Enum.TextXAlignment.Center,
+							}, {
+								New("UIPadding", {
+									PaddingLeft = UDim.new(0, 4),
+									PaddingRight = UDim.new(0, 6),
+								}),
 							}),
 						})) or nil,
 					}),
@@ -372,6 +366,22 @@ return function(
 				}),
 			})
 		end
+
+		for _, card in ipairs(Config.TemplateOptions.Cards) do
+			Window:CreateCard(card)
+		end
+		Window.Config.TemplateOptions = binder.Wrap(Window.Config.TemplateOptions, {
+			Cards = function(Value)
+				for _, cardInstance in pairs(Window.Instance.Cards:GetChildren()) do
+					if cardInstance:IsA("Frame") then
+						cardInstance:Destroy()
+					end
+				end
+				for _, card in ipairs(Value) do
+					Window:CreateCard(card)
+				end
+			end,
+		})
 
 		utilities:MakeDraggable(Window.Instance.Topbar, Window.Instance)
 
@@ -401,7 +411,7 @@ return function(
 			Window.Instance.DropShadowHolder.penumbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.DropShadowHolder.umbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.Topbar.ZIndex = Window.Instance.ZIndex + 1
-			Window.Instance.Topbar.LeftSide.TextLabel.ZIndex = Window.Instance.ZIndex + 1
+			Window.Instance.Topbar.LeftSide.Title.ZIndex = Window.Instance.ZIndex + 1
 			Window.Instance.Topbar.Subtitle.ZIndex = Window.Instance.ZIndex + 1
 			for _, Card in pairs(Window.Instance.Cards:GetChildren()) do
 				if not Card:IsA("Frame") then
@@ -409,7 +419,7 @@ return function(
 				end
 				Card.ZIndex = Window.Instance.ZIndex + 1
 				Card.Topbar.LeftSide.Title.ZIndex = Window.Instance.ZIndex + 2
-				Card.Topbar.Subtitle.ZIndex = Window.Instance.ZIndex + 2
+				Card.Subtitle.ZIndex = Window.Instance.ZIndex + 2
 				for _, Tag in pairs(Card.Topbar.LeftSide:GetChildren()) do
 					if not Tag:IsA("Frame") then
 						continue
@@ -422,7 +432,7 @@ return function(
 
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
-			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(9, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then
@@ -449,11 +459,12 @@ return function(
 
 		Window.Instance = New("Frame", {
 			Name = "ESPPreview",
+			Parent = Library.Instance,
 			ThemeData = {
 				BackgroundColor3 = "WindowBackground",
 			},
 			Position = UDim2.fromOffset(
-				services.Camera.ViewportSize.X / 2 - 160,
+				services.Camera.ViewportSize.X / 2 + 310,
 				services.Camera.ViewportSize.Y / 2 - 225
 			),
 			Size = UDim2.fromOffset(320, 450),
@@ -507,6 +518,15 @@ return function(
 				}),
 			}),
 
+			-- Viewport Frame
+			New("ViewportFrame", {
+				Name = "ESPFrame",
+				LightDirection = Vector3.new(1, 1, 1),
+				Position = UDim2.fromOffset(20, 46),
+				Size = UDim2.fromOffset(280, 380),
+				ZIndex = 1,
+			}),
+
 			-- Topbar
 			New("Frame", {
 				Name = "Topbar",
@@ -547,19 +567,10 @@ return function(
 					}),
 				}),
 			}),
-
-			-- Viewport Frame
-			New("ViewportFrame", {
-				Name = "ESPFrame",
-				LightDirection = Vector3.new(1, 1, 1),
-				Position = UDim2.fromOffset(20, 46),
-				Size = UDim2.fromOffset(280, 380),
-				ZIndex = 1,
-			}),
 		})
 		Window.Config = binder.Wrap(Window.Config, {
 			Title = function(Value)
-				Window.Instance.Topbar.LeftSide.TextLabel.Text = Value
+				Window.Instance.Topbar.LeftSide.Title.Text = Value
 			end,
 		})
 		Window = binder.Wrap(Window, {}, nil, {
@@ -636,13 +647,13 @@ return function(
 			Window.Instance.DropShadowHolder.penumbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.DropShadowHolder.umbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.Topbar.ZIndex = Window.Instance.ZIndex + 1
-			Window.Instance.Topbar.LeftSide.TextLabel.ZIndex = Window.Instance.ZIndex + 1
-			Window.Instance.ESPFrame = Window.Instance.ZIndex + 1
+			Window.Instance.Topbar.LeftSide.Title.ZIndex = Window.Instance.ZIndex + 1
+			Window.Instance.ESPFrame.ZIndex = Window.Instance.ZIndex + 1
 		end)
 
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
-			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(9, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then
@@ -665,6 +676,7 @@ return function(
 
 		Window.Instance = New("Frame", {
 			Name = "CustomWindow_" .. Config.Title,
+			Parent = Library.Instance,
 			ThemeData = {
 				BackgroundColor3 = "WindowBackground",
 			},
@@ -778,7 +790,7 @@ return function(
 
 		Window.Config = binder.Wrap(Window.Config, {
 			Title = function(Value)
-				Window.Instance.Topbar.LeftSide.TextLabel.Text = Value
+				Window.Instance.Topbar.LeftSide.Title.Text = Value
 			end,
 		})
 		local oldref = Window.Config.TemplateOptions
@@ -859,13 +871,13 @@ return function(
 			Window.Instance.DropShadowHolder.penumbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.DropShadowHolder.umbraShadow.ZIndex = Window.Instance.ZIndex - 1
 			Window.Instance.Topbar.ZIndex = Window.Instance.ZIndex + 1
-			Window.Instance.Topbar.LeftSide.TextLabel.ZIndex = Window.Instance.ZIndex + 1
+			Window.Instance.Topbar.LeftSide.Title.ZIndex = Window.Instance.ZIndex + 1
 			Window.Instance.Resize.ZIndex = Window.Instance.ZIndex + 1
 		end)
 
 		Window.strokeRotation = services.TweenService:Create(
 			Window.Instance.UIStroke.UIGradient,
-			TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+			TweenInfo.new(9, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, false, 0),
 			{ Rotation = 360 }
 		)
 		if Library.ActiveWindow == nil then

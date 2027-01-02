@@ -77,7 +77,7 @@ return function(
 		pcall(function()
 			services.TweenService
 				:Create(optionInstance, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
-					BackgroundTransparency = utilities:MouseIsOverFrame(optionInstance, services.Mouse) and 0.8 or 0,
+					BackgroundTransparency = utilities:MouseIsOverFrame(optionInstance, services.Mouse) and 0.8 or 1,
 				})
 				:Play()
 			services.TweenService
@@ -148,6 +148,7 @@ return function(
 
 	Dropdown = binder.Wrap(Dropdown, {}, nil, { "Type", "SelectionChanged" })
 	local currentCallbackConnection = nil
+	local isUpdatedForPreset = false
 	Dropdown.Config = binder.Wrap(Dropdown.Config, {
 		CurrentValue = function(value)
 			if typeof(value) == "string" then
@@ -269,22 +270,26 @@ return function(
 				return
 			end
 
-			if Dropdown.Config.Preset == Enums.DropdownPresets.Players then
+			if Dropdown.Config.Preset == Enums.DropdownPresets.Players and not isUpdatedForPreset then
 				value = {}
 				for _, player in pairs(services.Players:GetChildren()) do
 					table.insert(value, player.Name)
 				end
 				Dropdown.Config.Options = value
+				isUpdatedForPreset = true
 				return
 			end
-			if Dropdown.Config.Preset == Enums.DropdownPresets.Teams then
+			if Dropdown.Config.Preset == Enums.DropdownPresets.Teams and not isUpdatedForPreset then
 				value = {}
 				for _, team in pairs(services.Teams:GetChildren()) do
 					table.insert(value, team.Name)
 				end
 				Dropdown.Config.Options = value
+				isUpdatedForPreset = true
 				return
 			end
+
+			isUpdatedForPreset = false
 
 			for _, option in pairs(Dropdown.PopupInstance.List:GetChildren()) do
 				if option:IsA("Frame") then
@@ -395,6 +400,7 @@ return function(
 				Creator:AddSignal(optionInstance.Interact.MouseButton1Click, function()
 					ToggleOption(optionInstance)
 				end)
+				DeactivateOption(optionInstance)
 			end
 
 			local counts = {}
@@ -557,6 +563,7 @@ return function(
 				PlaceholderText = Dropdown.Config.PlaceholderText or "--",
 				Text = table.concat(Dropdown.Config.CurrentValue, ", ") or "",
 				TextTruncate = Enum.TextTruncate.SplitWord,
+				TextXAlignment = Enum.TextXAlignment.Left,
 				ThemeData = {
 					PlaceholderColor3 = "SecondaryText",
 					TextColor3 = "PrimaryText",
@@ -577,6 +584,7 @@ return function(
 				ZIndex = Container.ElementContainer.ZIndex + 4,
 				ClearTextOnFocus = true,
 				ClipsDescendants = true,
+				TextXAlignment = Enum.TextXAlignment.Left,
 				PlaceholderText = "",
 				Text = "",
 				ThemeData = {
@@ -748,7 +756,7 @@ return function(
 			Dropdown.PopupInstance.AnchorPoint = Vector2.new(0, 0)
 			Dropdown.PopupInstance.Position = UDim2.fromOffset(
 				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.X),
-				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.Y) + 35
+				math.ceil(Dropdown.Instance.Dropdown.AbsolutePosition.Y) + 90
 			)
 		end
 	end
@@ -792,13 +800,13 @@ return function(
 		local connection
 		connection = Creator:AddSignal(services.UserInputService.InputBegan, function(i)
 			if
-				i.UserInputType ~= Enum.UserInputType.MouseButton1
-				or utilities:MouseIsOverFrame(Dropdown.PopupInstance, i.Position)
-				or utilities:MouseIsOverFrame(Dropdown.Instance.Dropdown, i.Position)
+				(i.UserInputType ~= Enum.UserInputType.MouseButton1 and i.UserInputType ~= Enum.UserInputType.Touch)
+				or utilities:MouseIsOverFrame(Dropdown.PopupInstance, services.Mouse)
+				or utilities:MouseIsOverFrame(Dropdown.Instance.Dropdown, services.Mouse)
 			then
-				connection:Disconnect()
 				return
 			end
+			connection:Disconnect()
 			close()
 		end)
 	end
@@ -813,6 +821,8 @@ return function(
 		Dropdown.PopupInstance.Size =
 			UDim2.fromOffset(math.ceil(Dropdown.Instance.Dropdown.AbsoluteSize.X), Dropdown.PopupInstance.Size.Y.Offset)
 	end)
+	Dropdown.PopupInstance.Size =
+		UDim2.fromOffset(math.ceil(Dropdown.Instance.Dropdown.AbsoluteSize.X), Dropdown.PopupInstance.Size.Y.Offset)
 
 	Creator:AddSignal((Dropdown.Instance.Dropdown.Interact :: TextButton).MouseButton1Click, function()
 		if Dropdown.PopupInstance.Visible then
@@ -828,6 +838,7 @@ return function(
 		Dropdown.Instance.Dropdown.Header.Visible = false
 	end)
 	Creator:AddSignal((Dropdown.Instance.Dropdown.Searcher :: TextBox).FocusLost, function()
+		task.wait(0.2)
 		Dropdown.Instance.Dropdown.Searcher.Text = ""
 		Dropdown.Instance.Dropdown.Header.Visible = true
 	end)
@@ -842,7 +853,9 @@ return function(
 		for _, option in pairs(Dropdown.PopupInstance.List:GetChildren()) do
 			if option:IsA("Frame") then
 				option.Visible = Dropdown.Instance.Dropdown.Searcher.Text == ""
-					or ((option.Header.Text :: string):find(Dropdown.Instance.Dropdown.Searcher.Text, 1, true) and true)
+					or ((option.Header.Text :: string)
+						:lower()
+						:find(Dropdown.Instance.Dropdown.Searcher.Text:lower(), 1, true) and true)
 					or false
 			end
 		end

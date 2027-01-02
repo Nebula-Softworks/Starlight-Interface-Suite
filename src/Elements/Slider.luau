@@ -84,7 +84,7 @@ return function(
 				)
 				:Play()
 			Slider.Instance.Value.Text =
-				`{value}<font size ="10"> {Slider.Config.Suffix or ""}{Slider.Config.HideMax and ("/" .. tostring(
+				`{value}<font size ="10" transparency="0.2"> {Slider.Config.Suffix or ""}{not Slider.Config.HideMax and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
@@ -110,13 +110,13 @@ return function(
 		end,
 		Suffix = function(value: string)
 			Slider.Instance.Value.Text =
-				`{Slider.Config.CurrentValue}<font size ="10"> {value or ""}{Slider.Config.HideMax and ("/" .. tostring(
+				`{Slider.Config.CurrentValue}<font size="10" transparency="0.2"> {value or ""}{not Slider.Config.HideMax and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
 		HideMax = function(value: boolean)
 			Slider.Instance.Value.Text =
-				`{Slider.Config.CurrentValue}<font size ="10"> {Slider.Config.Suffix or ""}{value and ("/" .. tostring(
+				`{Slider.Config.CurrentValue}<font size="10" transparency="0.2"> {Slider.Config.Suffix or ""}{not value and ("/" .. tostring(
 					Slider.Config.Range[#Slider.Config.Range]
 				)) or ""}</font>`
 		end,
@@ -237,6 +237,9 @@ return function(
 					Position = UDim2.fromScale(1, 0.5),
 					Size = UDim2.fromOffset(8, 8),
 					ZIndex = Container.ElementContainer.ZIndex + 3,
+					ThemeData = {
+						BackgroundColor3 = "White",
+					},
 				}, {
 					New("UICorner", {
 						CornerRadius = UDim.new(1, 0),
@@ -289,7 +292,7 @@ return function(
 	Creator:AddSignal(Slider.Instance.MouseLeave, function()
 		services.TweenService
 			:Create(
-				Slider.Instance.SliderItem.PART_Progress.Knob.DropShadowHolder.DropShadow,
+				Slider.Instance.SliderItem.PART_Progress.DropShadowHolder.DropShadow,
 				TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{ ImageTransparency = 0.9 }
 			)
@@ -360,7 +363,7 @@ return function(
 				-- yo i DONT know if this math works im a straight a math student but i might have gotten this wrong
 				local nearestNode = math.floor(percentage * (#Slider.Config.Range - 1) + 0.5)
 					/ (#Slider.Config.Range - 1)
-				if Slider.Config.Snapping and math.abs(percentage - nearestNode) <= 0.02 then
+				if Slider.Config.Snapping and math.abs(percentage - nearestNode) <= 0.075 then
 					percentage = nearestNode
 				end
 

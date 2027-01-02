@@ -68,9 +68,9 @@ function ElementModule:CreatePassthrough(...)
 	return Passthrough
 end
 
-function ElementModule:CreateDependencyBox(...)
+function ElementModule:CreateDependencyBox(state)
 	local DependencyBoxModule = require("@self/DependencyBox")
-	local DependencyBox = DependencyBoxModule(..., self.Library, ElementModule)
+	local DependencyBox = DependencyBoxModule(state, self, self.Library, ElementModule)
 	table.insert(self.Elements, DependencyBox)
 	return DependencyBox
 end

@@ -138,8 +138,8 @@ return function(
 		Parent = Groupbox.Instance,
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
-		Position = UDim2.fromOffset(0, 35),
-		Size = UDim2.new(1, 0, 0, 16),
+		Position = UDim2.fromOffset(0, 32),
+		Size = UDim2.new(1, 0, 0, 20),
 		ZIndex = Library.MainWindow.Instance.ZIndex + 3,
 	}, {
 		New("UICorner", {
@@ -169,6 +169,7 @@ return function(
 	end)
 
 	local function UpdateSize()
+		task.wait(0.2)
 		Groupbox.Instance.PART_Backdrop.Inner.Visible = false
 		Groupbox.Instance.PART_Backdrop.Inner.Size = UDim2.fromOffset(
 			Groupbox.Instance.PART_Backdrop.AbsoluteSize.X - 2,

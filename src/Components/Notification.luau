@@ -21,6 +21,7 @@ function module.Init(Library)
 	}, {
 		Creator:New("UIListLayout", {
 			Padding = UDim.new(0, 6),
+			HorizontalAlignment = Enum.HorizontalAlignment.Right,
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}, nil, Library),
 	}, Library)
@@ -48,9 +49,9 @@ function module:Notify(data: {
 
 	task.spawn(function()
 		local newNotification = Creator:New("Frame", {
-			Parent = self.Library.GUI.NotificationHolder,
+			Parent = self.Library.Instance.NotificationHolder,
 			Name = data.Title,
-			LayoutOrder = #self.Library.GUI.NotificationHolder:GetChildren(),
+			LayoutOrder = #self.Library.Instance.NotificationHolder:GetChildren(),
 			Visible = false,
 			Size = UDim2.new(1, 0, 0, 32),
 			ZIndex = 2147483642,
@@ -87,14 +88,14 @@ function module:Notify(data: {
 					},
 				}, nil, self.Library),
 				Creator:New("PenumbraShadow", {
-					Size = UDim2.fromScale(1.15, 1.832),
+					Size = UDim2.fromScale(1.1, 1.832),
 					ZIndex = 2147483641,
 					ThemeData = {
 						ImageColor3 = "Shadow",
 					},
 				}, nil, self.Library),
 				Creator:New("UmbraShadow", {
-					Size = UDim2.new(1, 70, 1, 70),
+					Size = UDim2.new(1, 20, 1, 70),
 					ZIndex = 2147483641,
 					ThemeData = {
 						ImageColor3 = "Shadow",
@@ -135,12 +136,12 @@ function module:Notify(data: {
 			}, self.Library),
 		}, self.Library)
 
-		newNotification.Size = UDim2.new(1, 0, 0, -6)
 		newNotification.Visible = true
 
 		newNotification.TextLabel.Size = UDim2.new(1, 0, 0, math.huge)
 		local bounds = newNotification.TextLabel.TextBounds.Y
 		newNotification.TextLabel.Size = UDim2.new(1, 0, 0, bounds)
+		newNotification.Size = UDim2.fromOffset(0, bounds + 20)
 		services.TweenService
 			:Create(
 				newNotification,
@@ -157,9 +158,16 @@ function module:Notify(data: {
 				newNotification.Icon.Visible = false
 				services.TweenService
 					:Create(
+						newNotification.TextLabel,
+						TweenInfo.new(0.2, Enum.EasingStyle.Exponential),
+						{ TextTransparency = 1 }
+					)
+					:Play()
+				services.TweenService
+					:Create(
 						newNotification,
 						TweenInfo.new(0.6, Enum.EasingStyle.Exponential),
-						{ Size = UDim2.new(1, 0, 0, -6) }
+						{ Size = UDim2.fromOffset(0, bounds + 20) }
 					)
 					:Play()
 				task.wait(0.6)

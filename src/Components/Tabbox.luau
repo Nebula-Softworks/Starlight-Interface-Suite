@@ -19,7 +19,7 @@ return function(
 		return Creator:New(Class, Properties, Children, Library)
 	end
 
-	if typeof(TabboxConfig).SelectedTab == string then
+	if typeof(TabboxConfig.SelectedTab) == "string" then
 		TabboxConfig.SelectedTab = table.find(TabboxConfig.Tabs, TabboxConfig.SelectedTab)
 	end
 
@@ -32,11 +32,22 @@ return function(
 		SelectedTab = nil,
 		Tabs = {},
 	}
+	setmetatable(Tabbox.Tabs, {
+		__index = function(Tabs, Title)
+			for _, Tab in ipairs(Tabs) do
+				if Tab.Config.Title == Title then
+					return Tab
+				end
+			end
+			return nil
+		end,
+	})
 
 	Tabbox.Instance = New("Frame", {
 		Name = "Tabbox",
-		AutomaticSize = Enum.AutomaticSize.Y,
+		AutomaticSize = Enum.AutomaticSize.None,
 		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 52),
 		ZIndex = Library.MainWindow.Instance.ZIndex + 2,
 		Parent = Parent,
 	}, {
@@ -93,7 +104,7 @@ return function(
 		}),
 		New("Frame", {
 			Name = "PART_Content",
-			AutomaticSize = Enum.AutomaticSize.Y,
+			AutomaticSize = Enum.AutomaticSize.None,
 			Position = UDim2.fromOffset(0, 36),
 			Size = UDim2.new(1, 0, 0, 16),
 		}, {
@@ -133,6 +144,7 @@ return function(
 	end)
 
 	function Tabbox:UpdateSize()
+		Tabbox:UpdateContentSize()
 		Tabbox.Instance.PART_Backdrop.Inner.Visible = false
 		Tabbox.Instance.PART_Backdrop.Inner.Size = UDim2.fromOffset(
 			Tabbox.Instance.PART_Backdrop.AbsoluteSize.X - 2,
@@ -140,19 +152,50 @@ return function(
 		)
 		Tabbox.Instance.PART_Backdrop.Inner.Visible = true
 	end
+	function Tabbox:UpdateContentSize()
+		local selectedTab = Tabbox.SelectedTab
+		if not selectedTab then
+			return
+		end
+
+		local content = Tabbox.Instance.PART_Content
+		local page = selectedTab.Instances.Page
+		local pagePadding = page.UIPadding
+		local pageHeight = page.UIListLayout.AbsoluteContentSize.Y
+			+ pagePadding.PaddingTop.Offset
+			+ pagePadding.PaddingBottom.Offset
+		local contentHeight = pageHeight + content.UIPadding.PaddingBottom.Offset
+		content.Size = UDim2.new(
+			content.Size.X.Scale,
+			content.Size.X.Offset,
+			0,
+			contentHeight
+		)
+		Tabbox.Instance.Size = UDim2.new(
+			Tabbox.Instance.Size.X.Scale,
+			Tabbox.Instance.Size.X.Offset,
+			0,
+			content.Position.Y.Offset + contentHeight
+		)
+	end
 	Creator:AddSignal(Tabbox.Instance.PART_Content:GetPropertyChangedSignal("AbsoluteSize"), Tabbox.UpdateSize)
 	Tabbox:UpdateSize()
 
 	function Tabbox:CreateTab(TabTitle, exists)
 		local tab = TabboxPage(TabTitle, Tabbox, Library)
+		table.insert(Tabbox.Tabs, tab)
 		if Tabbox.SelectedTab == nil then
 			tab:Select()
 		end
-		table.insert(Tabbox.Tabs, (not exists) and tab or nil)
 		return tab
 	end
-	for _, Tab in ipairs(Tabbox.Tabs) do
-		Tabbox:CreateTab(Tab, true)
+	for _, Tab in ipairs(TabboxConfig.Tabs) do
+		Tabbox:CreateTab(Tab)
+	end
+
+	local selectedTab = Tabbox.Tabs[TabboxConfig.SelectedTab]
+	if selectedTab then
+		selectedTab:Select()
 	end
 
 	return Tabbox

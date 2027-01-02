@@ -112,35 +112,38 @@ return function(
 	end
 
 	-- binder updates
-	local toClone = true
 	Viewport.Config = binder.Wrap(Viewport.Config, {
 		Object = function(object: BasePart | Model)
-			if Viewport.Config.Clone and toClone then
+			local objectToDisplay: Instance = object
+			if Viewport.Config.Clone then
 				local archiveChanged = false
 				if not object.Archivable then
 					object.Archivable = true
 					archiveChanged = true
 				end
-				Viewport.Config.Object = object:Clone()
+				objectToDisplay = object:Clone()
 				if archiveChanged then
 					object.Archivable = false
 				end
-				toClone = false
-				return
 			end
 			for _, oldObj in pairs(Viewport.Instance.Background.ViewportFrame:GetChildren()) do
-				oldObj:Destroy()
+				if oldObj ~= Viewport.Camera then
+					oldObj:Destroy()
+				end
 			end
-			object.Parent = Viewport.Instance.Background.ViewportFrame
-			Viewport.Instance.Name = "Viewport_" .. Viewport.Config.Object.GetFullName
-			toClone = true
+			objectToDisplay.Parent = Viewport.Instance.Background.ViewportFrame
+			Viewport.Instance.Name = "Viewport_" .. objectToDisplay:GetFullName()
 		end,
 		Camera = function(camera: Camera?)
 			if not camera then
-				Viewport.Config.Camera = Instance.new("Camera")
-				return
+				camera = Instance.new("Camera")
 			end
+			local previousCamera = Viewport.Camera
 			Viewport.Camera = camera
+			if previousCamera ~= camera and previousCamera.Parent == Viewport.Instance.Background.ViewportFrame then
+				previousCamera.Parent = nil
+			end
+			camera.Parent = Viewport.Instance.Background.ViewportFrame
 			Viewport.Instance.Background.ViewportFrame.CurrentCamera = camera
 		end,
 		AutoFocus = function(value)
@@ -149,7 +152,7 @@ return function(
 			end
 		end,
 		Interactive = function(value)
-			Viewport.Instance.Background.ViewportFrame.Active = value
+			Viewport.Instance.Background.ViewportFrame.Active = value or false
 		end,
 		Height = function(value)
 			if not value or value < 0 then
@@ -165,7 +168,7 @@ return function(
 	})
 
 	Viewport.Instance = New("Frame", {
-		Name = "Viewport_" .. Viewport.Config.Object.GetFullName,
+		Name = "Viewport_" .. Viewport.Config.Object:GetFullName(),
 		Parent = Container.ElementContainer,
 
 		BackgroundTransparency = 1,
@@ -198,10 +201,17 @@ return function(
 		}),
 	})
 
+	local viewportFrame = Viewport.Instance.Background.ViewportFrame
+	Viewport.Camera.Parent = viewportFrame
+	viewportFrame.CurrentCamera = Viewport.Camera
+
 	binder.Apply(Config, Viewport.Config)
+	if not Config.Camera and Config.AutoFocus == nil then
+		Viewport:Focus()
+	end
 
 	Creator:AddSignal(Viewport.Instance.Background.ViewportFrame.MouseEnter, function()
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
@@ -210,7 +220,7 @@ return function(
 		end)
 	end)
 	Creator:AddSignal(Viewport.Instance.Background.ViewportFrame.MouseLeave, function()
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
@@ -221,12 +231,13 @@ return function(
 	local Dragging, Pinching = false, false
 	local LastMousePos, LastPinchDist = nil, 0
 	Creator:AddSignal(Viewport.Instance.Background.ViewportFrame.InputBegan, function(input)
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
 		if
 			input.UserInputType == Enum.UserInputType.MouseButton2
+			or input.UserInputType == Enum.UserInputType.MouseButton1
 			or (input.UserInputType == Enum.UserInputType.Touch and not Pinching)
 		then
 			Dragging = true
@@ -234,23 +245,24 @@ return function(
 		end
 	end)
 	Creator:AddSignal(services.UserInputService.InputEnded, function(input)
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
 		if
 			input.UserInputType == Enum.UserInputType.MouseButton2
+			or input.UserInputType == Enum.UserInputType.MouseButton1
 			or input.UserInputType == Enum.UserInputType.Touch
 		then
 			Dragging = false
 		end
 	end)
 	Creator:AddSignal(services.UserInputService.InputChanged, function(input)
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
-		if not Viewport.Interactive or not Dragging or Pinching then
+		if not Dragging or Pinching then
 			return
 		end
 
@@ -265,7 +277,7 @@ return function(
 		end
 	end)
 	Creator:AddSignal(Viewport.Instance.Background.ViewportFrame.InputChanged, function(input)
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
@@ -274,14 +286,11 @@ return function(
 		end
 	end)
 	Creator:AddSignal(services.UserInputService.TouchPinch, function(touchPositions, _, _, state)
-		if not Viewport.Interactive then
+		if not Viewport.Config.Interactive then
 			return
 		end
 
-		if
-			not Viewport.Interactive
-			or not utilities:MouseIsOverFrame(Viewport.Instance.Background.ViewportFrame, touchPositions[1])
-		then
+		if not utilities:MouseIsOverFrame(Viewport.Instance.Background.ViewportFrame, touchPositions[1]) then
 			return
 		end
 

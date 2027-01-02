@@ -180,6 +180,7 @@ return function(
 				ZIndex = Container.ElementContainer.ZIndex + 3,
 				PlaceholderText = Input.Config.PlaceholderText or "",
 				Text = Input.Config.CurrentValue or "",
+				TextXAlignment = Enum.TextXAlignment.Left,
 				ThemeData = {
 					PlaceholderColor3 = "SecondaryText",
 					TextColor3 = "PrimaryText",
@@ -242,7 +243,7 @@ return function(
 			)
 			:Play()
 	end)
-	Creator:AddSignal((Input.Instance.Input :: TextBox).FocusLost, function()
+	Creator:AddSignal((Input.Instance.Input.Header :: TextBox).FocusLost, function()
 		services.TweenService
 			:Create(
 				Input.Instance.Input.HoverFX.Underline,
@@ -255,7 +256,7 @@ return function(
 	end)
 
 	Creator:AddSignal(Input.Instance.Input.Header:GetPropertyChangedSignal("Text"), function()
-		if (tonumber(Input.Config.MaxCharacters) or 0) < 0 then
+		if (Input.Config.MaxCharacters and Input.Config.MaxCharacters or 0) > 0 then
 			if (#Input.Instance.Input.Header.Text - 1) == Input.Config.MaxCharacters then
 				Input.Instance.Input.Header.Text = Input.Instance.Input.Header.Text:sub(1, Input.Config.MaxCharacters)
 				return

@@ -24,12 +24,13 @@ return function(Title: string, Tabbox, Library)
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 22),
 		ZIndex = Library.MainWindow.Instance.ZIndex + 4,
-		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
+		FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold),
+		TextSize = 12,
 		Text = Title,
 		TextTransparency = 0.1,
 		ThemeData = {
 			BackgroundColor3 = "Accent",
-			TextColor3 = "Accent",
+			TextColor3 = "PrimaryText",
 		},
 	}, {
 		New("UICorner", {
@@ -41,7 +42,7 @@ return function(Title: string, Tabbox, Library)
 		}),
 		New("UIStroke", {
 			Thickness = 1.5,
-			Transparency = 0.78,
+			Transparency = 1,
 			ThemeData = {
 				Color = "Accent",
 			},
@@ -67,6 +68,11 @@ return function(Title: string, Tabbox, Library)
 		}),
 	})
 	Tab.ElementContainer = Tab.Instances.Page
+	Creator:AddSignal(Tab.Instances.Page.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
+		if Tabbox.SelectedTab == Tab then
+			Tabbox:UpdateContentSize()
+		end
+	end)
 
 	Tab.Config = binder.Wrap(Tab.Config, {
 		Title = function(newTitle)
@@ -84,12 +90,20 @@ return function(Title: string, Tabbox, Library)
 	function Tab:Select()
 		Tabbox.Instance.PART_Content.UIPageLayout:JumpTo(Tab.Instances.Page)
 		Tabbox.SelectedTab = Tab
+		Tabbox:UpdateContentSize()
 		Creator:AddThemeObject(Tab.Instances.Navigator, { BackgroundColor3 = "Accent", TextColor3 = "Accent" }, Library)
 		services.TweenService
 			:Create(
 				Tab.Instances.Navigator,
 				TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
 				{ BackgroundTransparency = 0.8 }
+			)
+			:Play()
+		services.TweenService
+			:Create(
+				Tab.Instances.Navigator.UIStroke,
+				TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
+				{ Transparency = 0.78 }
 			)
 			:Play()
 		for _, OtherTab in pairs(Tabbox.Tabs) do
@@ -103,9 +117,16 @@ return function(Title: string, Tabbox, Library)
 			)
 			services.TweenService
 				:Create(
-					Tab.Instances.Navigator,
+					OtherTab.Instances.Navigator,
 					TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
 					{ BackgroundTransparency = 1 }
+				)
+				:Play()
+			services.TweenService
+				:Create(
+					OtherTab.Instances.Navigator.UIStroke,
+					TweenInfo.new(0.4, Enum.EasingStyle.Exponential),
+					{ Transparency = 1 }
 				)
 				:Play()
 		end

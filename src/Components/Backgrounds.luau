@@ -38,7 +38,7 @@ return function(GUI: ScreenGui, Library)
 		Size = NumberSequence.new(107),
 		EmissionAngle = 180,
 		EmissionSpread = Vector2.new(0, -1),
-		Rate = 28,
+		Rate = 22,
 		Speed = NumberRange.new(300),
 		Transparency = NumberSequence.new(0.3),
 	}, nil, Library)

@@ -33,6 +33,8 @@ return function(
 	local Bind = {
 		Type = "Bind",
 
+		ParentElement = ParentElement,
+
 		Active = false,
 
 		BindChanged = events(),
@@ -45,8 +47,7 @@ return function(
 	Bind = binder.Wrap(Bind, {}, nil, { "Type", "BindChanged", "ActivatedChanged", "ModeChanged" })
 	Bind.Config = binder.Wrap(Bind.Config, {
 		CurrentValue = function(value: Enum.KeyCode | Enum.UserInputType)
-			Bind.Instance.Text.Text = KeybindMaps[value] or ""
-			Bind.Instance.Size = UDim2.fromOffset(Bind.Instance.Text.TextBounds.X + 29, 18)
+			Bind.Instance.Text.Text = KeybindMaps[value] or (value and value.Name:lower()) or ""
 
 			local hasError = Bind.BindChanged:Fire(value)
 			if hasError then
@@ -69,7 +70,7 @@ return function(
 						:Play()
 				end)
 			end
-			KeybindList:Update()
+			task.delay(0.1, KeybindList.Update, KeybindList)
 		end,
 		Mode = function(value: Enums.KeybindType)
 			if not value then
@@ -98,7 +99,7 @@ return function(
 				Bind.Active = false
 				Bind.ActivatedChanged:Fire(false)
 			end
-			KeybindList:Update()
+			task.delay(0.1, KeybindList.Update, KeybindList)
 		end,
 	})
 
@@ -107,7 +108,7 @@ return function(
 		Parent = ParentElement.Instance,
 
 		AnchorPoint = Vector2.new(1, 0.5),
-		ZIndex = ParentElement.Instance.ZIndex,
+		ZIndex = ParentElement.Instance.ZIndex + 3,
 		ThemeData = {
 			BackgroundColor3 = "ElementBackground",
 		},
@@ -123,10 +124,9 @@ return function(
 		}),
 		New("TextBox", {
 			Name = "Text",
-			ClearOnTextFocus = true,
 			TextEditable = false,
 			Size = UDim2.fromScale(1, 1),
-			ZIndex = ParentElement.Instance.ZIndex + 1,
+			ZIndex = ParentElement.Instance.ZIndex + 4,
 			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 			PlaceholderText = "None",
 			TextSize = 11,
@@ -153,7 +153,7 @@ return function(
 			})
 			:Play()
 	end)
-	Creator:AddSignal(Bind.Instance.MouseEnter, function()
+	Creator:AddSignal(Bind.Instance.MouseLeave, function()
 		services.TweenService
 			:Create(Bind.Instance.UIStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
 				Transparency = 0.5,
@@ -161,8 +161,19 @@ return function(
 			:Play()
 	end)
 
+	Creator:AddSignal(Bind.Instance.Text:GetPropertyChangedSignal("Text"), function()
+		services.TweenService
+			:Create(Bind.Instance, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+				Size = UDim2.fromOffset(Bind.Instance.Text.TextBounds.X + 29, 18),
+			})
+			:Play()
+	end)
+	Bind.Instance.Size = UDim2.fromOffset(Bind.Instance.Text.TextBounds.X + 29, 18)
+
 	Creator:AddSignal(Bind.Instance.Text.Focused, function()
+		task.wait()
 		isCapturing = true
+		Bind.Instance.Text.Text = "Picking..."
 	end)
 	Creator:AddSignal(Bind.Instance.Text.FocusLost, function()
 		isCapturing = false
@@ -184,14 +195,13 @@ return function(
 				return
 			end
 
-			if processed then
+			local opensMenu = input.UserInputType == Enum.UserInputType.MouseButton2
+				and utilities:MouseIsOverFrame(Bind.Instance, Vector2.new(input.Position.X, input.Position.Y))
+			if processed and not opensMenu then
 				return
 			end
 
-			if
-				input.UserInputType == Enum.UserInputType.MouseButton2
-				and utilities:MouseIsOverFrame(Bind.Instance, services.Mouse)
-			then
+			if opensMenu then
 				local menu = New("Frame", {
 					Name = "KeybindMenu",
 					Parent = Library.Instance.Tooltips.Popups,
@@ -203,7 +213,7 @@ return function(
 						Bind.Instance.AbsolutePosition.X + 40,
 						Bind.Instance.AbsolutePosition.Y + 25
 					),
-					Size = UDim2.fromOffset(65, 74),
+					Size = UDim2.fromOffset(65, 90),
 					ZIndex = 500,
 					ThemeData = {
 						BackgroundColor3 = "ElementBackground",
@@ -267,7 +277,7 @@ return function(
 						},
 					}),
 					New("TextButton", {
-						Name = "remove",
+						Name = "Remove",
 						TextTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 12),
 						ZIndex = 501,
@@ -289,6 +299,18 @@ return function(
 					})
 					:Play()
 
+				local connection
+				local connection2
+				local function closeMenu()
+					if connection then
+						connection:Disconnect()
+					end
+					if connection2 then
+						connection2:Disconnect()
+					end
+					menu:Destroy()
+				end
+
 				for _, btn in menu:GetChildren() do
 					if not btn:IsA("TextButton") then
 						continue
@@ -300,43 +322,41 @@ return function(
 								TextTransparency = 0,
 							})
 							:Play()
-						Creator:AddSignal(menu:FindFirstChild("Remove").MouseButton1Click, function()
+						Creator:AddSignal(btn.MouseButton1Click, function()
 							Bind.Config.CurrentValue = nil
+							closeMenu()
 						end)
 					else
 						services.TweenService
 							:Create(btn, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
-								TextTransparency = 0.2,
+								TextTransparency = btn.Name == Bind.Config.Mode and 0 or 0.35,
 							})
 							:Play()
 						Creator:AddSignal(btn.MouseButton1Click, function()
-							Bind.Config.Mode = Enums.KeybindTypes[btn.Text]
+							Bind.Config.Mode = Enums.KeybindTypes[btn.Name]
+							closeMenu()
 						end)
 					end
 				end
 
-				menu[Bind.Config.Mode].TextTransparency = 0
-
-				local connection
-				local connection2
 				connection = Creator:AddSignal(services.UserInputService.InputBegan, function(prop)
-					if prop.UserInputType == Enum.UserInputType.MouseButton1 then
-						connection:Disconnect()
-						connection2:Disconnect()
-						menu:Destroy()
+					if
+						prop.UserInputType == Enum.UserInputType.MouseButton1
+						and not utilities:MouseIsOverFrame(menu, Vector2.new(prop.Position.X, prop.Position.Y))
+					then
+						closeMenu()
 					end
 				end)
 				connection2 = Creator:AddSignal(Bind.Instance:GetPropertyChangedSignal("AbsolutePosition"), function()
-					connection:Disconnect()
-					connection2:Disconnect()
-					menu:Destroy()
+					closeMenu()
 				end)
+				return
 			end
 
 			if Bind.Config.Mode == Enums.KeybindTypes.Never or Bind.Config.Mode == Enums.KeybindTypes.Always then
 				return
 			end
-			if not Bind.Config.CurrentValue then
+			if not ParentElement.Config.CurrentValue then
 				return
 			end
 
@@ -389,8 +409,8 @@ return function(
 
 	local zindexupd = Creator:AddSignal(ParentElement.Instance:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
-		Bind.Instance.ZIndex = ParentElement.Instance.ZIndex
-		Bind.Instance.Text.ZIndex = ParentElement.Instance.ZIndex + 1
+		Bind.Instance.ZIndex = ParentElement.Instance.ZIndex + 3
+		Bind.Instance.Text.ZIndex = ParentElement.Instance.ZIndex + 4
 	end)
 
 	function Bind:Destroy()
@@ -398,13 +418,13 @@ return function(
 		zindexupd:Disconnect()
 		KeybindList:RemoveInput(Bind)
 		mainconnection:Disconnect()
-		ParentElement:_UpdatePositions()
+		ParentElement:UpdatePositions()
 		Bind = nil
 	end
 
 	KeybindList:AddInput(Bind)
 
-	ParentElement:_UpdatePositions()
 	table.insert(ParentElement.InputBinds, Bind)
+	ParentElement:UpdatePositions()
 	return Bind
 end

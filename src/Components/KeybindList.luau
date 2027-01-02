@@ -138,6 +138,9 @@ function module.Init(Library)
 			Size = UDim2.new(1, -28, 1, -55),
 		}, {
 			New("UIListLayout"),
+			New("UIPadding", {
+				PaddingTop = UDim.new(0, 4),
+			}),
 		}),
 	})
 
@@ -185,7 +188,7 @@ end
 module.keybinds = {}
 
 function module:AddInput(bind)
-	keybinds[bind] = New("TextLabel", {
+	module.keybinds[bind] = New("TextLabel", {
 		Name = "Item",
 		Parent = module.Instance.List,
 		AutomaticSize = Enum.AutomaticSize.X,
@@ -209,11 +212,12 @@ end
 function module:Update()
 	for bind, instance in pairs(module.keybinds) do
 		Creator:AddThemeObject(instance, {
-			ThemeData = bind.Active and "Accent" or "PrimaryText",
+			TextColor3 = bind.Active and "Accent" or "PrimaryText",
 		}, module.Library)
 		instance.TextTransparency = bind.Active and 0 or 0.12
+		instance.Visible = bind.ParentElement.Type == "Label" or bind.ParentElement.Config.CurrentValue
 		instance.Text =
-			`[{KeybindMaps[bind.Config.CurrentValue] or KeybindMaps[Enum.KeyCode.None]}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`
+			`[{KeybindMaps[bind.Config.CurrentValue] or (bind.Config.CurrentValue and bind.Config.CurrentValue.Name:upper() or KeybindMaps[Enum.KeyCode.None]) or ""}] {bind.ParentElement.Instance.Text} ({bind.Config.Mode})`
 	end
 
 	module.Instance.Size = UDim2.fromOffset(

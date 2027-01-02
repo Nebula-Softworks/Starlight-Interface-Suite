@@ -464,7 +464,7 @@ return function(
 
 	Window.strokeRotation = services.TweenService:Create(
 		WindowInstance.UIStroke.UIGradient,
-		TweenInfo.new(9, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, -1, false, 0),
+		TweenInfo.new(9, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, false, 0),
 		{ Rotation = 360 }
 	)
 	if Library.ActiveWindow == nil then

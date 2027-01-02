@@ -32,11 +32,16 @@ return function(
 	Image = binder.Wrap(Image, {}, nil, { "Type" })
 	Image.Config = binder.Wrap(Image.Config, {
 		Image = function(value: string | number)
+			if typeof(value) == "number" then
+				Image.Instance.Background.Image.Image = imageparser.GetAsset(value)
+				return
+			end
+
 			imageparser.AddAsset(
 				Image.Config.ID,
-				typeof(value) == "number" and value or nil,
-				typeof(value) ~= "number" and value or nil,
-				typeof(value) ~= "number",
+				nil,
+				value,
+				true,
 				true
 			)
 			Image.Instance.Background.Image.Image = imageparser.GetAsset(Image.Config.ID)

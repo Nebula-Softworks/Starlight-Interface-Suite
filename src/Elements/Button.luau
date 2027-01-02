@@ -72,6 +72,7 @@ return function(
 				New("Frame", {
 					Name = "FX",
 					BackgroundTransparency = 0.9,
+					Position = UDim2.fromScale(0.5, 0),
 					AnchorPoint = Vector2.new(0.5, 0),
 					Size = UDim2.fromScale(0, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
@@ -132,7 +133,7 @@ return function(
 				}),
 				New("Frame", {
 					Name = "Underline",
-					AnchorPoint = Vector2.new(0, 1),
+					AnchorPoint = Vector2.new(0.5, 1),
 					Position = UDim2.fromScale(0.5, 1),
 					Size = UDim2.fromOffset(0, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
@@ -208,7 +209,7 @@ return function(
 		if Button.Config.DoubleClick and not hasBeenClickedOnce then
 			hasBeenClickedOnce = true
 			Button.Instance.Primary.Text.Text = "Are you sure?"
-			task.delay(1.5, function()
+			task.delay(0.8, function()
 				if hasBeenClickedOnce then
 					hasBeenClickedOnce = false
 					Button.Instance.Primary.Text.Text = Button.Config.Name
@@ -219,6 +220,7 @@ return function(
 
 		if Button.Config.DoubleClick then
 			hasBeenClickedOnce = false
+			Button.Instance.Primary.Text.Text = Button.Config.Name
 		end
 
 		local hasError = Button.Clicked:Fire()
@@ -265,6 +267,7 @@ return function(
 			Button.Instance.Primary.Interact.FX.Size = UDim2.fromScale(0, 1)
 			Button.Instance.Primary.Interact.FX.BackgroundTransparency = 0.9
 		end)
+		tween:Play()
 	end)
 
 	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
@@ -291,6 +294,7 @@ return function(
 			currentCallbackConnection = Button.Clicked:Connect(value)
 		end,
 	})
+	binder.Apply(Config, Button.Config)
 
 	function Button:Destroy()
 		Button.Instance:Destroy()
@@ -347,6 +351,7 @@ return function(
 					Name = "FX",
 					BackgroundTransparency = 0.9,
 					AnchorPoint = Vector2.new(0.5, 0),
+					Position = UDim2.fromScale(0.5, 0),
 					Size = UDim2.fromScale(0, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
@@ -366,7 +371,7 @@ return function(
 				FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold),
 				TextSize = 12,
 				TextXAlignment = Enum.TextXAlignment.Center,
-				Text = Button.Config.Name,
+				Text = Subbutton.Config.Name,
 				ThemeData = {
 					TextColor3 = "PrimaryText",
 				},
@@ -393,7 +398,7 @@ return function(
 				New("Frame", {
 					Name = "Brighten",
 					BackgroundTransparency = 1, -- 0.95,
-					Position = UDim2.fromOffset(-8, -6),
+					Position = UDim2.fromOffset(0, 0),
 					Size = UDim2.fromScale(1, 1),
 					ZIndex = Container.ElementContainer.ZIndex + 1,
 					ThemeData = {
@@ -406,8 +411,8 @@ return function(
 				}),
 				New("Frame", {
 					Name = "Underline",
-					AnchorPoint = Vector2.new(0, 1),
-					Position = UDim2.new(0, -8, 1, -6),
+					AnchorPoint = Vector2.new(0.5, 1),
+					Position = UDim2.fromScale(0.5, 1),
 					Size = UDim2.fromOffset(0, 2),
 					ZIndex = Container.ElementContainer.ZIndex + 2,
 					ThemeData = {
@@ -482,7 +487,7 @@ return function(
 			if Subbutton.Config.DoubleClick and not hasBeenClickedOnce then
 				hasBeenClickedOnce = true
 				Subbutton.Instance.Text.Text = "Are you sure?"
-				task.delay(1.5, function()
+				task.delay(0.8, function()
 					if hasBeenClickedOnce then
 						hasBeenClickedOnce = false
 						Subbutton.Instance.Text.Text = Subbutton.Config.Name
@@ -493,6 +498,7 @@ return function(
 
 			if Subbutton.Config.DoubleClick then
 				hasBeenClickedOnce = false
+				Subbutton.Instance.Text.Text = Button.Config.Name
 			end
 
 			local hasError = Subbutton.Clicked:Fire()
@@ -500,7 +506,7 @@ return function(
 				Subbutton.Instance.Text.Text = "Callback Error"
 				services.TweenService
 					:Create(
-						Button.Instance.Error,
+						Subbutton.Instance.Error,
 						TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 						{ BackgroundTransparency = 0.7 }
 					)
@@ -517,10 +523,10 @@ return function(
 				end)
 			end
 		end)
-		Creator:AddSignal((Subbutton.Instance.Primary.Interact :: TextButton).MouseButton1Click, function()
+		Creator:AddSignal((Subbutton.Instance.Interact :: TextButton).MouseButton1Click, function()
 			services.TweenService
 				:Create(
-					Subbutton.Instance.Primary.Interact.FX,
+					Subbutton.Instance.Interact.FX,
 					TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 					{
 						Size = UDim2.fromScale(1, 1),
@@ -529,16 +535,17 @@ return function(
 				:Play()
 			task.wait(0.3)
 			local tween = services.TweenService:Create(
-				Subbutton.Instance.Primary.Interact.FX,
+				Subbutton.Instance.Interact.FX,
 				TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out),
 				{
 					BackgroundTransparency = 1,
 				}
 			)
 			tween.Completed:Connect(function()
-				Subbutton.Instance.Primary.Interact.FX.Size = UDim2.fromScale(0, 1)
-				Subbutton.Instance.Primary.Interact.FX.BackgroundTransparency = 0.9
+				Subbutton.Instance.Interact.FX.Size = UDim2.fromScale(0, 1)
+				Subbutton.Instance.Interact.FX.BackgroundTransparency = 0.9
 			end)
+			tween:Play()
 		end)
 
 		local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
@@ -564,6 +571,7 @@ return function(
 				currentCallbackConnection = Button.Clicked:Connect(value)
 			end,
 		})
+		binder.Apply(Config, Subbutton.Config)
 
 		function Subbutton:Destroy()
 			Subbutton.Instance:Destroy()

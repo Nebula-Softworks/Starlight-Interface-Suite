@@ -275,6 +275,8 @@ function Library:CreateWindow(Config: {
 		end
 	end
 
+	Library:FocusWindow(Window)
+
 	require("@self/Components/Menu").Update(Window)
 
 	return Window
@@ -336,6 +338,8 @@ function Library:CreateSubWindow(
 	local Window = require("@self/Components/Window")(Config, Library)
 
 	table.insert(Library.Windows, Window)
+
+	Library:FocusWindow(Window)
 
 	require("@self/Components/Menu").Update(Window)
 

@@ -1,4 +1,5 @@
 local binder = require("@packages/binder")
+local KeybindList = require("../Components/KeybindList")
 local Creator = require("../Utilities/Creator")
 local events = require("../Utilities/Events")
 local Enums = require("../Utilities/Enums")
@@ -43,9 +44,12 @@ return function(
 					hasError = Toggle.OnChecked:Fire(value)
 				else
 					if not value then
+						Toggle.InputBinds[1].Active = false
 						hasError = Toggle.OnChecked:Fire(value)
 					end
 				end
+
+				task.delay(0.2, KeybindList.Update)
 			else
 				hasError = Toggle.OnChecked:Fire(value)
 			end
@@ -161,7 +165,8 @@ return function(
 		New("TextButton", {
 			Name = "Interact",
 			ZIndex = Container.ElementContainer.ZIndex + 3,
-			Size = UDim2.fromScale(1, 1),
+			Size = UDim2.new(1, 27, 1, 0),
+			Position = UDim2.fromOffset(-23, 0),
 		}),
 	})
 
@@ -190,6 +195,8 @@ return function(
 	local zindexupd = Creator:AddSignal(Container.ElementContainer:GetPropertyChangedSignal("ZIndex"), function()
 		-- updating ZIndex cus fuck you roblox Shadows don't work on Sibling ZIndex. fuck u fuck u fuck u roblox
 		Toggle.Instance.ZIndex = Container.ElementContainer.ZIndex + 1
+		Tooltip.Hover.ZIndex = Container.ElementContainer.ZIndex + 2
+		Tooltip.Hover.Icon.ZIndex = Container.ElementContainer.ZIndex + 2
 		Toggle.Instance.Checkbox.ZIndex = Container.ElementContainer.ZIndex + 2
 		Toggle.Instance.Checkbox.DropShadowHolder.DropShadow.ZIndex = Container.ElementContainer.ZIndex + 1
 		Toggle.Instance.Interact.ZIndex = Container.ElementContainer.ZIndex + 3
@@ -198,14 +205,20 @@ return function(
 	function Toggle:Destroy()
 		Toggle.Instance:Destroy()
 		Tooltip.Instance:Destroy()
+		for _, color in pairs(Toggle.ColorPickers) do
+			color:Destroy()
+		end
+		for _, bind in pairs(Toggle.InputBinds) do
+			bind:Destroy()
+		end
 		Tooltip = nil
 		zindexupd:Disconnect()
 		Toggle = nil
 	end
 
 	-- sub elements
-	function Toggle:_UpdatePositions()
-		if Toggle.InputBinds[1] then
+	function Toggle:UpdatePositions()
+		if #Toggle.InputBinds > 0 then
 			Toggle.InputBinds[1].Instance.Position = UDim2.new(
 				1,
 				-2 - (#Toggle.ColorPickers > 0 and Toggle.Instance.ColorPickers.AbsoluteSize.X + 4 or 0),
@@ -219,13 +232,14 @@ return function(
 		return require("./Keybind")(Config, Toggle, Library)
 	end
 
-	function Toggle:CreateColorPicker(...)
-		if not Toggle.Instance.ColorPickers then
+	function Toggle:CreateColorPicker(Config)
+		if not Toggle.Instance:FindFirstChild("ColorPickers") then
 			New("Frame", {
 				Name = "ColorPickers",
 				Parent = Toggle.Instance,
 
 				AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.fromScale(1, 0.5),
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.X,
 				Size = UDim2.fromScale(0, 0),
